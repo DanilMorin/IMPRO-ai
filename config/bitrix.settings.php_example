@@ -1,0 +1,17 @@
+<?php
+
+return [
+    'connections' => [
+        'value' => [
+            'default' => [
+                'className' => '\Bitrix\Main\DB\MysqliConnection',
+                'host' => getenv('IMPRO_DB_HOST') ?: '127.0.0.1',
+                'database' => getenv('IMPRO_DB_NAME') ?: 'bitrix_38',
+                'login' => getenv('IMPRO_DB_USER') ?: 'root',
+                'password' => (string) getenv('IMPRO_DB_PASSWORD'),
+                'options' => 2,
+            ],
+        ],
+        'readonly' => true,
+    ],
+];

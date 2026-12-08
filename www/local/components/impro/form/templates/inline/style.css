@@ -1,0 +1,16 @@
+body .form .form-group label:not(.label--reverse){
+	display: block;
+}
+
+.form.inline{
+	
+	background: #FFF;
+	padding: 25px;
+	border-radius: 5px;
+
+}
+
+.form.inline.success{
+	max-width: 550px;
+	margin: 25px auto;
+}

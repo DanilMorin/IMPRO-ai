@@ -1,0 +1,1869 @@
+/* Guest house case only; extracted from the supplied app.css. */
+
+
+@font-face {
+  font-family: "Guest House NT Somic";
+  src: url("../fonts/nt-somic/NTSomic-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.case-custom .guest-house-page .guest-house-launch__step,
+.case-custom .guest-house-page .guest-house-design__step,
+.case-custom .guest-house-page .guest-house-concept__step {
+  position: absolute;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  padding: 2px 5px;
+  border-radius: 50px;
+  backdrop-filter: blur(7.8947px);
+  background: rgba(157, 157, 157, 0.4);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 88%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.case-custom .guest-house-page {
+  --font8: "Inter", sans-serif;
+  --font12: "Guest House NT Somic", sans-serif;
+}
+
+.case-custom .guest-house-page .guest-house-content {
+  padding-top: 110px;
+}
+
+.case-custom .guest-house-page .guest-house-history {
+  background: #e6e4e0;
+  font-family: var(--font12);
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-history__header {
+  padding: 72px 32px 20px;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.15);
+}
+
+.case-custom .guest-house-page .guest-house-history__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: 0.04em;
+}
+
+.case-custom .guest-house-page .guest-house-history__layout {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.case-custom .guest-house-page .guest-house-history__story {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  min-height: 784px;
+  padding: 44px 32px 48px;
+}
+
+.case-custom .guest-house-page .guest-house-history__intro {
+  max-width: 520px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 114%;
+  letter-spacing: 0.03em;
+}
+
+.case-custom .guest-house-page .guest-house-history__details {
+  width: 100%;
+  max-width: 620px;
+  margin-top: auto;
+  padding-top: 64px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+}
+
+.case-custom .guest-house-page .guest-house-history__text {
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-history__emphasis {
+  font-weight: 500;
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-history__deadline {
+  margin-top: 24px;
+}
+
+.case-custom .guest-house-page .guest-house-history__deadline svg {
+  vertical-align: -2px;
+}
+
+.case-custom .guest-house-page .guest-house-history__tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 520px;
+  margin-top: 54px;
+}
+
+.case-custom .guest-house-page .guest-house-history__tag {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: 0.04em;
+}
+
+.case-custom .guest-house-page .guest-house-history__positioning {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  padding: 48px 32px;
+  border-left: 1px solid rgba(28, 28, 28, 0.15);
+}
+
+.case-custom .guest-house-page .guest-house-positioning {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  width: 100%;
+  max-width: 346px;
+  min-height: 346px;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+}
+
+.case-custom .guest-house-page .guest-house-positioning__header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.case-custom .guest-house-page .guest-house-positioning__header img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+}
+
+.case-custom .guest-house-page .guest-house-positioning__quote {
+  margin: auto 0 16px;
+  padding-top: 64px;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-goals {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #f0f0ee;
+  font-family: var(--font12);
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-goals__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1440/1720;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .guest-house-page .guest-house-goals__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.case-custom .guest-house-page .guest-house-goals__header {
+  padding: 68px 44px 20px;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.12);
+}
+
+.case-custom .guest-house-page .guest-house-goals__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: 0.04em;
+}
+
+.case-custom .guest-house-page .guest-house-goals__intro {
+  max-width: 600px;
+  margin: 40px 44px 64px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 114%;
+  letter-spacing: 0.03em;
+}
+
+.case-custom .guest-house-page .guest-house-goals__list {
+  margin-top: auto;
+}
+
+.case-custom .guest-house-page .guest-house-goals__item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 36px;
+  min-height: 105px;
+  padding: 24px 40px;
+  border-top: 1px solid rgba(28, 28, 28, 0.12);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 138%;
+  letter-spacing: 0.04em;
+}
+
+.case-custom .guest-house-page .guest-house-goals__item img {
+  display: block;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+}
+
+.case-custom .guest-house-page .guest-house-research {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 564px;
+  background: #d3d1cd;
+  font-family: var(--font12);
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-research::before {
+  position: absolute;
+  top: 113px;
+  right: 0;
+  left: 0;
+  border-top: 1px solid rgba(28, 28, 28, 0.12);
+  content: "";
+}
+
+.case-custom .guest-house-page .guest-house-research__process {
+  -ms-flex-item-align: end;
+  -ms-grid-row-align: end;
+  align-self: end;
+  margin: 0;
+  padding: 20px 40px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-research__content {
+  min-width: 0;
+  border-left: 1px solid rgba(28, 28, 28, 0.12);
+}
+
+.case-custom .guest-house-page .guest-house-research__header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  min-height: 114px;
+  padding: 56px 48px 20px;
+}
+
+.case-custom .guest-house-page .guest-house-research__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-research__intro {
+  max-width: 600px;
+  margin: 44px 48px 52px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-research__list {
+  display: -ms-grid;
+  display: grid;
+  gap: 28px;
+  padding: 0 48px 80px;
+}
+
+.case-custom .guest-house-page .guest-house-research__item {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+}
+
+.case-custom .guest-house-page .guest-house-research__item img {
+  position: absolute;
+  top: 50%;
+  left: -70.5px;
+  display: block;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #d3d1cd;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.case-custom .guest-house-page .guest-house-research__item-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 117%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-research__description {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 117%;
+  letter-spacing: -0.01em;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-concept {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 100px;
+  background: #d3d1cd;
+  font-family: var(--font12);
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-concept::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 52%;
+  left: 50%;
+  border-left: 1px solid rgba(28, 28, 28, 0.12);
+  content: "";
+}
+
+.case-custom .guest-house-page .guest-house-concept__intro {
+  position: relative;
+  width: 50%;
+  margin-left: 50%;
+  padding: 116px 48px 0;
+}
+
+.case-custom .guest-house-page .guest-house-concept__step {
+  top: 101px;
+  left: -22.5px;
+}
+
+.case-custom .guest-house-page .guest-house-concept__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 117%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-concept__summary,
+.case-custom .guest-house-page .guest-house-concept__branding-text {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-concept__summary {
+  max-width: 390px;
+  margin-top: 20px;
+}
+
+.case-custom .guest-house-page .guest-house-concept__description {
+  max-width: 390px;
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 117%;
+  letter-spacing: -0.01em;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-concept__gallery {
+  --concept-gallery-gap: clamp(24px, 7vw, 134px);
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--concept-gallery-gap);
+  margin: 190px auto 0;
+  padding: 0 7% 0 3.5%;
+}
+
+.case-custom .guest-house-page .guest-house-concept__preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.case-custom .guest-house-page .guest-house-concept__preview::before {
+  position: absolute;
+  z-index: -1;
+  top: -18%;
+  left: calc(var(--concept-gallery-gap) - 11%);
+  width: 100%;
+  aspect-ratio: 334/383;
+  background: #dbd9d6;
+  content: "";
+}
+
+.case-custom .guest-house-page .guest-house-concept__preview:nth-child(2)::before {
+  top: 12%;
+  left: -11%;
+}
+
+.case-custom .guest-house-page .guest-house-concept__preview:nth-child(3)::before {
+  top: -26%;
+  left: calc(-1 * var(--concept-gallery-gap));
+}
+
+.case-custom .guest-house-page .guest-house-concept__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .guest-house-page .guest-house-concept__branding {
+  max-width: 620px;
+  margin: 148px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.case-custom .guest-house-page .guest-house-concept__branding-text {
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.case-custom .guest-house-page .guest-house-concept__branding-text strong {
+  font-weight: 500;
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-concept__logos {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: end;
+  gap: 40px;
+  margin-top: 72px;
+}
+
+.case-custom .guest-house-page .guest-house-concept__logos img {
+  display: block;
+  width: 100%;
+  max-width: 146px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.case-custom .guest-house-page .guest-house-design {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(80px, 24vw, 346px);
+  background: #c7c4bf;
+  font-family: var(--font12);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-design::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  height: 360px;
+  border-left: 1px solid rgba(28, 28, 28, 0.12);
+  content: "";
+}
+
+.case-custom .guest-house-page .guest-house-design__header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 64px 36px 20px;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.12);
+}
+
+.case-custom .guest-house-page .guest-house-design__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+}
+
+.case-custom .guest-house-page .guest-house-design__viewport {
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-design__intro {
+  position: relative;
+  width: 50%;
+  padding: 88px 52px 76px 32px;
+  text-align: right;
+}
+
+.case-custom .guest-house-page .guest-house-design__step {
+  top: 72px;
+  right: -22.5px;
+}
+
+.case-custom .guest-house-page .guest-house-design__subtitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 117%;
+}
+
+.case-custom .guest-house-page .guest-house-design__text {
+  max-width: 390px;
+  margin: 20px 0 0 auto;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-design__image {
+  display: block;
+  width: 57%;
+  max-width: 1100px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.case-custom .guest-house-page .guest-house-mobile-design {
+  position: relative;
+  background: #161511;
+}
+
+.case-custom .guest-house-page .guest-house-mobile-design__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.case-custom .guest-house-page .guest-house-mobile-design__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .guest-house-page .guest-house-launch {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(64px, 8vw, 128px);
+  background: #d3d1cd;
+  font-family: var(--font12);
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-launch::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  height: 400px;
+  border-left: 1px solid rgba(28, 28, 28, 0.12);
+  content: "";
+}
+
+.case-custom .guest-house-page .guest-house-launch__intro {
+  position: relative;
+  width: 50%;
+  margin-left: 50%;
+  padding: 104px 48px 0;
+}
+
+.case-custom .guest-house-page .guest-house-launch__step {
+  top: 89px;
+  left: -22.5px;
+}
+
+.case-custom .guest-house-page .guest-house-launch__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 117%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-launch__text {
+  max-width: 340px;
+  margin-top: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(28, 28, 28, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-launch__gallery {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: clamp(24px, 6vw, 120px);
+  width: 70%;
+  max-width: 1320px;
+  margin: 136px auto 0;
+}
+
+.case-custom .guest-house-page .guest-house-launch__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .guest-house-page .guest-house-results {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #e6e4e0;
+  font-family: var(--font12);
+  color: #1c1c1c;
+}
+
+.case-custom .guest-house-page .guest-house-results__content {
+  min-width: 0;
+  padding-bottom: 56px;
+}
+
+.case-custom .guest-house-page .guest-house-results__header {
+  padding: 72px 36px 20px;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.15);
+}
+
+.case-custom .guest-house-page .guest-house-results__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 115%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-results__intro {
+  max-width: 500px;
+  margin: 40px 36px 24px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 114%;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-results__summary {
+  max-width: 580px;
+  margin: 0 36px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 133%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.case-custom .guest-house-page .guest-house-results__credits {
+  margin: 72px 36px 0;
+  font-family: var(--font8);
+}
+
+.case-custom .guest-house-page .guest-house-results__duration {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #2c3729;
+}
+
+.case-custom .guest-house-page .guest-house-results__duration-label {
+  color: rgba(31, 31, 31, 0.4);
+}
+
+.case-custom .guest-house-page .guest-house-results__people {
+  display: -ms-grid;
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.case-custom .guest-house-page .guest-house-results__person {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 32px;
+}
+
+.case-custom .guest-house-page .guest-house-results__avatar {
+  display: block;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .guest-house-page .guest-house-results__name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #1f1f1f;
+}
+
+.case-custom .guest-house-page .guest-house-results__role {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgba(31, 31, 31, 0.4);
+}
+
+.case-custom .guest-house-page .guest-house-results__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1440/1720;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .guest-house-page .guest-house-testimonial {
+  max-width: 420px;
+  margin: 68px 36px 0;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.case-custom .guest-house-page .guest-house-testimonial__header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.case-custom .guest-house-page .guest-house-testimonial__header img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+}
+
+.case-custom .guest-house-page .guest-house-testimonial__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 102%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.case-custom .guest-house-page .guest-house-testimonial__quote {
+  margin: 32px 0 0;
+  font-family: var(--font8);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #2c3729;
+}
+
+.case-custom .guest-house-page .guest-house-agency {
+  background: #0b0b0b;
+  font-family: var(--font8);
+  color: #fff;
+}
+
+.case-custom .guest-house-page .guest-house-agency__top {
+  padding: 48px 52px 80px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__logo {
+  display: block;
+  width: 96px;
+  margin: 0 auto;
+}
+
+.case-custom .guest-house-page .guest-house-agency__logo img {
+  display: block;
+  width: 96px;
+  height: 38px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__intro {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__lead {
+  min-width: 0;
+}
+
+.case-custom .guest-house-page .guest-house-agency__experience {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 12px;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.case-custom .guest-house-page .guest-house-agency__title {
+  max-width: 660px;
+  margin: 40px 0 0;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 128%;
+  letter-spacing: -0.02em;
+}
+
+.case-custom .guest-house-page .guest-house-agency__title span {
+  white-space: nowrap;
+}
+
+.case-custom .guest-house-page .guest-house-agency__services {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 300px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__service {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  background: -o-linear-gradient(340deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-align: center;
+  -webkit-transition: border-color 0.2s;
+  -o-transition: border-color 0.2s;
+  transition: border-color 0.2s;
+}
+
+.case-custom .guest-house-page .guest-house-agency__service:hover {
+  border-color: #fff;
+}
+
+.case-custom .guest-house-page .guest-house-agency__service img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.case-custom .guest-house-page .guest-house-agency__bottom {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 56%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.case-custom .guest-house-page .guest-house-agency__contacts {
+  min-width: 0;
+  padding: 26px 52px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__email {
+  display: inline-block;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.case-custom .guest-house-page .guest-house-agency__socials {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-top: 28px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__contact {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .guest-house-page .guest-house-agency__social-icon {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.case-custom .guest-house-page .guest-house-agency__social-icon img {
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.case-custom .guest-house-page .guest-house-agency__awards {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-custom .guest-house-page .guest-house-agency__award {
+  min-width: 0;
+  padding: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  background: -o-radial-gradient(90% 0%, ellipse, rgba(255, 255, 255, 0.03), transparent 70%);
+  background: radial-gradient(ellipse at 90% 0%, rgba(255, 255, 255, 0.03), transparent 70%);
+}
+
+.case-custom .guest-house-page .guest-house-agency__award-heading {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__award-heading img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.case-custom .guest-house-page .guest-house-agency__number {
+  white-space: nowrap;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.case-custom .guest-house-page .guest-house-agency__number sup {
+  position: relative;
+  top: -3px;
+  font-size: 20px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__number span {
+  font-size: 14px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__number .guest-house-agency__multiplier {
+  font-size: 24px;
+}
+
+.case-custom .guest-house-page .guest-house-agency__award-text {
+  margin-top: 40px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.case-custom .guest-house-page .guest-house-agency a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.case-custom .guest-house-page .guest-house-hero {
+  position: relative;
+  background: #aaa8a5;
+}
+
+.case-custom .guest-house-page .guest-house-hero__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.case-custom .guest-house-page .guest-house-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .guest-house-page .guest-house-hero__header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  min-height: 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font12);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.case-custom .guest-house-page .guest-house-hero__details {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 16px 30px;
+  padding: 18px 28px;
+}
+
+.case-custom .guest-house-page .guest-house-hero__detail,
+.case-custom .guest-house-page .guest-house-hero__site {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.case-custom .guest-house-page .guest-house-hero__detail img {
+  display: block;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+}
+
+.case-custom .guest-house-page .guest-house-hero__site-text {
+  text-underline-offset: 2px;
+}
+
+.case-custom .guest-house-page .guest-house-hero__site-text:hover {
+  text-decoration: underline;
+}
+
+.case-custom .guest-house-page .guest-house-hero__logo {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: 174px;
+  margin-left: auto;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.case-custom .guest-house-page .guest-house-hero__logo img {
+  display: block;
+  width: 81px;
+  height: 30px;
+}
+
+.case-custom .guest-house-page .guest-house-hero__logo:focus-visible,
+.case-custom .guest-house-page .guest-house-hero__site:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+@media (max-width: 1200px) {
+
+  .case-custom .guest-house-page .guest-house-hero__details {
+    gap: 12px 18px;
+    padding: 14px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__logo {
+    width: 130px;
+  }
+}
+
+@media (max-width: 1100px) {
+
+  .case-custom .guest-house-page .guest-house-positioning {
+    min-height: 320px;
+    padding: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-testimonial {
+    margin: 48px 24px 0;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .case-custom .guest-house-page .guest-house-history__header {
+    padding: 40px 16px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__layout {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .guest-house-page .guest-house-history__story {
+    min-height: 0;
+    padding: 28px 16px 32px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__intro {
+    font-size: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__details {
+    padding-top: 48px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__tags {
+    gap: 6px;
+    margin-top: 32px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__tag {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__positioning {
+    padding: 32px 16px;
+    border-top: 1px solid rgba(28, 28, 28, 0.15);
+    border-left: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__image {
+    height: auto;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__header {
+    padding: 32px 16px 18px;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__intro {
+    margin: 28px 16px 40px;
+    font-size: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__item {
+    gap: 20px;
+    min-height: 96px;
+    padding: 20px 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__item img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-research::before {
+    display: none;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__process {
+    padding: 40px 16px 20px;
+    border-bottom: 1px solid rgba(28, 28, 28, 0.12);
+  }
+
+  .case-custom .guest-house-page .guest-house-research__content {
+    border-left: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__header {
+    min-height: 0;
+    padding: 28px 16px 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__intro {
+    margin: 28px 16px 36px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__list {
+    padding: 0 16px 40px 76px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__item img {
+    left: -60px;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept {
+    padding: 0 16px 56px;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept::before {
+    display: none;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__intro {
+    width: 100%;
+    margin-left: 0;
+    padding: 40px 0 0 60px;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__step {
+    top: 25px;
+    left: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__gallery {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+    max-width: 400px;
+    margin-top: 72px;
+    padding: 0 24px;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__preview::before,
+  .case-custom .guest-house-page .guest-house-concept__preview:nth-child(2)::before,
+  .case-custom .guest-house-page .guest-house-concept__preview:nth-child(3)::before {
+    top: -20px;
+    left: 16px;
+    width: 100%;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__branding {
+    margin-top: 72px;
+    padding: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__logos {
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design {
+    padding-bottom: 64px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design::before {
+    display: none;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__header {
+    gap: 16px;
+    padding: 32px 16px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__viewport {
+    font-size: 11px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__intro {
+    width: 100%;
+    padding: 40px 16px 48px 76px;
+    text-align: left;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__step {
+    top: 24px;
+    right: auto;
+    left: 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__text {
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__image {
+    width: calc(100% - 32px);
+  }
+
+  .case-custom .guest-house-page .guest-house-launch::before {
+    display: none;
+  }
+
+  .case-custom .guest-house-page .guest-house-launch__intro {
+    width: 100%;
+    margin-left: 0;
+    padding: 40px 16px 0 76px;
+  }
+
+  .case-custom .guest-house-page .guest-house-launch__step {
+    top: 24px;
+    left: 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-launch__gallery {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    width: calc(100% - 64px);
+    max-width: 365px;
+    margin-top: 48px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .guest-house-page .guest-house-results__content {
+    padding-bottom: 40px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__header {
+    padding: 40px 16px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__intro {
+    margin: 28px 16px 24px;
+    font-size: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__summary {
+    margin: 0 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__credits {
+    margin: 40px 16px 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__person {
+    gap: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__image {
+    height: auto;
+  }
+
+  .case-custom .guest-house-page .guest-house-testimonial {
+    margin: 40px 16px 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__top {
+    padding: 32px 16px 40px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__intro {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__title {
+    margin-top: 28px;
+    font-size: clamp(28px, 5vw, 36px);
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__services {
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__service {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__bottom {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__contacts {
+    padding: 24px 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__email {
+    font-size: clamp(24px, 6vw, 36px);
+    overflow-wrap: anywhere;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__socials {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__contact {
+    gap: 16px;
+    font-size: 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__awards {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__award {
+    padding: 24px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-left: 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__award-text {
+    margin-top: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__header {
+    position: static;
+    -webkit-box-ordinal-group: 0;
+    -ms-flex-order: -1;
+    order: -1;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+    font-size: 11px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__details {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__detail {
+    gap: 6px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__detail img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__logo {
+    -webkit-box-pack: end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    border-left: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+
+  .case-custom .guest-house-page .guest-house-history__header {
+    padding: 48px 24px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__story {
+    min-height: 680px;
+    padding: 32px 24px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__intro {
+    font-size: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__positioning {
+    padding: 32px 24px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__tags {
+    margin-top: 36px;
+  }
+
+  .case-custom .guest-house-page .guest-house-history__tag {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__header {
+    padding: 44px 24px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__intro {
+    margin: 32px 24px 48px;
+    font-size: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-goals__item {
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research::before {
+    top: 91px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__process {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__header {
+    min-height: 92px;
+    padding: 40px 28px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__intro {
+    margin: 32px 28px 40px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__list {
+    padding: 0 28px 48px;
+  }
+
+  .case-custom .guest-house-page .guest-house-research__item img {
+    left: -50.5px;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__intro {
+    padding: 80px 28px 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__step {
+    top: 65px;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__gallery {
+    --concept-gallery-gap: 28px;
+    margin-top: 140px;
+    padding: 0 6%;
+  }
+
+  .case-custom .guest-house-page .guest-house-concept__branding {
+    margin-top: 100px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design::before {
+    height: 320px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__header {
+    padding: 44px 28px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__intro {
+    padding: 64px 40px 64px 28px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__step {
+    top: 48px;
+  }
+
+  .case-custom .guest-house-page .guest-house-design__image {
+    width: 74%;
+  }
+
+  .case-custom .guest-house-page .guest-house-launch__intro {
+    padding: 72px 28px 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-launch__step {
+    top: 57px;
+  }
+
+  .case-custom .guest-house-page .guest-house-launch__gallery {
+    gap: 28px;
+    width: 82%;
+    margin-top: 96px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__header {
+    padding: 48px 24px 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__intro {
+    margin: 32px 24px 24px;
+    font-size: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__summary {
+    margin: 0 24px;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__credits {
+    margin: 48px 24px 0;
+  }
+
+  .case-custom .guest-house-page .guest-house-results__person {
+    gap: 20px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__header {
+    font-size: 11px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__details {
+    gap: 10px 16px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__detail img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .case-custom .guest-house-page .guest-house-hero__logo {
+    width: 110px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+
+  .case-custom .guest-house-page .guest-house-agency__top {
+    padding: 40px 28px 56px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__intro {
+    gap: 28px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__title {
+    font-size: 36px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__bottom {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__contacts {
+    padding: 28px;
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__awards {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .case-custom .guest-house-page .guest-house-agency__award:first-child {
+    border-left: 0;
+  }
+}
+

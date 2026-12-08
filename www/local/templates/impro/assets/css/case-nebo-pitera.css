@@ -1,0 +1,789 @@
+/* Only the supplied nebo-pitera case; shared site CSS is unchanged. */
+
+
+@font-face {
+  font-family: "nebo-pitera Hauora";
+  src: url("../fonts/hauora/Hauora-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "nebo-pitera Hauora";
+  src: url("../fonts/hauora/Hauora-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+.case-custom .nebo-pitera-page .nebo-pitera {
+  --nebo-gutter: clamp(20px, 4.17vw, 50px);
+  --nebo-section-gap: clamp(64px, 10vw, 120px);
+  --nebo-muted: #0000004d;
+  --nebo-lead: #0a0a0a4d;
+  overflow: clip;
+  background: #fff;
+  color: #0a0a0a;
+  font: 400 14px/1.3 "Inter", sans-serif;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera :where(h1, h2, h3, p, ul, ol, figure) {
+  margin: 0;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__hero {
+  position: relative;
+  isolation: isolate;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding: 75px 16px 0;
+  color: #fff;
+  text-align: center;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__hero-bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 85px);
+  -o-object-fit: cover;
+  object-fit: cover;
+  background: #42768a;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__hero-title {
+  width: min(426px, 86%);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__subtitle {
+  margin-top: 7px;
+  font-family: "nebo-pitera Hauora", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+  text-transform: uppercase;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__details {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 34px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__details li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 12px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__details a {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__hero-phones {
+  display: -ms-grid;
+  display: grid;
+  width: min(394px, 84vw);
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.3vw, 27px);
+  margin-top: clamp(32px, 5vw, 58px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__hero-phones img:first-child {
+  margin-top: 52.7%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section {
+  max-width: min(100% - 2 * var(--nebo-gutter), 1100px);
+  margin: var(--nebo-section-gap) auto;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section--about {
+  margin-top: clamp(64px, 7.2vw, 86px);
+  margin-bottom: clamp(64px, 9.16vw, 110px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section--about .nebo-pitera__copy > p:not(.nebo-pitera__lead) {
+  max-width: 425px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section--about p.nebo-pitera__copy {
+  max-width: 370px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__columns {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__columns--wide {
+  -ms-grid-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: end;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__label {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 10px;
+  color: var(--nebo-muted);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__label img {
+  -webkit-box-flex: 0;
+  -ms-flex: none;
+  flex: none;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__label + .nebo-pitera__columns,
+.case-custom .nebo-pitera-page .nebo-pitera__label + p {
+  margin-top: clamp(20px, 3.08vw, 37px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__copy {
+  max-width: 485px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__copy > p + p {
+  margin-top: 22px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__copy mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: #fef44d;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__lead {
+  color: var(--nebo-lead);
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__detail-text {
+  color: #0a0a0a;
+  font-family: var(--font5, Inter), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 138%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__detail-text strong {
+  font-weight: 700;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__goal {
+  margin-top: clamp(36px, 8.5vw, 102px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__rounded {
+  border-radius: 20px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__board > :where(img) {
+  width: 100%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__development {
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  -ms-grid-columns: minmax(0, 1fr) minmax(0, 465px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 465px);
+  gap: clamp(22px, 6vw, 70px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tablet-image {
+  -ms-grid-column-align: center;
+  justify-self: center;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__features {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 197px) minmax(0, 376px);
+  grid-template-columns: minmax(0, 197px) minmax(0, 376px);
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: clamp(20px, 7.8vw, 94px);
+  margin-top: clamp(32px, 7.5vw, 90px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__booking-image {
+  width: 284px;
+  max-width: none;
+  margin: -24px -43px -75px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__feature-list {
+  display: -ms-grid;
+  display: grid;
+  justify-items: start;
+  gap: 19px;
+  margin-bottom: 30px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__feature-list li {
+  display: list-item;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f5f5f6;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__feature-list li::before {
+  margin-right: 5px;
+  content: "•";
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section--tours {
+  max-width: none;
+  margin-top: clamp(64px, 11.6vw, 139px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-intro {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-grid-columns: minmax(0, 485px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 485px) minmax(0, 1fr);
+  gap: 0;
+  -webkit-padding-start: max(var(--nebo-gutter), (100% - 1100px) / 2);
+  padding-inline-start: max(var(--nebo-gutter), (100% - 1100px) / 2);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-intro .nebo-pitera__copy {
+  margin-top: clamp(40px, 15vw, 180px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-intro .nebo-pitera__copy > p:last-child {
+  max-width: 433px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-image {
+  position: relative;
+  isolation: isolate;
+  width: min(58.4vw, 701px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-image::before {
+  position: absolute;
+  z-index: -1;
+  inset: -23% 0 -19%;
+  background: -o-radial-gradient(ellipse, #4b8ebf 0%, #cee7fa 46%, transparent 72%);
+  background: radial-gradient(ellipse, #4b8ebf 0%, #cee7fa 46%, transparent 72%);
+  content: "";
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-image > :first-child {
+  width: 100%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours-screen {
+  position: absolute;
+  top: 13%;
+  left: 12.67%;
+  width: 74.44%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tours {
+  width: min(100% - 2 * var(--nebo-gutter), clamp(1100px, 82vw, 1240px));
+  gap: clamp(26px, 4.4vw, 53px) clamp(24px, 2.5vw, 40px);
+  margin: clamp(42px, 6.25vw, 75px) auto 0;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tour {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(70px, 32%) minmax(0, 1fr);
+  grid-template-columns: minmax(70px, 32%) minmax(0, 1fr);
+  gap: clamp(12px, 2.25vw, 27px);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tour h3 {
+  display: -ms-inline-grid;
+  display: inline-grid;
+  -ms-grid-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  -webkit-column-gap: 7px;
+  -moz-column-gap: 7px;
+  column-gap: 7px;
+  margin-bottom: 20px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 10px;
+  background: #ff0066;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tour h3::before {
+  width: 5px;
+  height: 5px;
+  margin-top: 6.5px;
+  border-radius: 50%;
+  background: currentcolor;
+  content: "";
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__tour-image {
+  -ms-flex-item-align: start;
+  -ms-grid-row-align: start;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 174/156;
+  border-radius: 14px;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__copy--seo,
+.case-custom .nebo-pitera-page .nebo-pitera__seo-steps {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__round-photos {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-top: clamp(32px, 18.4vw, 221px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__round-photos img {
+  width: min(109px, 25vw);
+  border-radius: 50%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__round-photos img + img {
+  margin-left: -16px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__seo-steps {
+  display: -ms-grid;
+  display: grid;
+  max-width: 483px;
+  gap: clamp(22px, 3.25vw, 39px);
+  padding-top: clamp(0px, 4.33vw, 52px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__seo-steps h3 {
+  margin-bottom: 20px;
+  color: var(--nebo-muted);
+  font-size: inherit;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section--results {
+  margin-top: clamp(64px, 12.6vw, 151px);
+  margin-bottom: clamp(64px, 15.25vw, 183px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__section--results > p {
+  margin-top: 10px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__metrics {
+  gap: 28px;
+  margin-top: clamp(24px, 4.6vw, 55px);
+  font-size: 16px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__metrics p {
+  width: min(100%, clamp(427px, 36vw, 480px));
+  margin-top: clamp(16px, 4.6vw, 55px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__metrics .nebo-pitera__metric-yandex {
+  width: 100%;
+  line-height: 1.2;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__reports {
+  position: relative;
+  isolation: isolate;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  justify-items: center;
+  gap: clamp(22px, 7.25vw, 87px) clamp(20px, 5.75vw, 69px);
+  padding: clamp(34px, 7.58vw, 91px) max(clamp(16px, 2.92vw, 35px), (100% - 1130px) / 2);
+  background: #786581;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__reports::before,
+.case-custom .nebo-pitera-page .nebo-pitera__reports::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  mix-blend-mode: color-dodge;
+  content: "";
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__reports::before {
+  background: url("../img/cases/nebo-pitera/search-report-texture.webp") repeat;
+  -webkit-filter: grayscale(1);
+  filter: grayscale(1);
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__reports::after {
+  background: #ffffff24;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__report-bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__report-summary {
+  width: min(100%, 547px);
+  grid-column: 1/-1;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__conclusion {
+  -ms-grid-columns: minmax(0, 2fr) minmax(265px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(265px, 1fr);
+  margin-top: clamp(56px, 7.67vw, 92px);
+  margin-bottom: clamp(64px, 14vw, 168px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__conclusion .nebo-pitera__lead {
+  width: min(100%, clamp(510px, 36vw, 600px));
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__traffic {
+  max-width: 266px;
+  margin-bottom: clamp(34px, 7.4vw, 89px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__team {
+  display: -ms-grid;
+  display: grid;
+  gap: 22px;
+  margin-top: clamp(20px, 2.75vw, 33px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__team li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: clamp(14px, 2.75vw, 33px);
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__team img {
+  -webkit-box-flex: 0;
+  -ms-flex: none;
+  flex: none;
+  border-radius: 50%;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__team b {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__team p {
+  margin-top: 6px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__cta {
+  padding-block: clamp(42px, 5.33vw, 64px) clamp(48px, 5.83vw, 70px);
+  padding-inline: max(clamp(20px, 3.42vw, 41px), (100% - 1118px) / 2);
+  background: -o-linear-gradient(145.21deg, #6a89facc -35%, #5f5df0cc 160%), #fff;
+  background: linear-gradient(304.79deg, #6a89facc -35%, #5f5df0cc 160%), #fff;
+  color: #fff;
+  font-optical-sizing: none;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__cta p:first-child {
+  max-width: 640px;
+  font-size: 22px;
+  line-height: 24px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__cta p + p {
+  max-width: 574px;
+  margin-top: 30px;
+  line-height: 18px;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__cta strong {
+  font-weight: 600;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__cta a {
+  color: inherit;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera__cta a:hover,
+.case-custom .nebo-pitera-page .nebo-pitera__cta a:focus-visible {
+  text-decoration: underline;
+}
+
+.case-custom .nebo-pitera-page .nebo-pitera a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1051px) {
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-image {
+    width: min(68.42vw, 821px);
+  }
+}
+
+@media (max-width: 1050px) {
+
+  .case-custom .nebo-pitera-page .nebo-pitera__metrics .nebo-pitera__metric-yandex br {
+    display: none;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__cta p:first-child {
+    font-size: clamp(18px, 2.5vw, 20px);
+    line-height: 1.15;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__cta p:first-child br {
+    display: none;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera {
+    --nebo-muted: #595959;
+    --nebo-lead: var(--nebo-muted);
+  }
+}
+
+@media (max-width: 860px) {
+  .case-custom .nebo-pitera-page .nebo-pitera__reports {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__reports > img:not(.nebo-pitera__report-bg) {
+    max-width: 547px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .case-custom .nebo-pitera-page .nebo-pitera__cta br {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+
+  .case-custom .nebo-pitera-page .nebo-pitera__columns,
+  .case-custom .nebo-pitera-page .nebo-pitera__conclusion {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-image {
+    width: 100%;
+    max-width: 570px;
+    -ms-grid-column-align: center;
+    justify-self: center;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-intro {
+    padding-inline: var(--nebo-gutter);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-intro .nebo-pitera__copy {
+    margin-top: 0;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__round-photos {
+    margin-top: 26px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__seo-steps {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .case-custom .nebo-pitera-page .nebo-pitera__hero {
+    padding-top: 90px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__hero-bg {
+    height: calc(100% - 48px);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__features {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__booking-image {
+    width: min(62vw, 284px);
+    -ms-grid-column-align: center;
+    justify-self: center;
+    margin: -18px 0 -45px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1050px) {
+  .case-custom .nebo-pitera-page .nebo-pitera {
+    --nebo-section-gap: clamp(58px, 8vw, 84px);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__columns--wide,
+  .case-custom .nebo-pitera-page .nebo-pitera__development {
+    -ms-grid-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 42px);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__development {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__features {
+    -ms-grid-columns: minmax(0, 32%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 48px);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__features .nebo-pitera__copy {
+    max-width: 420px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__booking-image {
+    width: clamp(210px, 27vw, 284px);
+    -ms-grid-column-align: center;
+    justify-self: center;
+    margin-inline: 0;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-intro {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(22px, 4vw, 42px);
+    padding-inline: var(--nebo-gutter);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-intro .nebo-pitera__copy {
+    margin-top: 0;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tours-image {
+    width: 100%;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tour {
+    -ms-grid-columns: minmax(70px, 26%) minmax(0, 1fr);
+    grid-template-columns: minmax(70px, 26%) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__tour h3 {
+    margin-bottom: 12px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__round-photos {
+    margin-top: 48px;
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__round-photos img {
+    width: min(109px, 12vw);
+  }
+
+  .case-custom .nebo-pitera-page .nebo-pitera__copy,
+  .case-custom .nebo-pitera-page .nebo-pitera__tour {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}

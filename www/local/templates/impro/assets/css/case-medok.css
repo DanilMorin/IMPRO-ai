@@ -1,0 +1,1987 @@
+/* Only the supplied medok case; shared site CSS is unchanged. */
+
+
+@font-face {
+  font-family: "medok Inter Tight";
+  src: url("../fonts/inter-tight/InterTight-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+.case-custom .medok-page {
+  --font6: "medok Inter Tight", Arial, sans-serif;
+}
+
+.case-custom .medok-page .medok-case {
+  --medok-gutter: clamp(18px, 2.78vw, 64px);
+  --medok-pink: #ee6ea6;
+  color: #fff;
+  font-family: var(--font6);
+}
+
+.case-custom .medok-page .medok-hero {
+  padding: 144px var(--medok-gutter) 105px;
+}
+
+.case-custom .medok-page .medok-hero__breadcrumbs {
+  margin-bottom: 88px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.case-custom .medok-page .medok-hero__breadcrumbs ol {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-hero__breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.case-custom .medok-page .medok-hero__breadcrumbs a {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.case-custom .medok-page .medok-hero__title {
+  margin: 0;
+  font-size: clamp(36px, 4.31vw, 80px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-hero__tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.case-custom .medok-page .medok-hero__tag {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-hero__tag a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+
+.case-custom .medok-page .medok-hero__tag svg {
+  width: 15px;
+  height: 15px;
+}
+
+.case-custom .medok-page .medok-hero a:focus-visible {
+  outline: 2px solid var(--medok-pink);
+  outline-offset: 4px;
+}
+
+.case-custom .medok-page .medok-overview {
+  position: relative;
+  isolation: isolate;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-height: 67.2vw;
+  padding: 45px var(--medok-gutter);
+}
+
+.case-custom .medok-page .medok-overview__image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .medok-page .medok-overview__result {
+  max-width: 300px;
+}
+
+.case-custom .medok-page .medok-overview__percent {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  color: var(--medok-pink);
+  font-size: 70px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.case-custom .medok-page .medok-overview__result-title {
+  margin: 18px 0 0;
+  color: #ee6fa7;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-overview__note {
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-overview__details {
+  width: 51%;
+  margin-top: 240px;
+}
+
+.case-custom .medok-page .medok-overview__stats {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 42px;
+  margin: 0 0 28px;
+}
+
+.case-custom .medok-page .medok-overview__stats div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: reverse;
+  -ms-flex-direction: column-reverse;
+  flex-direction: column-reverse;
+}
+
+.case-custom .medok-page .medok-overview__stats dt {
+  margin-top: 6px;
+  font-size: 17px;
+}
+
+.case-custom .medok-page .medok-overview__stats dd {
+  margin: 0;
+  font-size: 70px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.case-custom .medok-page .medok-overview__heading {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .medok-page .medok-overview__direction {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+.case-custom .medok-page .medok-overview__description {
+  margin: 26px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  font-size: clamp(24px, 2.23vw, 42px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .medok-page .medok-task {
+  padding: 100px var(--medok-gutter) 50px;
+  color: #fff;
+}
+
+.case-custom .medok-page .medok-task__label {
+  display: inline-block;
+  margin: 0 0 30px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.case-custom .medok-page .medok-task__intro {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.case-custom .medok-page .medok-task__title {
+  max-width: 850px;
+  margin: 0;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-task__logo {
+  display: block;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: 192px;
+  height: auto;
+}
+
+.case-custom .medok-page .medok-task__columns {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 100px;
+}
+
+.case-custom .medok-page .medok-task__heading {
+  margin: 0 0 26px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-task__text,
+.case-custom .medok-page .medok-task__list {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-task__text {
+  max-width: 480px;
+}
+
+.case-custom .medok-page .medok-task__list {
+  display: -ms-grid;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-task__list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.case-custom .medok-page .medok-task__list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+}
+
+.case-custom .medok-page .medok-task__start {
+  margin-top: 74px;
+}
+
+.case-custom .medok-page .medok-task__steps {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[5];
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 38px;
+  margin: 0;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-task__steps li {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  min-height: 48px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: var(--medok-pink);
+  color: #0f0f0f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.case-custom .medok-page .medok-task__steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -25px;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #fff;
+  border-right: 1.5px solid #fff;
+  -webkit-transform: translateY(-50%) rotate(45deg);
+  -ms-transform: translateY(-50%) rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.case-custom .medok-page .medok-metrics {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr) minmax(0, 640px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+  gap: 48px;
+  padding: 64px var(--medok-gutter) 156px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.case-custom .medok-page .medok-metrics__actions {
+  position: relative;
+  -ms-flex-item-align: start;
+  -ms-grid-row-align: start;
+  align-self: start;
+  min-height: 296px;
+  padding-left: 112px;
+}
+
+.case-custom .medok-page .medok-metrics__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid #f08cb8;
+  color: #f08cb8;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  -webkit-writing-mode: vertical-rl;
+  -ms-writing-mode: tb-rl;
+  writing-mode: vertical-rl;
+  text-align: end;
+  white-space: nowrap;
+  -webkit-transform: rotate(180deg);
+  -ms-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+.case-custom .medok-page .medok-metrics__list {
+  display: -ms-grid;
+  display: grid;
+  gap: 28px;
+  margin: 0;
+}
+
+.case-custom .medok-page .medok-metrics__list dt {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-metrics__list dd {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-metrics__title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-metrics__subtitle {
+  margin: 12px 0 0;
+  color: #ed6ea7;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-metrics__text {
+  margin: 30px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-metrics__report {
+  margin-top: 76px;
+}
+
+.case-custom .medok-page .medok-metrics__badges {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-metrics__badges li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f0f0f;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.case-custom .medok-page .medok-metrics__badges img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+}
+
+.case-custom .medok-page .medok-metrics__report-link {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.case-custom .medok-page .medok-metrics__report-link:focus-visible {
+  outline: 2px solid var(--medok-pink);
+  outline-offset: 4px;
+}
+
+.case-custom .medok-page .medok-metrics__table {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .medok-page .medok-analysis {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr) minmax(0, 640px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+  gap: 48px;
+  padding: 64px var(--medok-gutter) 76px;
+}
+
+.case-custom .medok-page .medok-analysis__steps {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-row-align: start;
+  align-self: start;
+  gap: 38px;
+  width: 240px;
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-analysis__steps li {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f0f0f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.case-custom .medok-page .medok-analysis__steps li + li::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  -webkit-transform: translateX(-50%) rotate(45deg);
+  -ms-transform: translateX(-50%) rotate(45deg);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.case-custom .medok-page .medok-analysis__block + .medok-analysis__block {
+  margin-top: 64px;
+}
+
+.case-custom .medok-page .medok-analysis__title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-analysis__subtitle {
+  margin: 12px 0 0;
+  color: #ed6ea7;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-analysis__text {
+  margin: 30px 0 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-results {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #ed6ea7;
+  color: #fff;
+}
+
+.case-custom .medok-page .medok-results__solution,
+.case-custom .medok-page .medok-results__outcomes {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  min-height: 56.4vw;
+}
+
+.case-custom .medok-page .medok-results__solution {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-rows: (minmax(0, 1fr))[2];
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.case-custom .medok-page .medok-results__solution-text,
+.case-custom .medok-page .medok-results__hypothesis {
+  padding: 44px 40px;
+}
+
+.case-custom .medok-page .medok-results__hypothesis {
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.case-custom .medok-page .medok-results__title {
+  margin: 0;
+  color: #0f0f0f;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-results__lead {
+  margin: 12px 0 0;
+  max-width: 540px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.case-custom .medok-page .medok-results__text {
+  max-width: 540px;
+  margin: 32px 0 0;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.case-custom .medok-page .medok-results__value {
+  margin: 4px 0 20px;
+  font-size: clamp(44px, 4.31vw, 80px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.case-custom .medok-page .medok-results__note {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.case-custom .medok-page .medok-results__visual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.case-custom .medok-page .medok-results__visual img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .medok-page .medok-results__outcomes {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  padding-bottom: 40px;
+}
+
+.case-custom .medok-page .medok-results__header {
+  padding: 44px 40px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.case-custom .medok-page .medok-results__stats {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px 32px;
+  margin: 32px 40px;
+}
+
+.case-custom .medok-page .medok-results__stats div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+.case-custom .medok-page .medok-results__stats dt {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.case-custom .medok-page .medok-results__stats .medok-results__value {
+  -webkit-box-ordinal-group: 0;
+  -ms-flex-order: -1;
+  order: -1;
+  margin: 0 0 12px;
+  white-space: nowrap;
+}
+
+.case-custom .medok-page .medok-results__notice {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 22px;
+  margin: auto 28px 0 40px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.case-custom .medok-page .medok-results__notice h3 {
+  margin: 0 0 10px;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.case-custom .medok-page .medok-results__notice p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.case-custom .medok-page .medok-results__notice-icon {
+  display: -ms-grid;
+  display: grid;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+}
+
+.case-custom .medok-page .medok-limits,
+.case-custom .medok-page .medok-recommendations,
+.case-custom .medok-page .medok-benefits {
+  --follow-unit: clamp(1px, 0.0520833333vw, 2px);
+  padding: calc(64 * var(--follow-unit)) var(--medok-gutter);
+  font-size: calc(18 * var(--follow-unit));
+  line-height: 1.35;
+}
+
+.case-custom .medok-page .medok-follow-title {
+  margin: 0;
+  font-size: calc(42 * var(--follow-unit));
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.case-custom .medok-page .medok-follow-subtitle {
+  margin: calc(12 * var(--follow-unit)) 0 0;
+  color: #ed6ea7;
+  font-size: calc(20 * var(--follow-unit));
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.case-custom .medok-page .medok-limits {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(48 * var(--follow-unit));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.case-custom .medok-page .medok-limits__text {
+  max-width: calc(540 * var(--follow-unit));
+  margin: calc(32 * var(--follow-unit)) 0 0;
+  font-size: calc(16 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-limits__image {
+  width: calc(340 * var(--follow-unit));
+  max-width: 100%;
+  height: auto;
+  -ms-grid-column-align: end;
+  justify-self: end;
+  -ms-flex-item-align: center;
+  -ms-grid-row-align: center;
+  align-self: center;
+}
+
+.case-custom .medok-page .medok-limits__tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: calc(20 * var(--follow-unit));
+  margin: calc(28 * var(--follow-unit)) 0 0;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-limits__tags li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 10px;
+  padding: calc(12 * var(--follow-unit)) calc(24 * var(--follow-unit));
+  border-radius: 10px;
+  background: #fff;
+  color: #0f0f0f;
+  font-size: calc(14 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-limits__tags li::before {
+  content: "";
+  display: block;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: calc(19 * var(--follow-unit));
+  height: calc(19 * var(--follow-unit));
+  background: url("../img/cases/medok/unavailable.svg") center/contain no-repeat;
+}
+
+.case-custom .medok-page .medok-recommendations {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(48 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-recommendations__content {
+  -ms-grid-column: 2;
+  grid-column: 2;
+}
+
+.case-custom .medok-page .medok-recommendations__cards {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(20 * var(--follow-unit));
+  margin: calc(60 * var(--follow-unit)) 0 0;
+  padding: 0;
+  color: #0f0f0f;
+  font-size: calc(18 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-recommendations__cards li {
+  padding: calc(24 * var(--follow-unit)) calc(30 * var(--follow-unit));
+  border-radius: 12px;
+  background: #fff;
+}
+
+.case-custom .medok-page .medok-recommendations__cards h3,
+.case-custom .medok-page .medok-recommendations__cards p {
+  margin: 0 0 calc(8 * var(--follow-unit));
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.case-custom .medok-page .medok-recommendations__cards small {
+  display: block;
+  color: #999;
+  font-size: calc(14 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits {
+  padding-bottom: calc(100 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits__header,
+.case-custom .medok-page .medok-benefits__comparison {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(48 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits__header p {
+  margin: 0;
+}
+
+.case-custom .medok-page .medok-benefits__comparison {
+  margin-top: calc(120 * var(--follow-unit));
+  gap: 0;
+}
+
+.case-custom .medok-page .medok-benefits__column {
+  min-width: 0;
+  padding-right: calc(24 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits__column + .medok-benefits__column {
+  padding-right: 0;
+  padding-left: calc(24 * var(--follow-unit));
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.case-custom .medok-page .medok-benefits__label {
+  margin: 0;
+  padding: calc(10 * var(--follow-unit));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: calc(18 * var(--follow-unit));
+  font-weight: 500;
+  text-align: center;
+}
+
+.case-custom .medok-page .medok-benefits__current {
+  margin: calc(80 * var(--follow-unit)) 0 0;
+}
+
+.case-custom .medok-page .medok-benefits__possibilities {
+  margin-top: calc(80 * var(--follow-unit));
+  padding: calc(40 * var(--follow-unit));
+  border-radius: 12px;
+  background: #ffeff9;
+  color: #0f0f0f;
+}
+
+.case-custom .medok-page .medok-benefits__possibilities h3 {
+  margin: 0 0 calc(32 * var(--follow-unit));
+  color: #ed6ea7;
+  font-size: calc(20 * var(--follow-unit));
+  font-weight: 600;
+}
+
+.case-custom .medok-page .medok-benefits__possibilities ul {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(28 * var(--follow-unit));
+  margin: 0;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-benefits__possibilities li {
+  position: relative;
+  padding-left: calc(34 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits__possibilities li::before {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  width: calc(22 * var(--follow-unit));
+  height: calc(22 * var(--follow-unit));
+  border-radius: calc(5 * var(--follow-unit));
+  font-size: calc(14 * var(--follow-unit));
+  line-height: 1;
+  background: #ed6ea7;
+  color: #fff;
+}
+
+.case-custom .medok-page .medok-benefits__possibilities h4 {
+  margin: 0 0 8px;
+  font-size: calc(18 * var(--follow-unit));
+  font-weight: 600;
+}
+
+.case-custom .medok-page .medok-benefits__possibilities p {
+  margin: 0;
+  color: #999;
+  font-size: calc(14 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits__summary {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: calc(26 * var(--follow-unit));
+  margin-top: calc(60 * var(--follow-unit));
+  padding: calc(28 * var(--follow-unit));
+  border-radius: 12px;
+  background: #fff;
+  color: #999;
+}
+
+.case-custom .medok-page .medok-benefits__summary img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: calc(44 * var(--follow-unit));
+  height: calc(44 * var(--follow-unit));
+}
+
+.case-custom .medok-page .medok-benefits__summary h3 {
+  margin: 0 0 8px;
+  color: #ed6ea7;
+  font-size: calc(20 * var(--follow-unit));
+  font-weight: 600;
+}
+
+.case-custom .medok-page .medok-benefits__summary p {
+  margin: 0;
+}
+
+.case-custom .medok-page .medok-flow {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: calc(20 * var(--follow-unit));
+  margin: calc(48 * var(--follow-unit)) 0 0;
+  padding: 0;
+}
+
+.case-custom .medok-page .medok-flow li {
+  position: relative;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 0px;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: calc(14 * var(--follow-unit));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.case-custom .medok-page .medok-flow li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(28 * var(--follow-unit));
+  left: calc(-14 * var(--follow-unit));
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid #ed6ea7;
+  border-right: 1px solid #ed6ea7;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+.case-custom .medok-page .medok-flow__icon {
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: calc(60 * var(--follow-unit));
+  height: calc(60 * var(--follow-unit));
+  margin: 0 auto calc(20 * var(--follow-unit));
+  border: 1px solid #ed6ea7;
+  border-radius: 50%;
+}
+
+.case-custom .medok-page .medok-flow__icon img {
+  width: calc(26 * var(--follow-unit));
+  height: calc(26 * var(--follow-unit));
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.case-custom .medok-page .medok-analysis,
+.case-custom .medok-page .medok-benefits__summary {
+  --medok-copy-unit: clamp(1px, 0.0520833333vw, 2px);
+}
+
+.case-custom .medok-page .medok-analysis__text,
+.case-custom .medok-page .medok-benefits__summary p {
+  font-size: calc(16 * var(--medok-copy-unit));
+  line-height: 1.4;
+}
+
+.case-custom .medok-page .medok-benefits__summary h3 {
+  font-size: calc(18 * var(--medok-copy-unit));
+}
+
+.case-custom .medok-page .medok-benefits__summary > div,
+.case-custom .medok-page .medok-analysis__content {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.case-custom .medok-page .medok-cta {
+  --cta-unit: clamp(1px, 0.0520833333vw, 2px);
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  min-height: calc(400 * var(--cta-unit));
+  background: #ffeff9;
+  color: #999;
+}
+
+.case-custom .medok-page .medok-cta__image {
+  display: block;
+  -ms-flex-item-align: end;
+  -ms-grid-row-align: end;
+  align-self: end;
+  -ms-grid-column-align: center;
+  justify-self: center;
+  width: 90%;
+  max-height: calc(400 * var(--cta-unit));
+  height: auto;
+  -o-object-fit: contain;
+  object-fit: contain;
+  -o-object-position: center bottom;
+  object-position: center bottom;
+}
+
+.case-custom .medok-page .medok-cta__content {
+  padding: calc(60 * var(--cta-unit)) calc(40 * var(--cta-unit)) calc(60 * var(--cta-unit)) 0;
+}
+
+.case-custom .medok-page .medok-cta__title {
+  margin: 0;
+  color: #ed6ea7;
+  font-size: calc(32 * var(--cta-unit));
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.case-custom .medok-page .medok-cta__text {
+  max-width: calc(620 * var(--cta-unit));
+  margin: calc(24 * var(--cta-unit)) 0 0;
+  font-size: calc(14 * var(--cta-unit));
+  line-height: 1.35;
+}
+
+.case-custom .medok-page .medok-cta__button {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: calc(20 * var(--cta-unit));
+  margin-top: calc(36 * var(--cta-unit));
+  padding: calc(14 * var(--cta-unit)) calc(20 * var(--cta-unit));
+  border-radius: 10px;
+  background: #0f0f0f;
+  color: #fff;
+  font-size: calc(14 * var(--cta-unit));
+  line-height: 1.2;
+}
+
+.case-custom .medok-page .medok-cta__button span {
+  font-size: 1.5em;
+  line-height: 0.8;
+}
+
+.case-custom .medok-page .medok-cta__button:hover {
+  background: #333;
+}
+
+.case-custom .medok-page .medok-cta__button:focus-visible {
+  outline: 2px solid #ed6ea7;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1921px) {
+
+  .case-custom .medok-page .medok-case {
+    --medok-wide-unit: clamp(1px, 0.0520833333vw, 2px);
+    --medok-gutter: calc(54 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-hero {
+    padding-top: calc(144 * var(--medok-wide-unit));
+    padding-bottom: calc(105 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-hero__title {
+    font-size: calc(80 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-hero__breadcrumbs {
+    margin-bottom: calc(88 * var(--medok-wide-unit));
+    font-size: calc(14 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-hero__tags {
+    margin-top: calc(40 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-hero__tag {
+    padding: calc(7 * var(--medok-wide-unit)) calc(10 * var(--medok-wide-unit));
+    font-size: calc(13 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__title,
+  .case-custom .medok-page .medok-metrics__title,
+  .case-custom .medok-page .medok-analysis__title,
+  .case-custom .medok-page .medok-results__title {
+    font-size: calc(42 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__heading,
+  .case-custom .medok-page .medok-metrics__subtitle,
+  .case-custom .medok-page .medok-metrics__list dt,
+  .case-custom .medok-page .medok-analysis__subtitle,
+  .case-custom .medok-page .medok-results__lead {
+    font-size: calc(20 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__text,
+  .case-custom .medok-page .medok-task__list,
+  .case-custom .medok-page .medok-metrics__text,
+  .case-custom .medok-page .medok-metrics__badges li {
+    font-size: calc(16 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-analysis__text,
+  .case-custom .medok-page .medok-results__text,
+  .case-custom .medok-page .medok-results__stats dt {
+    font-size: calc(18 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics,
+  .case-custom .medok-page .medok-analysis {
+    -ms-grid-columns: minmax(0, 1fr) minmax(0, clamp(640px, calc(58.541667vw - 484px), 1764px));
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(640px, calc(58.541667vw - 484px), 1764px));
+    gap: calc(48 * var(--medok-wide-unit));
+    padding-top: calc(64 * var(--medok-wide-unit));
+    padding-bottom: calc(80 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics__actions {
+    min-height: calc(296 * var(--medok-wide-unit));
+    padding-left: calc(112 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics__label {
+    padding-left: calc(16 * var(--medok-wide-unit));
+    font-size: calc(22 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics__list {
+    gap: calc(28 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics__list dd,
+  .case-custom .medok-page .medok-results__note,
+  .case-custom .medok-page .medok-results__notice {
+    font-size: calc(14 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics__report {
+    margin-top: calc(60 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-metrics__badges li {
+    min-height: calc(54 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-analysis__steps {
+    width: calc(240 * var(--medok-wide-unit));
+    gap: calc(38 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-analysis__steps li {
+    min-height: calc(48 * var(--medok-wide-unit));
+    font-size: calc(14 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-analysis__steps li + li::before {
+    top: calc(-26 * var(--medok-wide-unit));
+    width: calc(8 * var(--medok-wide-unit));
+    height: calc(8 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-analysis__block + .medok-analysis__block {
+    margin-top: calc(64 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task {
+    padding-top: calc(100 * var(--medok-wide-unit));
+    padding-bottom: calc(50 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__title {
+    max-width: calc(850 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__text {
+    max-width: calc(480 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__logo {
+    width: calc(192 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-task__steps li {
+    min-height: calc(48 * var(--medok-wide-unit));
+    font-size: calc(14 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-results__visual img {
+    -o-object-position: center top;
+    object-position: center top;
+  }
+
+  .case-custom .medok-page .medok-results__visual--mascot {
+    background: #ffeffa;
+  }
+
+  .case-custom .medok-page .medok-results__visual--mascot img {
+    -o-object-fit: contain;
+    object-fit: contain;
+  }
+
+  .case-custom .medok-page .medok-results__solution,
+  .case-custom .medok-page .medok-results__outcomes {
+    min-height: clamp(1083px, calc(565px + 26.958333vw), 1600px);
+  }
+
+  .case-custom .medok-page .medok-results__solution-text,
+  .case-custom .medok-page .medok-results__hypothesis,
+  .case-custom .medok-page .medok-results__header {
+    padding: calc(44 * var(--medok-wide-unit)) calc(40 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-results__lead,
+  .case-custom .medok-page .medok-results__text {
+    max-width: calc(760 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-results__value {
+    font-size: calc(80 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-results__stats {
+    gap: calc(42 * var(--medok-wide-unit)) calc(32 * var(--medok-wide-unit));
+    margin: calc(32 * var(--medok-wide-unit)) calc(40 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-results__notice {
+    gap: calc(22 * var(--medok-wide-unit));
+    margin-right: calc(28 * var(--medok-wide-unit));
+    margin-left: calc(40 * var(--medok-wide-unit));
+    padding: calc(20 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview {
+    padding-top: calc(45 * var(--medok-wide-unit));
+    padding-bottom: calc(45 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview__result {
+    max-width: calc(300 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview__percent,
+  .case-custom .medok-page .medok-overview__stats dd {
+    font-size: calc(70 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview__result-title,
+  .case-custom .medok-page .medok-overview__stats dt,
+  .case-custom .medok-page .medok-overview__direction {
+    font-size: calc(17 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview__note {
+    font-size: calc(14 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview__heading {
+    font-size: calc(32 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-overview__description {
+    font-size: calc(42 * var(--medok-wide-unit));
+  }
+
+  .case-custom .medok-page .medok-analysis__text {
+    font-size: calc(16 * var(--medok-wide-unit));
+  }
+}
+
+@media (max-width: 1200px) {
+
+  .case-custom .medok-page .medok-metrics {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-custom .medok-page .medok-analysis {
+    -ms-grid-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .case-custom .medok-page .medok-results__title {
+    font-size: 28px;
+  }
+
+  .case-custom .medok-page .medok-results__solution-text,
+  .case-custom .medok-page .medok-results__hypothesis,
+  .case-custom .medok-page .medok-results__header {
+    padding: 28px 24px;
+  }
+
+  .case-custom .medok-page .medok-results__lead {
+    font-size: 18px;
+  }
+
+  .case-custom .medok-page .medok-results__text {
+    font-size: 16px;
+  }
+
+  .case-custom .medok-page .medok-results__stats {
+    gap: 28px 20px;
+    margin: 28px 24px;
+  }
+
+  .case-custom .medok-page .medok-results__stats dt {
+    font-size: 16px;
+  }
+
+  .case-custom .medok-page .medok-results__value {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  .case-custom .medok-page .medok-results__notice {
+    gap: 12px;
+    margin-right: 24px;
+    margin-left: 24px;
+    padding: 16px;
+  }
+
+  .case-custom .medok-page .medok-follow-title {
+    font-size: 28px;
+  }
+
+  .case-custom .medok-page .medok-benefits__header {
+    gap: 32px;
+  }
+
+  .case-custom .medok-page .medok-flow {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .case-custom .medok-page .medok-flow li {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .case-custom .medok-page .medok-flow li + li::before {
+    top: -20px;
+    left: 26px;
+    -webkit-transform: rotate(135deg);
+    -ms-transform: rotate(135deg);
+    transform: rotate(135deg);
+  }
+
+  .case-custom .medok-page .medok-flow__icon {
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .case-custom .medok-page .medok-analysis__subtitle {
+    font-size: 18px;
+  }
+
+  .case-custom .medok-page .medok-cta__title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 1000px) {
+
+  .case-custom .medok-page .medok-hero {
+    padding-top: 120px;
+    padding-bottom: 70px;
+  }
+
+  .case-custom .medok-page .medok-hero__breadcrumbs {
+    margin-bottom: 60px;
+  }
+
+  .case-custom .medok-page .medok-overview {
+    min-height: 740px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .case-custom .medok-page .medok-overview__details {
+    width: 60%;
+    margin-top: 180px;
+  }
+
+  .case-custom .medok-page .medok-overview__stats dd {
+    font-size: 56px;
+  }
+
+  .case-custom .medok-page .medok-task {
+    padding-top: 64px;
+  }
+
+  .case-custom .medok-page .medok-task__intro {
+    gap: 32px;
+  }
+
+  .case-custom .medok-page .medok-task__title {
+    font-size: 28px;
+  }
+
+  .case-custom .medok-page .medok-task__logo {
+    width: 140px;
+  }
+
+  .case-custom .medok-page .medok-task__columns {
+    gap: 32px;
+    margin-top: 64px;
+  }
+
+  .case-custom .medok-page .medok-task__steps {
+    gap: 24px;
+  }
+
+  .case-custom .medok-page .medok-task__steps li + li::before {
+    left: -18px;
+  }
+
+  .case-custom .medok-page .medok-metrics {
+    gap: 32px;
+    padding-bottom: 80px;
+  }
+
+  .case-custom .medok-page .medok-metrics__actions {
+    padding-left: 64px;
+  }
+
+  .case-custom .medok-page .medok-metrics__title {
+    font-size: 28px;
+  }
+
+  .case-custom .medok-page .medok-metrics__badges {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .medok-page .medok-analysis {
+    gap: 32px;
+  }
+
+  .case-custom .medok-page .medok-analysis__title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .case-custom .medok-page .medok-hero {
+    padding-top: 100px;
+    padding-bottom: 48px;
+  }
+
+  .case-custom .medok-page .medok-hero__breadcrumbs {
+    margin-bottom: 40px;
+    font-size: 12px;
+  }
+
+  .case-custom .medok-page .medok-hero__title {
+    font-size: clamp(28px, 7vw, 32px);
+    line-height: 1.05;
+  }
+
+  .case-custom .medok-page .medok-hero__break {
+    display: none;
+  }
+
+  .case-custom .medok-page .medok-hero__tags {
+    margin-top: 28px;
+  }
+
+  .case-custom .medok-page .medok-overview {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: #343030;
+  }
+
+  .case-custom .medok-page .medok-overview__image {
+    position: relative;
+    z-index: 0;
+    display: block;
+    height: auto;
+  }
+
+  .case-custom .medok-page .medok-overview__result,
+  .case-custom .medok-page .medok-overview__details {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px var(--medok-gutter);
+  }
+
+  .case-custom .medok-page .medok-overview__percent {
+    font-size: 60px;
+  }
+
+  .case-custom .medok-page .medok-overview__details {
+    padding-top: 10px;
+    padding-bottom: 40px;
+  }
+
+  .case-custom .medok-page .medok-overview__description {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .case-custom .medok-page .medok-task {
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+
+  .case-custom .medok-page .medok-task__intro {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .case-custom .medok-page .medok-task__title {
+    font-size: 24px;
+  }
+
+  .case-custom .medok-page .medok-task__logo {
+    width: 112px;
+  }
+
+  .case-custom .medok-page .medok-task__columns {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .case-custom .medok-page .medok-task__heading {
+    margin-bottom: 18px;
+  }
+
+  .case-custom .medok-page .medok-task__start {
+    margin-top: 40px;
+  }
+
+  .case-custom .medok-page .medok-task__steps {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .case-custom .medok-page .medok-task__steps li + li::before {
+    top: -20px;
+    left: 50%;
+    -webkit-transform: translateX(-50%) rotate(135deg);
+    -ms-transform: translateX(-50%) rotate(135deg);
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  .case-custom .medok-page .medok-metrics {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .case-custom .medok-page .medok-metrics__actions {
+    padding-left: 52px;
+  }
+
+  .case-custom .medok-page .medok-metrics__label {
+    font-size: 20px;
+  }
+
+  .case-custom .medok-page .medok-metrics__title {
+    font-size: 24px;
+  }
+
+  .case-custom .medok-page .medok-metrics__report {
+    margin-top: 32px;
+  }
+
+  .case-custom .medok-page .medok-analysis {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .case-custom .medok-page .medok-analysis__steps {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .case-custom .medok-page .medok-analysis__block + .medok-analysis__block {
+    margin-top: 40px;
+  }
+
+  .case-custom .medok-page .medok-analysis__title {
+    font-size: 24px;
+  }
+
+  .case-custom .medok-page .medok-overview__heading {
+    font-size: 26px;
+  }
+
+  .case-custom .medok-page .medok-results {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .medok-page .medok-results__solution {
+    -ms-grid-rows: auto auto;
+    grid-template-rows: auto auto;
+  }
+
+  .case-custom .medok-page .medok-results__title {
+    font-size: 24px;
+  }
+
+  .case-custom .medok-page .medok-results__solution-text,
+  .case-custom .medok-page .medok-results__hypothesis,
+  .case-custom .medok-page .medok-results__header {
+    padding: 28px 18px;
+  }
+
+  .case-custom .medok-page .medok-results__visual {
+    aspect-ratio: 1444/1608;
+  }
+
+  .case-custom .medok-page .medok-results__visual--mascot {
+    -webkit-box-ordinal-group: 2;
+    -ms-flex-order: 1;
+    order: 1;
+  }
+
+  .case-custom .medok-page .medok-results__value {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+
+  .case-custom .medok-page .medok-results__stats {
+    gap: 28px 16px;
+    margin: 28px 18px;
+  }
+
+  .case-custom .medok-page .medok-results__stats dt {
+    font-size: 15px;
+  }
+
+  .case-custom .medok-page .medok-results__notice {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .case-custom .medok-page .medok-limits,
+  .case-custom .medok-page .medok-recommendations,
+  .case-custom .medok-page .medok-benefits {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .case-custom .medok-page .medok-follow-title {
+    font-size: 24px;
+  }
+
+  .case-custom .medok-page .medok-limits,
+  .case-custom .medok-page .medok-recommendations,
+  .case-custom .medok-page .medok-benefits__header,
+  .case-custom .medok-page .medok-benefits__comparison {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .case-custom .medok-page .medok-limits__image {
+    width: 240px;
+    -ms-grid-column-align: center;
+    justify-self: center;
+  }
+
+  .case-custom .medok-page .medok-recommendations__content {
+    grid-column: auto;
+  }
+
+  .case-custom .medok-page .medok-recommendations__cards,
+  .case-custom .medok-page .medok-benefits__comparison {
+    margin-top: 32px;
+  }
+
+  .case-custom .medok-page .medok-benefits__column {
+    padding-right: 0;
+  }
+
+  .case-custom .medok-page .medok-benefits__column + .medok-benefits__column {
+    padding: 32px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-left: 0;
+  }
+
+  .case-custom .medok-page .medok-benefits__current,
+  .case-custom .medok-page .medok-benefits__possibilities {
+    margin-top: 32px;
+  }
+
+  .case-custom .medok-page .medok-benefits__possibilities {
+    padding: 24px 18px;
+  }
+
+  .case-custom .medok-page .medok-benefits__summary {
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .case-custom .medok-page .medok-analysis__title {
+    font-size: 22px;
+  }
+
+  .case-custom .medok-page .medok-analysis__subtitle {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .case-custom .medok-page .medok-analysis__text,
+  .case-custom .medok-page .medok-benefits__summary p {
+    font-size: 14px;
+  }
+
+  .case-custom .medok-page .medok-analysis__text {
+    margin-top: 20px;
+  }
+
+  .case-custom .medok-page .medok-benefits__summary h3 {
+    font-size: 16px;
+  }
+
+  .case-custom .medok-page .medok-benefits__summary img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .case-custom .medok-page .medok-cta {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .case-custom .medok-page .medok-cta__image {
+    -webkit-box-ordinal-group: 2;
+    -ms-flex-order: 1;
+    order: 1;
+    width: 90%;
+    max-height: 320px;
+  }
+
+  .case-custom .medok-page .medok-cta__content {
+    padding: 32px 18px;
+  }
+
+  .case-custom .medok-page .medok-cta__title {
+    font-size: 24px;
+  }
+
+  .case-custom .medok-page .medok-cta__button {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1200px) {
+  .case-custom .medok-page .medok-hero__title {
+    font-size: clamp(30px, 3.5vw, 40px);
+  }
+
+  .case-custom .medok-page .medok-task__title,
+  .case-custom .medok-page .medok-metrics__title,
+  .case-custom .medok-page .medok-analysis__title {
+    font-size: 28px;
+  }
+
+  .case-custom .medok-page .medok-overview__heading {
+    font-size: 28px;
+  }
+
+  .case-custom .medok-page .medok-recommendations {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .medok-page .medok-recommendations__content {
+    grid-column: auto;
+    text-align: left;
+  }
+
+  .case-custom .medok-page .medok-recommendations__cards {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .case-custom .medok-page [data-mr8-prepared] {
+    opacity: 0;
+    -webkit-transform: translateY(12px);
+    -ms-transform: translateY(12px);
+    transform: translateY(12px);
+  }
+
+  .case-custom .medok-page [data-mr8-prepared][data-mr8-revealed] {
+    -webkit-transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), -webkit-transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), -webkit-transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    -o-transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1), -webkit-transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+}

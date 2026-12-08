@@ -1,0 +1,1772 @@
+/* Lenta case only; extracted from the supplied app.css. */
+
+
+@font-face {
+  font-family: "Lenta Hauora";
+  src: url("../fonts/hauora/Hauora-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.case-custom .lenta-page .lenta-section {
+  width: calc(100% - 100 * var(--lenta-scale));
+  margin: 0 auto var(--lenta-section-gap);
+  overflow: visible;
+  font-family: var(--font9);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .lenta-page .lenta-section__label {
+  display: inline-block;
+  padding: calc(3 * var(--lenta-scale)) calc(8 * var(--lenta-scale));
+  border-radius: calc(5 * var(--lenta-scale));
+  background: var(--lenta-heading-color);
+  font-size: calc(12 * var(--lenta-scale));
+  line-height: 1.4;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-section__label::before {
+  content: "• ";
+}
+
+.case-custom .lenta-page .lenta-section__label--light {
+  background: #fff;
+  color: #ff3c60;
+}
+
+.case-custom .lenta-page .lenta-section__title {
+  margin-top: calc(22 * var(--lenta-scale));
+  font-size: calc(26 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 135%;
+  color: var(--lenta-heading-color);
+}
+
+.case-custom .lenta-page .lenta-section__text {
+  margin-top: calc(20 * var(--lenta-scale));
+  font-size: calc(15 * var(--lenta-scale));
+  line-height: 1.4;
+  color: #1d1d1d;
+}
+
+.case-custom .lenta-page .lenta-task {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: calc(40 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-task__content {
+  max-width: calc(620 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-task__client {
+  max-width: calc(390 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-task__tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  -ms-flex-line-pack: start;
+  align-content: flex-start;
+  gap: calc(5 * var(--lenta-scale));
+  width: calc(196 * var(--lenta-scale));
+  margin-top: calc(42 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-task__tags li {
+  padding: calc(5 * var(--lenta-scale)) calc(10 * var(--lenta-scale));
+  border: 1px solid var(--lenta-heading-color);
+  border-radius: 100px;
+  font-size: calc(10 * var(--lenta-scale));
+  line-height: 1.2;
+  color: var(--lenta-heading-color);
+}
+
+.case-custom .lenta-page .lenta-landing {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 40% 1fr;
+  grid-template-columns: 40% 1fr;
+  gap: calc(30 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-landing__content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(35 * var(--lenta-scale)) calc(44 * var(--lenta-scale)) calc(45 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+  background: #ff3c60;
+  text-align: center;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-landing__content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/cases/lenta/background.svg") center/cover;
+  -webkit-transform: rotate(80deg) scale(1.8);
+  -ms-transform: rotate(80deg) scale(1.8);
+  transform: rotate(80deg) scale(1.8);
+}
+
+.case-custom .lenta-page .lenta-landing__title {
+  margin-top: calc(26 * var(--lenta-scale));
+  font-size: calc(20 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.case-custom .lenta-page .lenta-landing__features {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(26 * var(--lenta-scale));
+  margin: calc(38 * var(--lenta-scale)) 0 0;
+  padding: 0;
+  counter-reset: landing-feature;
+  text-align: left;
+}
+
+.case-custom .lenta-page .lenta-landing__features li {
+  position: relative;
+  padding-left: calc(55 * var(--lenta-scale));
+  font-size: calc(13 * var(--lenta-scale));
+  line-height: 1.35;
+  counter-increment: landing-feature;
+}
+
+.case-custom .lenta-page .lenta-landing__features li::before {
+  content: counter(landing-feature);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: calc(27 * var(--lenta-scale));
+  height: calc(27 * var(--lenta-scale));
+  border-radius: calc(6 * var(--lenta-scale));
+  background: #fff;
+  font-size: calc(16 * var(--lenta-scale));
+  color: #ff3c60;
+}
+
+.case-custom .lenta-page .lenta-landing__visual {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(410 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+  background: #f6f6f6;
+}
+
+.case-custom .lenta-page .lenta-landing__globe {
+  position: absolute;
+  top: calc(38 * var(--lenta-scale));
+  right: calc(36 * var(--lenta-scale));
+  width: calc(84 * var(--lenta-scale));
+  height: calc(84 * var(--lenta-scale));
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-landing__phones {
+  position: absolute;
+  top: calc(35 * var(--lenta-scale));
+  left: 50%;
+  display: block;
+  width: 64%;
+  height: auto;
+  -webkit-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+
+.case-custom .lenta-page .lenta-bots {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: calc(32 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__content {
+  max-width: calc(570 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__platforms {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  gap: 0;
+}
+
+.case-custom .lenta-page .lenta-bots__platforms img {
+  display: block;
+  width: calc(54 * var(--lenta-scale));
+  height: calc(54 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__showcase {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 40% 40%;
+  grid-template-columns: 40% 40%;
+  grid-template-areas: "result how" "quizzes stages";
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  -ms-flex-preferred-size: 100%;
+  flex-basis: 100%;
+  min-width: 0;
+  margin-top: calc(60 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__result {
+  -ms-grid-row: 1;
+  -ms-grid-column: 1;
+  grid-area: result;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: calc(140 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__how {
+  -ms-grid-row: 1;
+  -ms-grid-column: 2;
+  grid-area: how;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: calc(400 * var(--lenta-scale));
+  padding: calc(34 * var(--lenta-scale)) calc(44 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+  background: #429ff7;
+  text-align: center;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-bots__how::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/cases/lenta/background.svg") center/cover;
+  -webkit-transform: rotate(70deg) scale(1.8);
+  -ms-transform: rotate(70deg) scale(1.8);
+  transform: rotate(70deg) scale(1.8);
+}
+
+.case-custom .lenta-page .lenta-bots__how .lenta-section__label {
+  color: #308ff0;
+}
+
+.case-custom .lenta-page .lenta-bots__how-title {
+  margin-top: calc(26 * var(--lenta-scale));
+  font-size: calc(18 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.case-custom .lenta-page .lenta-bots__features {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(28 * var(--lenta-scale));
+  margin: calc(38 * var(--lenta-scale)) 0 0;
+  padding: 0;
+  counter-reset: bot-feature;
+  text-align: left;
+}
+
+.case-custom .lenta-page .lenta-bots__features li {
+  position: relative;
+  padding-left: calc(54 * var(--lenta-scale));
+  font-size: calc(12 * var(--lenta-scale));
+  line-height: 1.4;
+  counter-increment: bot-feature;
+}
+
+.case-custom .lenta-page .lenta-bots__features li::before {
+  content: counter(bot-feature);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: calc(27 * var(--lenta-scale));
+  height: calc(27 * var(--lenta-scale));
+  border-radius: calc(6 * var(--lenta-scale));
+  background: #fff;
+  font-size: calc(16 * var(--lenta-scale));
+  color: #308ff0;
+}
+
+.case-custom .lenta-page .lenta-bots__icon {
+  display: block;
+  width: calc(100 * var(--lenta-scale));
+  height: auto;
+  margin: calc(34 * var(--lenta-scale)) auto 0;
+  opacity: 0.2;
+}
+
+.case-custom .lenta-page .lenta-bots__quizzes {
+  -ms-grid-row: 2;
+  -ms-grid-column: 1;
+  grid-area: quizzes;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: calc(24 * var(--lenta-scale));
+  padding-top: calc(70 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__quiz {
+  display: block;
+  width: calc(195 * var(--lenta-scale));
+  max-width: calc(50% - 12 * var(--lenta-scale));
+  height: auto;
+}
+
+.case-custom .lenta-page .lenta-bots__quiz--school {
+  width: calc(196 * var(--lenta-scale));
+  margin-top: calc(120 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-bots__stages {
+  -ms-grid-row: 2;
+  -ms-grid-column: 2;
+  grid-area: stages;
+  min-width: 0;
+}
+
+.case-custom .lenta-page .lenta-bots__stage-list {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(8 * var(--lenta-scale));
+  margin-top: calc(22 * var(--lenta-scale));
+  font-size: calc(15 * var(--lenta-scale));
+  line-height: 1.4;
+}
+
+.case-custom .lenta-page .lenta-bots__stage-list li {
+  position: relative;
+  padding-left: 0.7em;
+}
+
+.case-custom .lenta-page .lenta-bots__stage-list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+.case-custom .lenta-page .lenta-bots__summary {
+  -ms-flex-preferred-size: 100%;
+  flex-basis: 100%;
+  max-width: calc(640 * var(--lenta-scale));
+  margin-top: calc(var(--lenta-section-gap) - 32 * var(--lenta-scale));
+  font-size: calc(26 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 135%;
+  color: var(--lenta-heading-color);
+}
+
+.case-custom .lenta-page .lenta-challenges {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: auto;
+  margin: 0 calc(12 * var(--lenta-scale)) var(--lenta-section-gap);
+  padding: calc(34 * var(--lenta-scale)) calc(120 * var(--lenta-scale)) calc(58 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+  background: #078aff;
+  font-family: var(--font9);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-challenges::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/cases/lenta/challenges-background.svg") center/cover no-repeat;
+}
+
+.case-custom .lenta-page .lenta-challenges .lenta-section__label {
+  color: #078aff;
+}
+
+.case-custom .lenta-page .lenta-challenges__title {
+  margin-top: calc(32 * var(--lenta-scale));
+  font-size: calc(26 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 135%;
+}
+
+.case-custom .lenta-page .lenta-challenges__list {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  -ms-grid-rows: (auto)[3];
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: calc(10 * var(--lenta-scale)) calc(48 * var(--lenta-scale));
+  margin-top: calc(60 * var(--lenta-scale));
+  text-align: left;
+}
+
+.case-custom .lenta-page .lenta-challenges__list li {
+  position: relative;
+  padding-left: calc(32 * var(--lenta-scale));
+  font-size: calc(15 * var(--lenta-scale));
+  line-height: 1.4;
+}
+
+.case-custom .lenta-page .lenta-challenges__list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(20 * var(--lenta-scale));
+  height: calc(20 * var(--lenta-scale));
+  background: url("../img/cases/lenta/challenge-icon.svg") center/contain no-repeat;
+}
+
+.case-custom .lenta-page .lenta-results {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 48% 44%;
+  grid-template-columns: 48% 44%;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+}
+
+.case-custom .lenta-page .lenta-results__main {
+  min-width: 0;
+}
+
+.case-custom .lenta-page .lenta-results__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(54 * var(--lenta-scale)) calc(48 * var(--lenta-scale)) calc(40 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+  background: #ff3c60;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-results__card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/cases/lenta/background.svg") center/cover;
+  -webkit-transform: rotate(80deg) scale(1.8);
+  -ms-transform: rotate(80deg) scale(1.8);
+  transform: rotate(80deg) scale(1.8);
+}
+
+.case-custom .lenta-page .lenta-results__card .lenta-section__label {
+  font-size: calc(12 * var(--lenta-scale));
+  font-weight: 500;
+}
+
+.case-custom .lenta-page .lenta-results__intro {
+  max-width: calc(330 * var(--lenta-scale));
+  margin-top: calc(26 * var(--lenta-scale));
+  font-size: calc(18 * var(--lenta-scale));
+  line-height: 1.3;
+}
+
+.case-custom .lenta-page .lenta-results__features {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(28 * var(--lenta-scale));
+  margin: calc(26 * var(--lenta-scale)) 0 0;
+  padding: 0;
+  counter-reset: result-feature;
+}
+
+.case-custom .lenta-page .lenta-results__features li {
+  position: relative;
+  padding-left: calc(46 * var(--lenta-scale));
+  font-size: calc(15 * var(--lenta-scale));
+  line-height: 1.3;
+  counter-increment: result-feature;
+}
+
+.case-custom .lenta-page .lenta-results__features li::before {
+  content: counter(result-feature);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: calc(27 * var(--lenta-scale));
+  height: calc(27 * var(--lenta-scale));
+  border-radius: calc(6 * var(--lenta-scale));
+  background: #fff;
+  color: #ff3c60;
+}
+
+.case-custom .lenta-page .lenta-results__description {
+  margin-top: calc(34 * var(--lenta-scale));
+  font-size: calc(15 * var(--lenta-scale));
+  line-height: 1.35;
+}
+
+.case-custom .lenta-page .lenta-results__team {
+  margin-top: var(--lenta-section-gap);
+}
+
+.case-custom .lenta-page .lenta-results__team .lenta-section__label {
+  font-weight: 500;
+}
+
+.case-custom .lenta-page .lenta-results__people {
+  display: -ms-grid;
+  display: grid;
+  gap: calc(24 * var(--lenta-scale));
+  margin-top: calc(40 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-results__people li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: calc(26 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-results__people img {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: calc(68 * var(--lenta-scale));
+  height: calc(68 * var(--lenta-scale));
+  border-radius: 50%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .lenta-page .lenta-results__name {
+  font-size: calc(18 * var(--lenta-scale));
+  line-height: 1.35;
+}
+
+.case-custom .lenta-page .lenta-results__role {
+  margin-top: calc(4 * var(--lenta-scale));
+  font-size: calc(16 * var(--lenta-scale));
+  line-height: 1.35;
+  color: #929292;
+}
+
+.case-custom .lenta-page .lenta-results__phone {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: calc(274 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-results__closing {
+  grid-column: 1/-1;
+  position: relative;
+  margin-top: var(--lenta-section-gap);
+  text-align: center;
+}
+
+.case-custom .lenta-page .lenta-results__arrow {
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% + 54 * var(--lenta-scale));
+  width: calc(144 * var(--lenta-scale));
+  height: auto;
+}
+
+.case-custom .lenta-page .lenta-results__agency {
+  display: block;
+  width: calc(75 * var(--lenta-scale));
+  margin: 0 auto;
+}
+
+.case-custom .lenta-page .lenta-results__agency img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .lenta-page .lenta-results__agency:focus-visible {
+  outline: 2px solid var(--lenta-heading-color);
+  outline-offset: 4px;
+}
+
+.case-custom .lenta-page .lenta-results__invitation {
+  max-width: calc(640 * var(--lenta-scale));
+  margin: calc(22 * var(--lenta-scale)) auto 0;
+  font-size: calc(26 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 135%;
+  color: var(--lenta-heading-color);
+}
+
+.case-custom .lenta-page .lenta-hero::after,
+.case-custom .lenta-page .lenta-landing__content::after,
+.case-custom .lenta-page .lenta-bots__how::after,
+.case-custom .lenta-page .lenta-results__card::after,
+.case-custom .lenta-page .lenta-challenges::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: url("../img/cases/lenta/grain.svg") repeat;
+  opacity: 0.2;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.case-custom .lenta-page {
+  --font9: "Lenta Hauora", sans-serif;
+  --lenta-scale: clamp(1px, 0.083333vw, 1.6px);
+  --lenta-section-gap: clamp(48px, 8.333333vw, 160px);
+  --lenta-heading-color: #3b3dba;
+  background: #0f0f0f;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-page__content {
+  display: flow-root;
+  background: #fff;
+  color: #1d1d1d;
+}
+
+.case-custom .lenta-page .lenta-hero {
+  position: relative;
+  isolation: isolate;
+  width: auto;
+  overflow: visible;
+  margin: calc(16 * var(--lenta-scale)) calc(12 * var(--lenta-scale)) calc(200 * var(--lenta-scale));
+  padding: calc(26 * var(--lenta-scale)) 20px 0;
+  min-height: calc(683 * var(--lenta-scale));
+  border-radius: calc(60 * var(--lenta-scale));
+  background: #4542bc;
+  font-family: var(--font9);
+  text-align: center;
+  color: #fff;
+}
+
+.case-custom .lenta-page .lenta-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: url("../img/cases/lenta/background.svg") center/100% 100% no-repeat, -o-linear-gradient(330deg, #5652c6, #3937b5);
+  background: url("../img/cases/lenta/background.svg") center/100% 100% no-repeat, linear-gradient(120deg, #5652c6, #3937b5);
+}
+
+.case-custom .lenta-page .lenta-hero__agency {
+  display: block;
+  width: calc(75 * var(--lenta-scale));
+  margin: 0 auto calc(34 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__agency img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .lenta-page .lenta-hero__title {
+  max-width: calc(800 * var(--lenta-scale));
+  margin: 0 auto;
+  font-size: calc(40 * var(--lenta-scale));
+  font-weight: 600;
+  line-height: 115%;
+  letter-spacing: -0.02em;
+}
+
+.case-custom .lenta-page .lenta-hero__headline {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: calc(10 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__socials {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  gap: calc(8 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__socials img {
+  width: calc(50 * var(--lenta-scale));
+  height: calc(50 * var(--lenta-scale));
+  margin: calc(-9 * var(--lenta-scale));
+  -o-object-fit: contain;
+  object-fit: contain;
+  border-radius: calc(10 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: calc(8 * var(--lenta-scale));
+  margin-top: calc(32 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__tag {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: calc(5 * var(--lenta-scale));
+  padding: calc(6 * var(--lenta-scale)) calc(9 * var(--lenta-scale));
+  border-radius: 100px;
+  background: #fff;
+  font-size: calc(13 * var(--lenta-scale));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1d1d1d;
+}
+
+.case-custom .lenta-page .lenta-hero__tag svg {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  width: calc(14 * var(--lenta-scale));
+  height: calc(14 * var(--lenta-scale));
+  color: #5851e9;
+}
+
+.case-custom .lenta-page .lenta-hero__site {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: calc(5 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__agency:focus-visible,
+.case-custom .lenta-page .lenta-hero__site:focus-visible {
+  outline: 2px solid #ffdc38;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.case-custom .lenta-page .lenta-hero__client {
+  position: absolute;
+  top: 57.5%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: calc(99 * var(--lenta-scale));
+  height: calc(99 * var(--lenta-scale));
+}
+
+.case-custom .lenta-page .lenta-hero__client img {
+  width: 134%;
+  height: auto;
+}
+
+.case-custom .lenta-page .lenta-hero__client--lenta {
+  left: 9.1%;
+}
+
+.case-custom .lenta-page .lenta-hero__client--kids {
+  right: 8.9%;
+}
+
+.case-custom .lenta-page .lenta-hero__visual {
+  position: absolute;
+  top: calc(294 * var(--lenta-scale));
+  left: 50%;
+  width: calc(460 * var(--lenta-scale));
+  -webkit-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+
+.case-custom .lenta-page .lenta-hero__visual::before {
+  content: "";
+  position: absolute;
+  left: 5%;
+  bottom: -2%;
+  width: 88%;
+  height: 19%;
+  background: -o-radial-gradient(ellipse, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 70%);
+  -webkit-filter: blur(calc(16 * var(--lenta-scale)));
+  filter: blur(calc(16 * var(--lenta-scale)));
+  -webkit-transform: rotate(-14deg);
+  -ms-transform: rotate(-14deg);
+  transform: rotate(-14deg);
+}
+
+.case-custom .lenta-page .lenta-hero__tablets {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-filter: url("../img/cases/lenta/tablet-alpha.svg#clean-alpha");
+  filter: url("../img/cases/lenta/tablet-alpha.svg#clean-alpha");
+}
+
+@media (max-width: 1050px) {
+
+  .case-custom .lenta-page .lenta-section {
+    width: calc(100% - 64px);
+  }
+
+  .case-custom .lenta-page .lenta-section__title {
+    font-size: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-task {
+    gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-task__content {
+    min-width: 0;
+  }
+
+  .case-custom .lenta-page .lenta-task__tags {
+    width: 180px;
+  }
+
+  .case-custom .lenta-page .lenta-task .lenta-section__title br {
+    display: none;
+  }
+
+  .case-custom .lenta-page .lenta-landing {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__content {
+    padding-top: 32px;
+    padding-bottom: 36px;
+    padding-right: 24px;
+    padding-left: 24px;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__title {
+    font-size: 20px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__title br {
+    display: none;
+  }
+
+  .case-custom .lenta-page .lenta-landing__features {
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__features li {
+    padding-left: 40px;
+    font-size: 14px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__visual {
+    min-height: 0;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__globe {
+    top: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__phones {
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-width: 100%;
+    height: calc(100% - 48px);
+    -o-object-fit: contain;
+    object-fit: contain;
+  }
+
+  .case-custom .lenta-page .lenta-bots__content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    min-width: 0;
+    max-width: calc(100% - 132px);
+  }
+
+  .case-custom .lenta-page .lenta-challenges {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges__list {
+    -webkit-column-gap: 24px;
+    -moz-column-gap: 24px;
+    column-gap: 24px;
+  }
+
+  .case-custom .lenta-page {
+    --lenta-section-gap: clamp(48px, 7.6vw, 80px);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .case-custom .lenta-page .lenta-section {
+    width: calc(100% - 36px);
+  }
+
+  .case-custom .lenta-page .lenta-section__title {
+    font-size: clamp(22px, 3.4vw, 26px);
+  }
+
+  .case-custom .lenta-page .lenta-task {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-task__tags {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .case-custom .lenta-page .lenta-landing {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .case-custom .lenta-page .lenta-landing__content,
+  .case-custom .lenta-page .lenta-landing__visual {
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__content {
+    padding: 28px 24px 36px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__title {
+    font-size: 20px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__features {
+    max-width: 380px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .case-custom .lenta-page .lenta-landing__features li {
+    font-size: 15px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__visual {
+    min-height: 0;
+    aspect-ratio: 1.25;
+  }
+
+  .case-custom .lenta-page .lenta-landing__globe {
+    top: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__phones {
+    top: 24px;
+    bottom: auto;
+    width: 72%;
+    height: auto;
+  }
+
+  .case-custom .lenta-page .lenta-bots {
+    gap: 20px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__content {
+    -webkit-box-flex: 1;
+    -ms-flex: auto;
+    flex: auto;
+    max-width: 100%;
+  }
+
+  .case-custom .lenta-page .lenta-bots__showcase {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+    -ms-grid-rows: auto 32px auto 32px auto 32px auto;
+    grid-template-areas: "how" "result" "stages" "quizzes";
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__result {
+    max-width: 440px;
+    margin: 0 auto;
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__how {
+    min-height: 0;
+    padding: 28px 24px;
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__features li {
+    font-size: 15px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quizzes {
+    max-width: 440px;
+    margin: 0 auto;
+    padding-top: 0;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quiz--school {
+    margin-top: 72px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__summary {
+    margin-top: 28px;
+    font-size: clamp(22px, 3.4vw, 26px);
+  }
+
+  .case-custom .lenta-page .lenta-bots__result {
+    -ms-grid-row: 3;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-bots__how {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quizzes {
+    -ms-grid-row: 7;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-bots__stages {
+    -ms-grid-row: 5;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-challenges {
+    margin-right: 12px;
+    margin-left: 12px;
+    padding: 28px 24px 36px;
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges .lenta-section__label {
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges__title {
+    margin-top: 24px;
+    font-size: clamp(22px, 3.4vw, 26px);
+  }
+
+  .case-custom .lenta-page .lenta-challenges__title br {
+    display: none;
+  }
+
+  .case-custom .lenta-page .lenta-challenges__list {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+    -ms-grid-rows: none;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 18px;
+    margin-top: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-results {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-results__main {
+    display: contents;
+  }
+
+  .case-custom .lenta-page .lenta-results__card {
+    padding: 28px 24px 36px;
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-results__team {
+    -ms-grid-row: 3;
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .case-custom .lenta-page .lenta-results__phone {
+    -ms-grid-row: 2;
+    grid-row: 2;
+    max-width: 480px;
+    margin: 0 auto;
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-results__closing {
+    margin-top: 72px;
+  }
+
+  .case-custom .lenta-page .lenta-results__arrow {
+    right: calc(50% - 44px);
+    bottom: calc(100% + 24px);
+    width: 44px;
+  }
+
+  .case-custom .lenta-page .lenta-results__invitation {
+    font-size: clamp(22px, 3.4vw, 26px);
+  }
+
+  .case-custom .lenta-page .lenta-results__invitation br {
+    display: none;
+  }
+
+  .case-custom .lenta-page .lenta-hero {
+    margin: 12px 12px 200px;
+    padding: 24px 16px 0;
+    min-height: 650px;
+    border-radius: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__agency {
+    margin-bottom: 28px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__title {
+    max-width: 540px;
+    font-size: clamp(25px, 4.8vw, 36px);
+  }
+
+  .case-custom .lenta-page .lenta-hero__headline {
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__tags {
+    max-width: 400px;
+    margin: 24px auto 0;
+  }
+
+  .case-custom .lenta-page .lenta-hero__visual {
+    top: 330px;
+    width: min(460px, 90%);
+  }
+
+  .case-custom .lenta-page .lenta-hero__client {
+    top: 280px;
+    width: 68px;
+    height: 68px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client--lenta {
+    left: 5%;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client--kids {
+    right: 5%;
+  }
+}
+
+@media (max-width: 450px) {
+
+  .case-custom .lenta-page .lenta-hero {
+    min-height: 620px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__socials {
+    -ms-flex-preferred-size: 100%;
+    flex-basis: 100%;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client {
+    top: 315px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__visual {
+    top: 375px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  .case-custom .lenta-page .lenta-bots__showcase {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    -webkit-column-gap: 24px;
+    -moz-column-gap: 24px;
+    column-gap: 24px;
+    margin-top: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__result {
+    margin-top: 64px;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__how {
+    min-height: 0;
+    padding: 28px 24px;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__features li {
+    padding-left: 40px;
+    font-size: 14px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quizzes,
+  .case-custom .lenta-page .lenta-bots__stages {
+    padding-top: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quiz--school {
+    margin-top: 64px;
+  }
+
+  .case-custom .lenta-page .lenta-results {
+    -ms-grid-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    -webkit-column-gap: 24px;
+    -moz-column-gap: 24px;
+    column-gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-results__card {
+    padding-top: 36px;
+    padding-right: 28px;
+    padding-left: 28px;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-results__intro {
+    font-size: 17px;
+  }
+
+  .case-custom .lenta-page .lenta-results__features li,
+  .case-custom .lenta-page .lenta-results__description {
+    font-size: 14px;
+  }
+
+  .case-custom .lenta-page .lenta-results__people {
+    gap: 20px;
+  }
+
+  .case-custom .lenta-page .lenta-results__people li {
+    gap: 16px;
+  }
+
+  .case-custom .lenta-page .lenta-results__people img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .case-custom .lenta-page .lenta-results__name {
+    font-size: 16px;
+  }
+
+  .case-custom .lenta-page .lenta-results__role {
+    font-size: 14px;
+  }
+
+  .case-custom .lenta-page .lenta-results__phone {
+    margin-top: 160px;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-results__arrow {
+    right: 40%;
+    bottom: calc(100% + 24px);
+    width: 90px;
+  }
+
+  .case-custom .lenta-page .lenta-hero {
+    display: flow-root;
+    min-height: 0;
+    margin-bottom: calc(var(--lenta-section-gap) + 100px);
+    padding: 32px 24px 0;
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__agency {
+    margin-bottom: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__title {
+    max-width: 800px;
+    font-size: clamp(28px, 3.4vw, 36px);
+  }
+
+  .case-custom .lenta-page .lenta-hero__visual {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: clamp(340px, 45vw, 460px);
+    margin: 40px auto -64px;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client {
+    top: auto;
+    bottom: 120px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client--lenta {
+    left: 5%;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client--kids {
+    right: 5%;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1050px) {
+  .case-custom .lenta-page {
+    --lenta-section-gap: 64px;
+  }
+
+  .case-custom .lenta-page .lenta-section {
+    width: calc(100% - 44px);
+  }
+
+  .case-custom .lenta-page .lenta-section__title {
+    font-size: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-section__text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .case-custom .lenta-page .lenta-hero {
+    display: flow-root;
+    min-height: 0;
+    padding: 32px 24px 0;
+    margin-bottom: calc(var(--lenta-section-gap) + 100px);
+    border-radius: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__title {
+    max-width: 800px;
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .case-custom .lenta-page .lenta-hero__agency {
+    margin-bottom: 28px;
+  }
+
+  .case-custom .lenta-page .lenta-hero__tags {
+    max-width: 640px;
+    margin: 28px auto 0;
+  }
+
+  .case-custom .lenta-page .lenta-hero__visual {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: clamp(320px, 50vw, 460px);
+    margin: 40px auto -64px;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+  }
+
+  .case-custom .lenta-page .lenta-hero__client {
+    top: auto;
+    bottom: 100px;
+    width: 70px;
+    height: 70px;
+  }
+
+  .case-custom .lenta-page .lenta-task {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-task__content {
+    max-width: 800px;
+  }
+
+  .case-custom .lenta-page .lenta-task__tags {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .case-custom .lenta-page .lenta-task__tags li {
+    font-size: 12px;
+  }
+
+  .case-custom .lenta-page .lenta-landing {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .case-custom .lenta-page .lenta-landing__content {
+    padding: 36px 32px 40px;
+  }
+
+  .case-custom .lenta-page .lenta-landing__title {
+    max-width: 620px;
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 24px;
+    line-height: 1.35;
+  }
+
+  .case-custom .lenta-page .lenta-landing__features {
+    max-width: 600px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .case-custom .lenta-page .lenta-landing__features li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .case-custom .lenta-page .lenta-landing__visual {
+    height: clamp(320px, 50vw, 520px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .case-custom .lenta-page .lenta-landing__phones {
+    top: 32px;
+    bottom: auto;
+    width: auto;
+    max-width: 100%;
+    height: calc(100% - 32px);
+    -o-object-fit: contain;
+    object-fit: contain;
+  }
+
+  .case-custom .lenta-page .lenta-bots__content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    min-width: 0;
+    max-width: calc(100% - 132px);
+  }
+
+  .case-custom .lenta-page .lenta-bots__how-title {
+    font-size: 22px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__features li,
+  .case-custom .lenta-page .lenta-bots__stage-list {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quizzes {
+    width: 100%;
+    max-width: 500px;
+    gap: 24px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quiz {
+    width: calc(50% - 12px);
+    max-width: 230px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__summary {
+    max-width: 800px;
+    font-size: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges {
+    padding: 36px 32px 40px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges__title {
+    font-size: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges__list {
+    gap: 18px 24px;
+    margin-top: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-challenges__list li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .case-custom .lenta-page .lenta-results {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .case-custom .lenta-page .lenta-results__main {
+    display: contents;
+  }
+
+  .case-custom .lenta-page .lenta-results__card {
+    -ms-grid-row: 1;
+    grid-row: 1;
+    padding: 36px 32px 40px;
+  }
+
+  .case-custom .lenta-page .lenta-results__intro {
+    max-width: 560px;
+    font-size: 20px;
+  }
+
+  .case-custom .lenta-page .lenta-results__features {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-results__features li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .case-custom .lenta-page .lenta-results__description {
+    max-width: 800px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .case-custom .lenta-page .lenta-results__phone {
+    -ms-grid-row: 2;
+    grid-row: 2;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .case-custom .lenta-page .lenta-results__team {
+    -ms-grid-row: 3;
+    grid-row: 3;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .case-custom .lenta-page .lenta-results__people {
+    -ms-grid-columns: (minmax(0, 1fr))[3];
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .case-custom .lenta-page .lenta-results__people li {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .case-custom .lenta-page .lenta-results__people img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .case-custom .lenta-page .lenta-results__name {
+    font-size: 16px;
+  }
+
+  .case-custom .lenta-page .lenta-results__role {
+    font-size: 14px;
+  }
+
+  .case-custom .lenta-page .lenta-results__closing {
+    -ms-grid-row: 4;
+    grid-row: 4;
+    margin-top: 100px;
+  }
+
+  .case-custom .lenta-page .lenta-results__arrow {
+    right: calc(50% - 30px);
+    bottom: calc(100% + 24px);
+    width: 60px;
+  }
+
+  .case-custom .lenta-page .lenta-results__invitation {
+    max-width: 800px;
+    font-size: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-results__invitation br {
+    display: none;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1050px) and (max-width: 900px) {
+  .case-custom .lenta-page .lenta-bots__content {
+    -ms-flex-preferred-size: 100%;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .case-custom .lenta-page .lenta-bots__showcase {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+    -ms-grid-rows: auto 32px auto 32px auto 32px auto;
+    grid-template-areas: "how" "result" "stages" "quizzes";
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__how {
+    min-height: 0;
+    padding: 32px;
+  }
+
+  .case-custom .lenta-page .lenta-bots__result {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quizzes,
+  .case-custom .lenta-page .lenta-bots__stages {
+    padding-top: 0;
+  }
+
+  .case-custom .lenta-page .lenta-bots__result {
+    -ms-grid-row: 3;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-bots__how {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-bots__quizzes {
+    -ms-grid-row: 7;
+    -ms-grid-column: 1;
+  }
+
+  .case-custom .lenta-page .lenta-bots__stages {
+    -ms-grid-row: 5;
+    -ms-grid-column: 1;
+  }
+}

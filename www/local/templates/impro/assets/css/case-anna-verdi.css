@@ -1,0 +1,1014 @@
+/* Only the supplied anna-verdi case; shared site CSS is unchanged. */
+
+
+@font-face {
+  font-family: "anna-verdi Onest";
+  src: url("../fonts/onest/Onest-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+.case-custom .anna-verdi-page .anna-verdi {
+  --av-paper: #ececec;
+  --av-ink: #0f0f0f;
+  --av-gutter: clamp(16px, 1.4vw, 20px);
+  --av-gap: clamp(16px, 2vw, 30px);
+  --av-space: clamp(36px, 5vw, 72px);
+  --av-content: 1400px;
+  --av-mark-color: var(--av-paper);
+  --av-mark-background: var(--av-ink);
+  overflow: clip;
+  background: var(--av-paper);
+  color: var(--av-ink);
+  font: 400 clamp(14px, 1.1vw, 16px)/1.35 "anna-verdi Onest", "Inter", sans-serif;
+}
+
+.case-custom .anna-verdi-page .anna-verdi :where(h1, h2, h3, p, figure, ul, dl, dd) {
+  margin: 0;
+}
+
+.case-custom .anna-verdi-page .anna-verdi :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.case-custom .anna-verdi-page .anna-verdi :where(p + p, p + dl, dl + p, h3 + p, h3 + dl) {
+  margin-top: 16px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi a {
+  color: inherit;
+}
+
+.case-custom .anna-verdi-page .anna-verdi mark {
+  padding: 1px 3px;
+  background: var(--av-mark-background);
+  color: var(--av-mark-color);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__inner,
+.case-custom .anna-verdi-page .anna-verdi__wordmark {
+  width: min(100% - 2 * var(--av-gutter), var(--av-content));
+  margin-inline: auto;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero {
+  position: relative;
+  isolation: isolate;
+  display: -ms-grid;
+  display: grid;
+  width: min(100%, 1920px);
+  min-height: 570px;
+  aspect-ratio: 1442/1065;
+  -ms-flex-line-pack: justify;
+  align-content: space-between;
+  margin-inline: auto;
+  padding-top: 6rem;
+  overflow: hidden;
+  background: #171717;
+  color: var(--av-paper);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(15, 15, 15, 0.64)), color-stop(34%, transparent), color-stop(76%, transparent), to(rgba(15, 15, 15, 0.45)));
+  background: -o-linear-gradient(top, rgba(15, 15, 15, 0.64), transparent 34%, transparent 76%, rgba(15, 15, 15, 0.45));
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.64), transparent 34%, transparent 76%, rgba(15, 15, 15, 0.45));
+  content: "";
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-photo,
+.case-custom .anna-verdi-page .anna-verdi__backdrop {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: center;
+  object-position: center;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-meta {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 3fr) (minmax(0, 1fr))[3];
+  grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 1fr));
+  gap: var(--av-gutter);
+  font-size: clamp(12px, 1.1vw, 16px);
+  text-transform: uppercase;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-meta p {
+  margin: 0;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-meta p:first-child {
+  max-width: 30ch;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-meta p:last-child {
+  text-align: end;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-note {
+  max-width: 22ch;
+  margin-top: clamp(48px, 11vw, 158px);
+  text-transform: uppercase;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__hero-note p + p {
+  margin-top: 9px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__agency-mark {
+  margin-top: clamp(40px, 15vw, 216px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__wordmark img {
+  width: 100%;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--av-space);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--dark {
+  --av-mark-background: var(--av-paper);
+  --av-mark-color: var(--av-ink);
+  background: var(--av-ink);
+  color: var(--av-paper);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__split {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--av-gap);
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__right {
+  width: calc(50% - var(--av-gap) / 2);
+  -webkit-margin-start: auto;
+  margin-inline-start: auto;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__copy {
+  max-width: 48ch;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__label {
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__label + :where(div, p, h3, figure), .case-custom .anna-verdi-page figure > .anna-verdi__label {
+  margin-top: clamp(14px, 2vw, 28px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__heading {
+  font-size: clamp(26px, 3.15vw, 46px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__heading + p {
+  margin-top: 14px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__list {
+  display: -ms-grid;
+  display: grid;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 0;
+  list-style: none;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__list li {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__list li::before {
+  content: "+";
+}
+
+.case-custom .anna-verdi-page .anna-verdi__brand-photos {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: 10px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__brand-photos img {
+  width: min(calc((100% - 10px) / 2), 150px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__brand-photos p {
+  max-width: 23ch;
+  -webkit-margin-start: 10px;
+  margin-inline-start: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__history-description,
+.case-custom .anna-verdi-page .anna-verdi__brand-description {
+  max-width: 42ch;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__history-description {
+  margin-top: clamp(34px, 16vw, 230px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__brand-description {
+  margin-top: clamp(30px, 12vw, 173px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__brand-description p {
+  max-width: 34ch;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--goals::before,
+.case-custom .anna-verdi-page .anna-verdi__section--catalog::before,
+.case-custom .anna-verdi-page .anna-verdi__section--account-shots::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: -webkit-gradient(linear, left top, right top, color-stop(20%, transparent), to(rgba(15, 15, 15, 0.56)));
+  background: -o-linear-gradient(left, transparent 20%, rgba(15, 15, 15, 0.56));
+  background: linear-gradient(90deg, transparent 20%, rgba(15, 15, 15, 0.56));
+  content: "";
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--goals {
+  min-height: clamp(480px, 45vw, 650px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--goals p {
+  max-width: 42ch;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__tasks {
+  margin-top: clamp(35px, 7vw, 100px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__typography {
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: end;
+  margin-top: clamp(40px, 9.1vw, 130px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__typography > div {
+  -ms-grid-column-align: end;
+  justify-self: end;
+  text-align: end;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__typography > img {
+  width: min(100%, 221px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__palette {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(35px, 7vw, 100px);
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__palette li {
+  padding: 7px 4px;
+  background: #f5f5f5;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__palette li:first-child {
+  background: #0f0f0f;
+  color: #fff;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__palette li:nth-child(2) {
+  background: #fff;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--home > .anna-verdi__inner > .anna-verdi__label {
+  -webkit-margin-start: calc(50% + var(--av-gap) / 2);
+  margin-inline-start: calc(50% + var(--av-gap) / 2);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__notes {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--av-gap);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__notes dl,
+.case-custom .anna-verdi-page .anna-verdi__ux-scenarios dl {
+  display: -ms-grid;
+  display: grid;
+  gap: clamp(20px, 2.8vw, 40px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__notes dl dt,
+.case-custom .anna-verdi-page .anna-verdi__ux-scenarios dl dt {
+  font-weight: 600;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__notes dl dd,
+.case-custom .anna-verdi-page .anna-verdi__ux-scenarios dl dd {
+  margin-top: 5px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--home .anna-verdi__notes > dl {
+  margin-top: 0;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__phones,
+.case-custom .anna-verdi-page .anna-verdi__portraits {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: var(--av-gap);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__phones {
+  max-width: 445px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__ux-right > .anna-verdi__phones {
+  -webkit-margin-start: auto;
+  margin-inline-start: auto;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__ux-scenarios {
+  max-width: 42ch;
+  margin-top: clamp(28px, 15vw, 216px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__wide-shot {
+  width: min(100%, 775px);
+  margin: var(--av-space) auto 0;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__wide-shot img {
+  width: 100%;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--catalog {
+  min-height: clamp(420px, 62.5vw, 900px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--catalog::before {
+  background: -o-linear-gradient(295deg, rgba(15, 15, 15, 0.88), transparent 60%);
+  background: linear-gradient(155deg, rgba(15, 15, 15, 0.88), transparent 60%);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--panels {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--panels > figure > img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__panel {
+  position: relative;
+  isolation: isolate;
+  display: -ms-grid;
+  display: grid;
+  min-width: 0;
+  min-height: min(62.5vw, 900px);
+  -ms-flex-line-pack: justify;
+  align-content: space-between;
+  gap: var(--av-gap);
+  padding: var(--av-gutter);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__panel > figure {
+  -ms-grid-column-align: center;
+  justify-self: center;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__panel > .anna-verdi__copy {
+  -ms-flex-item-align: center;
+  -ms-grid-row-align: center;
+  align-self: center;
+  margin-block: auto;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--login .anna-verdi__panel {
+  -ms-flex-line-pack: center;
+  align-content: center;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--login p + .anna-verdi__label {
+  margin-top: 20px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--filters .anna-verdi__phones {
+  -ms-grid-column-align: end;
+  justify-self: end;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__intro,
+.case-custom .anna-verdi-page .anna-verdi__checkout-shots,
+.case-custom .anna-verdi-page .anna-verdi__collections-shots,
+.case-custom .anna-verdi-page .anna-verdi__results-grid {
+  padding-bottom: var(--av-gap);
+  -webkit-border-after: 1px solid currentcolor;
+  border-block-end: 1px solid currentcolor;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__intro {
+  margin-bottom: var(--av-gap);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__product-shots,
+.case-custom .anna-verdi-page .anna-verdi__checkout-shots,
+.case-custom .anna-verdi-page .anna-verdi__collections-shots {
+  margin-top: var(--av-space);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__portraits,
+.case-custom .anna-verdi-page .anna-verdi__aside-shots {
+  max-width: 610px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__aside-shots {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--av-gap);
+  -ms-grid-row-align: end;
+  align-self: end;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--account-shots {
+  min-height: clamp(440px, 62.5vw, 900px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--account-shots::before {
+  background: rgba(15, 15, 15, 0.28);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__account-phones {
+  max-width: 720px;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(30px, 13vw, 187px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__reset-shot {
+  max-width: 230px;
+  -ms-grid-column-align: end;
+  justify-self: end;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--favourites .anna-verdi__wide-shot {
+  width: min(100%, 680px);
+  margin-block: clamp(38px, 8.7vw, 125px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__compact-shot {
+  width: min(100%, 340px);
+  margin-top: clamp(28px, 27vw, 390px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__collection-portrait {
+  width: min(45%, 194px);
+  margin: var(--av-space) 0 0 auto;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__panel--photo {
+  -ms-flex-line-pack: start;
+  align-content: start;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__panel--photo::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0.55)), color-stop(28%, transparent));
+  background: -o-linear-gradient(rgba(0, 0, 0, 0.55), transparent 28%);
+  background: linear-gradient(rgba(0, 0, 0, 0.55), transparent 28%);
+  content: "";
+}
+
+.case-custom .anna-verdi-page .anna-verdi__panel--photo figure {
+  -ms-flex-item-align: center;
+  -ms-grid-row-align: center;
+  align-self: center;
+  margin-top: clamp(18px, 5vw, 72px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__results-title {
+  max-width: 34ch;
+  margin: var(--av-gap) 0 var(--av-space);
+  font-size: clamp(23px, 2.55vw, 37px);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__results-grid {
+  margin-top: var(--av-gap);
+  margin-bottom: var(--av-space);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__result-summary {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 194px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 194px) minmax(0, 1fr);
+  gap: var(--av-gap);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__team {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: var(--av-gap);
+  margin-top: var(--av-gap);
+  padding: var(--av-gutter) 0 0;
+  border-top: 1px solid currentcolor;
+  list-style: none;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__team li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__team img {
+  width: 55px;
+  height: 55px;
+  -webkit-box-flex: 0;
+  -ms-flex: none;
+  flex: none;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__section--results {
+  padding-bottom: 0;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__wordmark-strip {
+  width: 100%;
+  margin-top: var(--av-space);
+}
+
+.case-custom .anna-verdi-page .anna-verdi__closing {
+  position: relative;
+  width: min(100%, 1920px);
+  margin-inline: auto;
+  background: #0f0f0f;
+  color: #fff;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__closing img {
+  width: 100%;
+}
+
+.case-custom .anna-verdi-page .anna-verdi__closing figcaption {
+  position: absolute;
+  inset: 0 auto auto var(--av-gutter);
+  padding: 6px 8px;
+  background: rgba(15, 15, 15, 0.68);
+}
+
+@media (max-width: 1050px) {
+
+  .case-custom .anna-verdi-page .anna-verdi {
+    --av-gutter: clamp(18px, 3vw, 30px);
+    --av-gap: clamp(16px, 2.4vw, 24px);
+    --av-space: clamp(32px, 5vw, 52px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero {
+    min-height: 0;
+    aspect-ratio: auto;
+    -ms-grid-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero::before {
+    display: none;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-photo {
+    position: static;
+    -ms-grid-row: 1;
+    -ms-grid-column: 2;
+    grid-area: 1/2;
+    height: auto;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-content {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+    grid-area: 1/1;
+    width: auto;
+    margin: 0;
+    padding: var(--av-gap) var(--av-gutter);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-meta {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px var(--av-gap);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-meta p:first-child {
+    max-width: 32ch;
+    grid-column: 1/-1;
+    font-size: clamp(19px, 2.55vw, 27px);
+    font-weight: 450;
+    line-height: 1.16;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-meta p:last-child {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    grid-column: 1/-1;
+    gap: 6px 12px;
+    text-align: start;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-meta p:last-child br {
+    display: none;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__wordmark {
+    position: relative;
+    -ms-grid-row: 2;
+    -ms-grid-row-span: 1;
+    grid-area: 2/1/3/-1;
+    -ms-grid-row-align: end;
+    align-self: end;
+    margin-block: 10px 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-note {
+    max-width: none;
+    margin-top: var(--av-gap);
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.27);
+    color: #d3ceca;
+    text-transform: none;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-note p:first-child {
+    display: none;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-note p + p {
+    margin-top: 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-note p:last-child {
+    margin-top: 3px;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__agency-mark {
+    display: none;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__history-description,
+  .case-custom .anna-verdi-page .anna-verdi__ux-scenarios {
+    margin-top: clamp(24px, 6vw, 62px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__brand-description {
+    margin-top: clamp(22px, 5vw, 50px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--panels.anna-verdi__section--login {
+    -ms-grid-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--login .anna-verdi__panel {
+    min-height: 0;
+    gap: 16px;
+    padding: clamp(22px, 4vw, 46px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--login .anna-verdi__copy img {
+    width: min(100%, 260px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--login .anna-verdi__copy img + p {
+    margin-top: 12px;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--login mark,
+  .case-custom .anna-verdi-page .anna-verdi__section--checkout mark {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-weight: 650;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__checkout-shots {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(24px, 5vw, 52px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__checkout-shots .anna-verdi__phones {
+    width: min(100%, 500px);
+    max-width: none;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__checkout-shots .anna-verdi__phones img {
+    width: 100%;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__checkout-desktop {
+    width: min(100%, 680px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__checkout-shots figcaption {
+    margin-top: 10px;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__collections-shots {
+    -ms-grid-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__collection-aside {
+    display: -ms-grid;
+    display: grid;
+    justify-items: center;
+    gap: var(--av-gap);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__compact-shot,
+  .case-custom .anna-verdi-page .anna-verdi__collection-portrait {
+    margin: 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__collection-portrait {
+    width: min(80%, 250px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__result-summary {
+    -ms-grid-columns: minmax(0, 34%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__closing {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+    gap: 14px;
+    padding: var(--av-gap) var(--av-gutter);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__closing figcaption {
+    position: static;
+    padding: 0;
+    background: transparent;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .case-custom .anna-verdi-page .anna-verdi__hero {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-photo,
+  .case-custom .anna-verdi-page .anna-verdi__wordmark {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+    grid-area: 1/1;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__wordmark {
+    margin-block: 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__hero-content {
+    -ms-grid-row: 2;
+    -ms-grid-column: 1;
+    grid-area: 2/1;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__split,
+  .case-custom .anna-verdi-page .anna-verdi__section--panels {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__right {
+    width: 100%;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--goals::before,
+  .case-custom .anna-verdi-page .anna-verdi__section--catalog::before,
+  .case-custom .anna-verdi-page .anna-verdi__section--account-shots::before {
+    background: rgba(15, 15, 15, 0.66);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--home > .anna-verdi__inner > .anna-verdi__label {
+    -webkit-margin-start: 0;
+    margin-inline-start: 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--catalog .anna-verdi__split > .anna-verdi__label,
+  .case-custom .anna-verdi-page .anna-verdi__section--account .anna-verdi__split > .anna-verdi__label {
+    -ms-grid-row: 1;
+    grid-row: 1;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__notes {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__history-description,
+  .case-custom .anna-verdi-page .anna-verdi__brand-description,
+  .case-custom .anna-verdi-page .anna-verdi__ux-scenarios {
+    margin-top: var(--av-gap);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__typography > div,
+  .case-custom .anna-verdi-page .anna-verdi__reset-shot {
+    -ms-grid-column-align: start;
+    justify-self: start;
+    text-align: start;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__ux-right > .anna-verdi__phones {
+    -webkit-margin-start: 0;
+    margin-inline-start: 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--panels > figure > img {
+    height: auto;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--login > figure > img {
+    height: 100%;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__collection-aside {
+    -ms-grid-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: start;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__collection-portrait {
+    width: 100%;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__panel--photo {
+    min-height: max(115vw, 420px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__reset-shot {
+    margin-bottom: var(--av-gap);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__result-summary {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .case-custom .anna-verdi-page .anna-verdi__section--panels.anna-verdi__section--login {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+
+  .case-custom .anna-verdi-page .anna-verdi__checkout-shots .anna-verdi__phones {
+    width: min(100%, 250px);
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1050px) {
+
+  .case-custom .anna-verdi-page .anna-verdi__section--history .anna-verdi__split,
+  .case-custom .anna-verdi-page .anna-verdi__section--concept .anna-verdi__split {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__history-left {
+    display: contents;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__brand-photos {
+    grid-column: 1/-1;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__brand-description,
+  .case-custom .anna-verdi-page .anna-verdi__history-description,
+  .case-custom .anna-verdi-page .anna-verdi__section--concept .anna-verdi__copy {
+    -webkit-padding-end: 4px;
+    padding-inline-end: 4px;
+    line-height: 1.45;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__brand-description {
+    margin-top: 0;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__history-description {
+    margin-top: clamp(14px, 2vw, 28px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--concept .anna-verdi__typography {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: clamp(28px, 4.3vw, 44px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--concept .anna-verdi__typography > div {
+    -ms-grid-column-align: start;
+    justify-self: start;
+    text-align: start;
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--concept .anna-verdi__typography > img {
+    width: min(100%, 280px);
+  }
+
+  .case-custom .anna-verdi-page .anna-verdi__section--concept .anna-verdi__palette {
+    margin-top: clamp(24px, 4.2vw, 40px);
+  }
+}

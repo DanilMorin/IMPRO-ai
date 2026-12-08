@@ -1,0 +1,103 @@
+.impro-ai {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    color: #17212b;
+    font: 16px/1.45 system-ui, sans-serif;
+}
+
+.impro-ai button {
+    cursor: pointer;
+    font: inherit;
+}
+
+.impro-ai-open,
+.impro-ai-form button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #193958;
+    color: #fff;
+}
+
+.impro-ai-form button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.impro-ai-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100vh - 82px);
+    max-height: calc(100dvh - 82px);
+    overflow: auto;
+    padding: 14px;
+    border: 1px solid #d5dce2;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 30px #17212b26;
+}
+
+.impro-ai-panel[hidden] {
+    display: none;
+}
+
+.impro-ai-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.impro-ai-heading h2 {
+    margin: 0;
+    font: 600 18px/1.4 system-ui, sans-serif;
+}
+
+.impro-ai-heading button {
+    min-width: 32px;
+    min-height: 32px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.impro-ai-note,
+.impro-ai-status,
+.impro-ai-messages p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.impro-ai-messages {
+    min-height: 36px;
+    max-height: 240px;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.impro-ai-messages p + p {
+    margin-top: 6px;
+}
+
+.impro-ai-form {
+    display: grid;
+    gap: 6px;
+}
+
+.impro-ai-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #8794a2;
+    border-radius: 4px;
+    font: inherit;
+    resize: vertical;
+}

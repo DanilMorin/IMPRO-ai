@@ -1,0 +1,1618 @@
+/* Only the supplied west-nautical-service case; shared site CSS is unchanged. */
+
+
+@font-face {
+  font-family: "west-nautical-service Hauora";
+  src: url("../fonts/hauora/Hauora-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "west-nautical-service Hauora";
+  src: url("../fonts/hauora/Hauora-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+.case-custom .west-nautical-page .west-nautical-content {
+  --third-family: "TT Hoves Pro Trial", Inter, sans-serif;
+  padding-bottom: 10px;
+  background: #f8f8f8;
+  color: #141414;
+  font-family: var(--third-family);
+}
+
+.case-custom .west-nautical-page .header {
+  -webkit-transition: opacity 0.3s ease-in-out, background-color 0.3s ease-in-out, -webkit-transform 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out, background-color 0.3s ease-in-out, -webkit-transform 0.3s ease-in-out;
+  -o-transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s ease-in-out, -webkit-transform 0.3s ease-in-out;
+}
+
+.case-custom .west-nautical-page .header--scroll-dark {
+  background-color: #121212;
+}
+
+.case-custom .west-nautical-page .header--scroll-hidden:not(:has(:focus-visible)) {
+  pointer-events: none;
+  opacity: 0;
+  -webkit-transform: translateY(-100%);
+  -ms-transform: translateY(-100%);
+  transform: translateY(-100%);
+}
+
+.case-custom .west-nautical-page .west-nautical-hero {
+  --west-nautical-gutter: 6px;
+  position: relative;
+  overflow: hidden;
+  max-width: calc(100% - 2 * var(--west-nautical-gutter));
+  margin-inline: var(--west-nautical-gutter);
+  border-radius: 14px;
+  background: #063246;
+  color: #fff;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__header {
+  --west-nautical-hero-padding: clamp(14px, 2.6vw, 36px);
+  position: absolute;
+  inset: 0 0 auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--west-nautical-hero-padding);
+  padding-top: calc(5.5rem + var(--west-nautical-hero-padding));
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__title,
+.case-custom .west-nautical-page .west-nautical-hero__detail {
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__title {
+  margin: 0;
+  padding: 9px 24px;
+  background: #0f0f0f;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__details {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__detail {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__detail img {
+  width: 16px;
+  height: 16px;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__link:hover,
+.case-custom .west-nautical-page .west-nautical-hero__link:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.case-custom .west-nautical-page .west-nautical-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-about {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: clamp(60px, 10vw, 130px) clamp(20px, 4.2vw, 70px) clamp(50px, 5.5vw, 90px);
+}
+
+.case-custom .west-nautical-page .west-nautical-about__copy {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__title {
+  margin: 0 0 20px;
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__lead {
+  color: #13a9e1;
+  font-size: clamp(25px, 2.85vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__text {
+  max-width: 53ch;
+  margin-top: clamp(20px, 2.5vw, 32px);
+  color: rgba(31, 31, 31, 0.5);
+  font-size: clamp(14px, 1.35vw, 16px);
+  font-weight: 400;
+  line-height: 1.38;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 300px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__photos {
+  display: -ms-grid;
+  display: grid;
+  -ms-flex-line-pack: start;
+  align-content: start;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: end;
+  -ms-grid-columns: minmax(0, clamp(100px, 12vw, 144px)) minmax(0, clamp(150px, 19.2vw, 245px));
+  grid-template-columns: minmax(0, clamp(100px, 12vw, 144px)) minmax(0, clamp(150px, 19.2vw, 245px));
+  gap: clamp(12px, 2vw, 30px);
+  min-height: clamp(370px, 43vw, 540px);
+  margin-right: -14px;
+  padding-top: clamp(16px, 3.5vw, 52px);
+}
+
+.case-custom .west-nautical-page .west-nautical-about__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__marina {
+  -ms-grid-column: 2;
+  grid-column: 2;
+}
+
+.case-custom .west-nautical-page .west-nautical-about__engineer {
+  -ms-grid-column: 1;
+  grid-column: 1;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks {
+  --west-nautical-task-unit: clamp(1px, 100vw / 1440, 2.35px);
+  --west-nautical-task-radius: calc(14 * var(--west-nautical-task-unit));
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(8 * var(--west-nautical-task-unit));
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--west-nautical-task-radius);
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__panel {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, calc(72 * var(--west-nautical-task-unit)));
+  padding: clamp(22px, 2.9vw, calc(42 * var(--west-nautical-task-unit)));
+  border-radius: var(--west-nautical-task-radius);
+  background: #f0f0f0;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__title {
+  margin: 0 0 calc(12 * var(--west-nautical-task-unit));
+  color: rgba(0, 0, 0, 0.3);
+  font-size: calc(12 * var(--west-nautical-task-unit));
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__lead {
+  color: #141414;
+  font-size: clamp(21px, 2vw + 1px, calc(26 * var(--west-nautical-task-unit)));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__lead span {
+  color: #13a9e1;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__list {
+  display: -ms-grid;
+  display: grid;
+  gap: clamp(18px, 2.2vw, calc(32 * var(--west-nautical-task-unit)));
+  max-width: 55ch;
+  margin-bottom: clamp(0px, 1vw, calc(16 * var(--west-nautical-task-unit)));
+  font-size: calc(14 * var(--west-nautical-task-unit));
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  gap: clamp(12px, 2vw, calc(26 * var(--west-nautical-task-unit)));
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__item img {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: calc(36 * var(--west-nautical-task-unit));
+  height: calc(36 * var(--west-nautical-task-unit));
+  padding: calc(9 * var(--west-nautical-task-unit));
+  border-radius: 50%;
+  background: #f8f8f8;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__item h3 {
+  margin: 0;
+  color: #13a9e1;
+  font: inherit;
+  font-weight: 500;
+}
+
+.case-custom .west-nautical-page .west-nautical-tasks__item p {
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 400;
+}
+
+.case-custom .west-nautical-page .west-nautical-concept,
+.case-custom .west-nautical-page .west-nautical-structure,
+.case-custom .west-nautical-page .west-nautical-home {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: clamp(52px, 6.8vw, 100px) clamp(20px, 3.85vw, 64px) clamp(32px, 5vw, 70px);
+}
+
+.case-custom .west-nautical-page .west-nautical-concept__label,
+.case-custom .west-nautical-page .west-nautical-structure__label,
+.case-custom .west-nautical-page .west-nautical-home__label {
+  margin-bottom: 10px;
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-custom .west-nautical-page .west-nautical-concept__title,
+.case-custom .west-nautical-page .west-nautical-structure__title,
+.case-custom .west-nautical-page .west-nautical-home__title {
+  margin: 0;
+  color: #13a9e1;
+  font-size: clamp(25px, 2.85vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.case-custom .west-nautical-page .west-nautical-concept__text,
+.case-custom .west-nautical-page .west-nautical-structure__text,
+.case-custom .west-nautical-page .west-nautical-home__text {
+  max-width: 60ch;
+  margin-top: clamp(18px, 2.2vw, 28px);
+  color: rgba(31, 31, 31, 0.5);
+  font-size: clamp(14px, 1.35vw, 16px);
+  line-height: 1.38;
+}
+
+.case-custom .west-nautical-page .west-nautical-gallery {
+  display: -ms-grid;
+  display: grid;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -ms-grid-columns: 31.5% 42.5% 31.5%;
+  grid-template-columns: 31.5% 42.5% 31.5%;
+  overflow: clip;
+  width: min(100%, 1920px);
+  margin: 0 auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-gallery__column {
+  min-width: 0;
+  padding-top: clamp(12px, 1.7vw, 26px);
+}
+
+.case-custom .west-nautical-page .west-nautical-gallery__column--center {
+  padding-top: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-gallery img + img {
+  margin-top: clamp(-30px, -2vw, -12px);
+}
+
+.case-custom .west-nautical-page .west-nautical-structure {
+  padding: clamp(44px, 4.7vw, 76px) clamp(20px, 4.4vw, 64px) clamp(36px, 5vw, 76px);
+}
+
+.case-custom .west-nautical-page .west-nautical-structure__columns {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(16px, 2vw, 32px);
+  margin-top: clamp(18px, 2.2vw, 28px);
+}
+
+.case-custom .west-nautical-page .west-nautical-structure__text {
+  max-width: 54ch;
+  margin-top: 0;
+  font-size: clamp(13px, 1.35vw, 16px);
+}
+
+.case-custom .west-nautical-page .west-nautical-brand {
+  --west-nautical-brand-gap: clamp(6px, 0.8vw, 12px);
+  --west-nautical-brand-radius: clamp(10px, 1.15vw, 20px);
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--west-nautical-brand-radius);
+  background: -o-radial-gradient(0 100%, ellipse, rgba(89, 225, 215, 0.64), transparent 77%), #07595c url("../img/cases/west-nautical-service/mobile-mockup-water.webp") center/cover;
+  background: radial-gradient(ellipse at 0 100%, rgba(89, 225, 215, 0.64), transparent 77%), #07595c url("../img/cases/west-nautical-service/mobile-mockup-water.webp") center/cover;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__label {
+  position: absolute;
+  top: clamp(12px, 4vw, 58px);
+  left: clamp(12px, 4vw, 58px);
+  margin: 0;
+  padding: clamp(5px, 1vw, 14px) clamp(8px, 1.5vw, 22px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(6, 54, 58, 0.28);
+  color: #fff;
+  font-size: clamp(10px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__palette {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[9];
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-auto-rows: minmax(clamp(108px, 18.5vw, 310px), auto);
+  gap: var(--west-nautical-brand-gap);
+  margin-top: var(--west-nautical-brand-gap);
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  -ms-grid-column-span: 2;
+  grid-column: span 2;
+  padding: clamp(14px, 2.2vw, 36px);
+  border-radius: var(--west-nautical-brand-radius);
+  color: #fff;
+  font-size: clamp(13px, 1.75vw, 26px);
+  font-weight: 500;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--deep-blue,
+.case-custom .west-nautical-page .west-nautical-brand__swatch--charcoal {
+  -ms-grid-column-span: 3;
+  grid-column: span 3;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--deep-blue {
+  background: #0775b5;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--type {
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -ms-grid-column-span: 6;
+  grid-column: span 6;
+  gap: 14px;
+  background: #13a9e1;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--ice {
+  background: #ddeef8;
+  color: #0775b5;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--off-white {
+  background: #f3f3f3;
+  color: #0775b5;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--gray {
+  background: #bcbcbc;
+  color: #1f1f1f;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch--charcoal {
+  background: #1f1f1f;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__font-name {
+  font-size: clamp(30px, 4.8vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-align: right;
+}
+
+.case-custom .west-nautical-page .west-nautical-brand__swatch-footer {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.case-custom .west-nautical-page .west-nautical-home {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: clamp(18px, 3.4vw, 54px);
+}
+
+.case-custom .west-nautical-page .west-nautical-home__title {
+  max-width: 25ch;
+}
+
+.case-custom .west-nautical-page .west-nautical-home__text {
+  margin-top: 22px;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__board,
+.case-custom .west-nautical-page .west-nautical-home-showcase__details,
+.case-custom .west-nautical-page .west-nautical-equipment__board,
+.case-custom .west-nautical-page .west-nautical-followup__gallery,
+.case-custom .west-nautical-page .west-nautical-followup__about-board,
+.case-custom .west-nautical-page .west-nautical-finish {
+  max-width: calc(100% - 20px);
+  margin-inline: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish {
+  --west-nautical-finish-radius: clamp(12px, 1.35vw, 22px);
+  --west-nautical-finish-accent: #0077a6;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 0.85vw, 14px);
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__team,
+.case-custom .west-nautical-page .west-nautical-finish__review {
+  aspect-ratio: 1;
+  border-radius: var(--west-nautical-finish-radius);
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__team {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  padding: clamp(22px, 3.7vw, 64px);
+  background: #efefef;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__team-title {
+  margin: 4px 0 0;
+  color: #13A9E1;
+  font-size: clamp(20px, 1.7vw, 29px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__timing {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: clamp(24px, 3.7vw, 60px) 0 0;
+  padding-top: clamp(18px, 2.8vw, 48px);
+  border-top: 1px solid #d4d4d4;
+  color: #666;
+  font-size: clamp(12px, 1vw, 16px);
+  text-transform: uppercase;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__timing div,
+.case-custom .west-nautical-page .west-nautical-finish__timing dd {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__timing dd {
+  margin: 0;
+  color: var(--west-nautical-finish-accent);
+  white-space: nowrap;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__timing dd::before {
+  width: 1em;
+  height: 1em;
+  background: url("../img/cases/west-nautical-service/project-duration-icon.svg") center/contain no-repeat;
+  content: "";
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__people {
+  display: -ms-grid;
+  display: grid;
+  gap: clamp(12px, 1.3vw, 22px);
+  margin: auto 0 0;
+  padding: clamp(22px, 4.25vw, 74px) 0 0;
+  list-style: none;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__people li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 36px);
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__avatar {
+  display: -ms-grid;
+  display: grid;
+  -webkit-box-flex: 0;
+  -ms-flex: none;
+  flex: none;
+  width: clamp(52px, 5.65vw, 93px);
+  height: auto;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__avatar--placeholder {
+  background: #fff;
+  color: #d9d7d7;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__name,
+.case-custom .west-nautical-page .west-nautical-finish__role {
+  margin: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__name {
+  font-size: clamp(17px, 1.35vw, 22px);
+  font-weight: 500;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__role {
+  margin-top: 4px;
+  color: #666;
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__review {
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(14px, 2.5vw, 42px);
+  background: #0e6276;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__seascape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__review-card {
+  position: relative;
+  width: min(100%, clamp(340px, 28.2vw, 463px));
+  padding: clamp(19px, 2vw, 33px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--west-nautical-finish-radius);
+  background: -o-linear-gradient(65deg, rgba(5, 94, 110, 0.88), rgba(72, 98, 121, 0.88));
+  background: linear-gradient(25deg, rgba(5, 94, 110, 0.88), rgba(72, 98, 121, 0.88));
+  color: #fff;
+  backdrop-filter: blur(22px);
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__review-card h2 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(21px, 1.65vw, 28px);
+  font-weight: 500;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__review-card h2::after {
+  -webkit-box-flex: 0;
+  -ms-flex: none;
+  flex: none;
+  width: clamp(38px, 3.4vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff url("../img/cases/west-nautical-service/client-review-icon.svg") center/46% no-repeat;
+  content: "";
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__quote {
+  position: relative;
+  margin: clamp(14px, 1.7vw, 28px) 0;
+  padding-top: clamp(38px, 5.2vw, 84px);
+  padding-right: 16px;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.4;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__quote::before,
+.case-custom .west-nautical-page .west-nautical-finish__quote::after {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: url("../img/cases/west-nautical-service/client-review-quote.svg") center/contain no-repeat;
+  content: "";
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__quote::before {
+  inset: 0 auto auto 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__quote::after {
+  inset: auto 0 0 auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-finish__review-link {
+  color: #d1e7ed;
+  font-size: clamp(13px, 1vw, 16px);
+  text-underline-offset: 2px;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase {
+  --west-nautical-showcase-gap: clamp(6px, 0.8vw, 12px);
+  --west-nautical-showcase-radius: clamp(10px, 1.1vw, 20px);
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__board {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 51%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 51%) minmax(0, 1fr);
+  -webkit-column-gap: clamp(20px, 7.5vw, 112px);
+  -moz-column-gap: clamp(20px, 7.5vw, 112px);
+  column-gap: clamp(20px, 7.5vw, 112px);
+  row-gap: clamp(18px, 4.3vw, 64px);
+  padding: clamp(16px, 4.4vw, 68px);
+  border-radius: var(--west-nautical-showcase-radius);
+  background: -o-linear-gradient(295deg, #91a7ba 0%, #376e83 40%, #2d6d74 74%, rgba(140, 183, 187, 0.45) 93%, rgba(140, 183, 187, 0.12) 97%, rgba(140, 183, 187, 0) 100%);
+  background: linear-gradient(155deg, #91a7ba 0%, #376e83 40%, #2d6d74 74%, rgba(140, 183, 187, 0.45) 93%, rgba(140, 183, 187, 0.12) 97%, rgba(140, 183, 187, 0) 100%);
+  color: #fff;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__label {
+  grid-column: 1/-1;
+  -ms-grid-column-align: start;
+  justify-self: start;
+  margin: 0;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: 400;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__desktop {
+  width: 100%;
+  -ms-flex-item-align: start;
+  -ms-grid-row-align: start;
+  align-self: start;
+  border-radius: clamp(5px, 0.65vw, 10px);
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__mobile {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: clamp(22px, 5vw, 64px);
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__intro img,
+.case-custom .west-nautical-page .west-nautical-home-showcase__long {
+  width: 46%;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__copy {
+  display: -ms-grid;
+  display: grid;
+  gap: 1em;
+  max-width: 43ch;
+  margin-top: clamp(18px, 5vw, 76px);
+  font-size: clamp(13px, 1.12vw, 20px);
+  font-weight: 400;
+  line-height: 1.375;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__copy strong {
+  font-weight: 600;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__long {
+  position: absolute;
+  top: 28%;
+  right: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__pair {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: 8%;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__pair img {
+  width: 100%;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__pair img:last-child {
+  margin-top: 94%;
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__details {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--west-nautical-showcase-gap);
+  margin-top: var(--west-nautical-showcase-gap);
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__marina,
+.case-custom .west-nautical-page .west-nautical-home-showcase__footer-preview {
+  width: 100%;
+  border-radius: var(--west-nautical-showcase-radius);
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__footer-preview {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: -o-linear-gradient(315deg, #7da4ad, #c7dadd);
+  background: linear-gradient(135deg, #7da4ad, #c7dadd);
+}
+
+.case-custom .west-nautical-page .west-nautical-home-showcase__footer-preview img {
+  width: 91%;
+}
+
+.case-custom .west-nautical-page .west-nautical-catalog {
+  --font9: "west-nautical-service Hauora", var(--third-family);
+}
+
+.case-custom .west-nautical-page .west-nautical-catalog__copy {
+  display: -ms-grid;
+  display: grid;
+  gap: 1em;
+  font-family: var(--font9);
+  font-weight: 500;
+}
+
+.case-custom .west-nautical-page .west-nautical-tablets {
+  margin-block: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-tablets__grid {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 5vw, 80px);
+  padding: clamp(24px, 6.7vw, 108px);
+  border-radius: clamp(10px, 1.1vw, 20px);
+  background: #f0f0f0;
+}
+
+.case-custom .west-nautical-page .west-nautical-tablets img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment {
+  --west-nautical-equipment-gap: clamp(8px, 2.7vw, 40px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__board {
+  padding: clamp(18px, 4.2vw, 68px) clamp(14px, 4.2vw, 68px) clamp(28px, 11vw, 168px);
+  border-radius: clamp(10px, 1.1vw, 18px);
+  background: -o-linear-gradient(276deg, #224d44 0%, #1b5655 24%, #427f8e 43%, #9cb9c2 56%, #4f96b9 68%, #357da6 80%, rgba(179, 203, 215, 0.45) 93%, rgba(179, 203, 215, 0.12) 97%, rgba(179, 203, 215, 0) 100%);
+  background: linear-gradient(174deg, #224d44 0%, #1b5655 24%, #427f8e 43%, #9cb9c2 56%, #4f96b9 68%, #357da6 80%, rgba(179, 203, 215, 0.45) 93%, rgba(179, 203, 215, 0.12) 97%, rgba(179, 203, 215, 0) 100%);
+  color: #fff;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment figure {
+  margin: 0;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__pages {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 37%))[2];
+  grid-template-columns: repeat(2, minmax(0, 37%));
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: end;
+  gap: clamp(12px, 6vw, 86px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__pages img {
+  border-radius: clamp(4px, 0.65vw, 10px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__label {
+  display: inline-block;
+  margin: 0 0 clamp(12px, 3.5vw, 52px);
+  padding: clamp(6px, 0.9vw, 12px) clamp(8px, 1.35vw, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(22, 65, 75, 0.25);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__product {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 16% minmax(0, 68%);
+  grid-template-columns: 16% minmax(0, 68%);
+  width: 100%;
+  margin-top: clamp(48px, 23vw, 320px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__product .west-nautical-equipment__label {
+  -ms-flex-item-align: start;
+  -ms-grid-row-align: start;
+  align-self: start;
+  -ms-grid-column-align: start;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__phones {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: var(--west-nautical-equipment-gap);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__phone-cover {
+  margin-top: 57%;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__phone-efficiency {
+  margin-top: 160%;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__phone-stack {
+  display: -ms-grid;
+  display: grid;
+  gap: clamp(6px, 1.5vw, 18px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__features {
+  margin-top: clamp(44px, 16vw, 224px);
+  padding-inline: clamp(0px, 2vw, 32px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__summary {
+  max-width: 60ch;
+  font-family: var(--font9, "west-nautical-service Hauora", var(--third-family));
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__summary strong {
+  font-weight: 700;
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__tablets {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 5.4vw, 80px);
+  margin-top: clamp(22px, 6vw, 84px);
+}
+
+.case-custom .west-nautical-page .west-nautical-equipment__tablets figcaption {
+  margin-bottom: clamp(8px, 1.7vw, 24px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup {
+  --west-nautical-followup-radius: clamp(8px, 0.85vw, 14px);
+  padding-block: clamp(36px, 8vw, 112px) 10px;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__cases img,
+.case-custom .west-nautical-page .west-nautical-followup__gallery img,
+.case-custom .west-nautical-page .west-nautical-followup__about-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__cases,
+.case-custom .west-nautical-page .west-nautical-followup__about {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  gap: clamp(16px, 4vw, 64px);
+  width: min(calc(100% - 20px), 1600px);
+  margin-inline: auto;
+  padding-inline: clamp(10px, 3vw, 48px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__cases {
+  -ms-grid-rows: auto 1fr;
+  grid-template-rows: auto 1fr;
+  row-gap: clamp(32px, 15vw, 240px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__label {
+  margin: 0 0 10px;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__title {
+  max-width: 20ch;
+  margin: 0;
+  color: #0077a6;
+  font-size: clamp(23px, 2.7vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__copy {
+  max-width: 56ch;
+  margin: 0;
+  color: #626262;
+  font-size: clamp(14px, 1.35vw, 20px);
+  line-height: 1.4;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__intro .west-nautical-followup__copy {
+  max-width: 42ch;
+  margin-top: clamp(14px, 2.6vw, 38px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__desktop {
+  -ms-grid-row: 1;
+  -ms-grid-row-span: 2;
+  -ms-grid-column: 2;
+  grid-area: 1/2/span 2;
+  border-radius: var(--west-nautical-followup-radius);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__phone {
+  -ms-flex-item-align: start;
+  -ms-grid-row-align: start;
+  align-self: start;
+  -ms-grid-column-align: end;
+  justify-self: end;
+  max-width: min(40%, 270px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__about {
+  margin-block: clamp(36px, 8.5vw, 132px) clamp(20px, 4.8vw, 72px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__gallery {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__gallery img {
+  border-radius: var(--west-nautical-followup-radius);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__laptop {
+  grid-column: 1/-1;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__about-board {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[3];
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+  -webkit-column-gap: 6.1%;
+  -moz-column-gap: 6.1%;
+  column-gap: 6.1%;
+  margin-top: clamp(8px, 1vw, 16px);
+  padding: 9.5% 9.25% 0;
+  border-radius: clamp(10px, 1.25vw, 20px);
+  background: #afcfda;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__about-board img {
+  border-start-start-radius: var(--west-nautical-followup-radius);
+  border-start-end-radius: var(--west-nautical-followup-radius);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__result {
+  width: min(100%, 1600px);
+  margin-inline: auto;
+  padding: clamp(36px, 6.8vw, 100px) clamp(20px, 4.3vw, 68px) clamp(28px, 4.4vw, 68px);
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__result .west-nautical-followup__title {
+  max-width: 20em;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__result-copy {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[2];
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 7vw, 104px);
+  margin-top: clamp(20px, 4vw, 60px);
+  color: #626262;
+  font-size: clamp(15px, 1.4vw, 21px);
+  line-height: 1.4;
+}
+
+.case-custom .west-nautical-page .west-nautical-followup__result-copy p {
+  max-width: 58ch;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .case-custom .west-nautical-page .west-nautical-gallery__column:first-child {
+    translate: clamp(10px, 1.65vw, 26px);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-gallery__column:last-child {
+    translate: clamp(-26px, -1.65vw, -10px);
+  }
+}
+
+@media (max-width: 900px) {
+
+  .case-custom .west-nautical-page .west-nautical-tasks {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-tasks__image {
+    max-height: 480px;
+    -o-object-fit: cover;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 800px) {
+
+  .case-custom .west-nautical-page .west-nautical-finish {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-finish__team,
+  .case-custom .west-nautical-page .west-nautical-finish__review {
+    aspect-ratio: auto;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-finish__review {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .case-custom .west-nautical-page .west-nautical-hero__header {
+    position: relative;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-hero__detail {
+    padding: 6px 10px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-about {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-about__photos {
+    -webkit-box-align: end;
+    -ms-flex-align: end;
+    align-items: end;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    min-height: 0;
+    margin-right: 0;
+    padding-top: 0;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-about__engineer {
+    -ms-grid-row: 1;
+    grid-row: 1;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-gallery {
+    display: none;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-structure__columns {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-structure__text {
+    font-size: 14px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home__text {
+    margin-top: 0;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home-showcase__board,
+  .case-custom .west-nautical-page .west-nautical-home-showcase__details {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home-showcase__intro img,
+  .case-custom .west-nautical-page .west-nautical-home-showcase__long {
+    width: min(65%, 280px);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home-showcase__intro img {
+    margin-inline: auto;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home-showcase__long {
+    position: static;
+    -ms-flex-item-align: center;
+    -ms-grid-row-align: center;
+    align-self: center;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home-showcase__pair img:last-child {
+    margin-top: 0;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-home-showcase__footer-preview {
+    aspect-ratio: 1;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-equipment__pages {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-custom .west-nautical-page .west-nautical-equipment__product {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: clamp(28px, 8vw, 56px);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .case-custom .west-nautical-page .west-nautical-brand__palette {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-custom .west-nautical-page .west-nautical-brand__swatch {
+    grid-column: auto;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-brand__swatch--type {
+    -ms-grid-row: 1;
+    grid-row: 1;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-brand__swatch--type,
+  .case-custom .west-nautical-page .west-nautical-brand__swatch--charcoal {
+    grid-column: 1/-1;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-tablets__grid {
+    -ms-grid-columns: minmax(0, 300px);
+    grid-template-columns: minmax(0, 300px);
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__cases,
+  .case-custom .west-nautical-page .west-nautical-followup__about,
+  .case-custom .west-nautical-page .west-nautical-followup__gallery,
+  .case-custom .west-nautical-page .west-nautical-followup__result-copy {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__cases {
+    -ms-grid-rows: auto;
+    grid-template-rows: auto;
+    row-gap: 20px;
+    padding-inline: 0;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__intro {
+    padding-inline: 10px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__desktop {
+    grid-area: auto;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__phone {
+    -ms-grid-column-align: center;
+    justify-self: center;
+    max-width: 160px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__about-board {
+    -ms-grid-columns: minmax(0, 320px);
+    grid-template-columns: minmax(0, 320px);
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 12px;
+    padding: clamp(14px, 5vw, 28px);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-followup__about-board img {
+    border-radius: var(--west-nautical-followup-radius);
+  }
+}
+
+@media (max-width: 500px) {
+
+  .case-custom .west-nautical-page .west-nautical-equipment__phones {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-custom .west-nautical-page .west-nautical-equipment__phone-stack {
+    display: contents;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-equipment__phone-cover,
+  .case-custom .west-nautical-page .west-nautical-equipment__phone-efficiency {
+    margin-top: 0;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-equipment__tablets {
+    -ms-grid-columns: minmax(0, 280px);
+    grid-template-columns: minmax(0, 280px);
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-equipment__tablets figcaption {
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #224d44;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+
+  .case-custom .west-nautical-page .west-nautical-hero__header {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-hero__title,
+  .case-custom .west-nautical-page .west-nautical-hero__detail {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-hero__title {
+    padding: 6px 12px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-hero__details {
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-hero__detail {
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-hero__detail img,
+  .case-custom .west-nautical-page .west-nautical-hero__detail svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 767px) {
+  .case-custom .west-nautical-page .west-nautical-catalog--equipment {
+    -ms-grid-columns: (minmax(0, 1fr))[2];
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-custom .west-nautical-page .west-nautical-catalog--equipment .west-nautical-home__title {
+    font-size: clamp(20px, 2.85vw, 25px);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-catalog--equipment .west-nautical-home__text {
+    margin-top: 22px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-custom .west-nautical-page [data-mr8-prepared] {
+    opacity: 0;
+    -webkit-transform: translateY(12px);
+    -ms-transform: translateY(12px);
+    transform: translateY(12px);
+  }
+
+  .case-custom .west-nautical-page [data-mr8-prepared][data-mr8-revealed] {
+    -webkit-transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), -webkit-transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), -webkit-transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    -o-transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1), -webkit-transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+
+  .case-custom .west-nautical-page .west-nautical-finish__people > [data-mr8-prepared]:nth-child(2) {
+    -webkit-transition-delay: 45ms;
+    -o-transition-delay: 45ms;
+    transition-delay: 45ms;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-finish__people > [data-mr8-prepared]:nth-child(3) {
+    -webkit-transition-delay: 90ms;
+    -o-transition-delay: 90ms;
+    transition-delay: 90ms;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-finish__people > [data-mr8-prepared]:nth-child(4) {
+    -webkit-transition-delay: 135ms;
+    -o-transition-delay: 135ms;
+    transition-delay: 135ms;
+  }
+
+  .case-custom .west-nautical-page .west-nautical-finish__people > [data-mr8-prepared]:nth-child(5) {
+    -webkit-transition-delay: 180ms;
+    -o-transition-delay: 180ms;
+    transition-delay: 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-custom .west-nautical-page .header {
+    -webkit-transition: none;
+    -o-transition: none;
+    transition: none;
+  }
+}

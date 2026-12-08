@@ -1,0 +1,48 @@
+networks:
+  dev:
+    ipam: !reset null
+
+services:
+  memcached:
+    container_name: !reset null
+  redis:
+    container_name: !reset null
+  postgres:
+    container_name: !reset null
+  mysql:
+    container_name: !reset null
+  php:
+    container_name: !reset null
+    env_file:
+      - path: ../.env_ai
+        required: false
+    volumes:
+      - ../www:/opt/www/
+  nginx:
+    container_name: !reset null
+    volumes:
+      - ../www:/opt/www/
+    ports: !override
+      - "127.0.0.1:8588:80"
+      - "127.0.0.1:8589:443"
+    depends_on:
+      - php
+      - push-pub
+      - push-sub
+  push-sub:
+    container_name: !reset null
+  push-pub:
+    container_name: !reset null
+  sphinx:
+    container_name: !reset null
+  cron:
+    container_name: !reset null
+    profiles: [cron]
+    volumes:
+      - ../www:/opt/www/
+  ssl:
+    container_name: !reset null
+    profiles: [ssl]
+  lego:
+    container_name: !reset null
+    profiles: [lego]

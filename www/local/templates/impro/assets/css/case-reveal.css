@@ -1,0 +1,52 @@
+/* Анимация появления блоков кейса из исходного app.css; действует только внутри .case-custom[data-case-page]. */
+
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .case-custom[data-case-page] [data-case-reveal=pending]:not(:focus-within) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .case-custom[data-case-page] [data-case-reveal=visible]:not(:focus-within) {
+    -webkit-animation: case-reveal 650ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation: case-reveal 650ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .case-custom[data-case-page] .mr8-team__person[data-case-reveal=visible]:nth-child(2),
+  .case-custom[data-case-page] .west-nautical-finish__people > [data-case-reveal=visible]:nth-child(2) {
+    -webkit-animation-delay: 45ms;
+    animation-delay: 45ms;
+  }
+
+  .case-custom[data-case-page] .mr8-team__person[data-case-reveal=visible]:nth-child(3),
+  .case-custom[data-case-page] .west-nautical-finish__people > [data-case-reveal=visible]:nth-child(3) {
+    -webkit-animation-delay: 90ms;
+    animation-delay: 90ms;
+  }
+
+  .case-custom[data-case-page] .mr8-team__person[data-case-reveal=visible]:nth-child(4),
+  .case-custom[data-case-page] .west-nautical-finish__people > [data-case-reveal=visible]:nth-child(4) {
+    -webkit-animation-delay: 135ms;
+    animation-delay: 135ms;
+  }
+
+  .case-custom[data-case-page] .mr8-team__person[data-case-reveal=visible]:nth-child(5),
+  .case-custom[data-case-page] .west-nautical-finish__people > [data-case-reveal=visible]:nth-child(5) {
+    -webkit-animation-delay: 180ms;
+    animation-delay: 180ms;
+  }
+
+@-webkit-keyframes case-reveal {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+}
+
+@keyframes case-reveal {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+}
+}

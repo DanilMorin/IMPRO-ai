@@ -1,0 +1,1 @@
+<img src="/local/templates/impro/assets/img/b0.png" alt="" class="blur blur--1">

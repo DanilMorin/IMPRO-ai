@@ -1,0 +1,1 @@
+<img src="/local/templates/impro/assets/img/logo-new.svg" alt="<?=SITE_SERVER_NAME;?>">

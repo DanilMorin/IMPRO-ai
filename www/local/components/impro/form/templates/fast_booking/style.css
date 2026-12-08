@@ -1,0 +1,41 @@
+body .form .form-group label:not(.label--reverse){
+	display: block;
+}
+
+.form.inline{
+	
+	background: #FFF;
+	padding: 25px;
+	border-radius: 5px;
+
+}
+
+.form.inline.success{
+	max-width: 550px;
+	margin: 25px auto;
+}
+
+.form-row{
+	display: flex;
+	flex-direction: column;
+}
+
+.form-row.form-row1{
+	flex-direction: row;
+	justify-content: space-between;
+	column-gap: 15px;
+}
+
+.form-row.form-row1 .form-group{
+	flex: 1;
+}
+
+.inline .flexbox{
+	column-gap: 15px;
+}
+
+@media (max-width: 768px) {
+	.form-row.form-row1{
+		flex-direction: column;
+	}
+}

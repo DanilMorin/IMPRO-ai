@@ -1,0 +1,38 @@
+<?
+include_once($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/urlrewrite.php');
+
+CHTTP::SetStatus("404 Not Found");
+@define("ERROR_404","Y");
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+
+$APPLICATION->SetTitle("404 Not Found");
+?>
+
+<!-- HERO BLOCK START -->
+
+<section class="hero hero--dop hero--error" id="hero-block" data-bx-block="error">
+    <div class="booking-hero__glow booking-hero__glow--bottom"></div>
+
+    <div class="hero__c container hero__c--subpage">
+        <div class="hero__main hero__main--subpage">
+            <div class="hero__h1__wrap">
+                <h1 class="hero__h1 animate-custom-7 wow">
+                    ( 404 )<br />
+                    Страница не найдена
+                </h1>
+            </div>
+        </div>
+        <div class="hero__txt">
+            <p>А решение для вашего проекта — да. Давайте вернёмся на главную, чтобы продолжить знакомство с нами.</p>
+        </div>
+        <div class="hero__btns">
+            <a href="#project_form" class="btn-call"><span>Заказать обратный звонок</span></a>
+            <a href="/" class="btn"><span>На&nbsp;главную</span></a>
+        </div>
+    </div>
+    <img src="/local/templates/impro/assets/img/error.png" alt="" class="hero__zag hero__zag-2" />
+</section>
+
+<!-- HERO BLOCK END -->
+<? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

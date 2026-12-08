@@ -1,0 +1,13 @@
+/* Список статей блога: ссылка «Показать ещё» под карточками, её подгружает assets/js/blog-list.js */
+/* .blogs .blogs__more: стили шаблона (.container { padding: 0 } в app.min.css) подключаются позже этого файла */
+.blogs .blogs__more {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.blogs__more-btn.is-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}

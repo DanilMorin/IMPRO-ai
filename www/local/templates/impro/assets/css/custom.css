@@ -1,0 +1,223 @@
+div[id^=wait_comp]{display:none}
+
+.project__card-item--linked {
+    padding: 0;
+}
+
+.project__card-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 9px 12px;
+    border-radius: inherit;
+    color: inherit;
+    text-decoration: none;
+}
+
+.project__card-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.cases-item--linked .cases-item__card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.cases-item--linked .cases-item__top,
+.cases-item--linked .cases-item__bottom {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.cases-item--linked .cases-item__top a,
+.cases-item--linked .cases-item__bottom a {
+    pointer-events: auto;
+}
+
+.cases-item__category-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 100%;
+}
+
+.cases-item--linked:focus-within::after {
+    opacity: 1;
+}
+
+.cases-item--linked:focus-within .cases-item__bottom {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cases-item__card-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+* html .clearfix {
+    height: 1%;
+}
+
+html[xmlns] .clearfix {
+    display: block;
+}
+
+.clearfix:after,.clearfix:before {
+    content: " ";
+    display: table
+}
+
+.min-width-0 {
+    min-width: 0;
+}
+
+.form{
+	position: relative;
+}
+
+.sending:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("../img/loaders/double_ring.svg?v2") center no-repeat #000;
+    z-index: 993;
+    opacity: .8;
+}
+
+root{
+    --theme-items-gap: 12px
+}
+
+#popup_iframe_wrapper, #body_iframe_wrapper {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.jqmOverlay {
+    background: #3a3f44;
+    opacity: .7 !important;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 998;
+}
+
+.jqmWindow {
+    display: none;
+    position: fixed;
+    min-width: 250px;
+    max-width: 40.625rem;
+    /* background: #000; */
+    animation: toggle_opacity 200ms;
+    max-height: 100%;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.jqmWindow.popup{
+    height: auto;
+    left: auto;
+    top: auto;
+}
+
+.show {
+    display: block !important;
+}
+
+.svg {
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.svg svg {
+    display: block;
+}
+
+.fill-grey path, .fill-grey use, .fill-grey-hover path, .fill-grey-hover use {
+    fill: #B8B8B9;
+}
+
+.fill-grey-hover:hover path, .fill-grey-hover:hover use {
+    fill: #090808;
+}
+
+.jqmClose.top-close {
+    z-index: 1;
+    cursor: pointer;
+}
+
+.scrollbar:not(.scroller) {
+    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+@media (any-hover: hover) {
+    :root {
+        --scrollbar-width:6px
+    }
+
+    .bx-core::-webkit-scrollbar,.scrollbar::-webkit-scrollbar,.scrolled::-webkit-scrollbar {
+        width: var(--scrollbar-width);
+        height: 6px
+    }
+
+    .bx-core::-webkit-scrollbar-track,.scrollbar::-webkit-scrollbar-track,.scrolled::-webkit-scrollbar-track {
+        border-radius: 5px
+    }
+
+    .bx-core::-webkit-scrollbar-thumb,.scrollbar::-webkit-scrollbar-thumb,.scrolled::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background: var(--gray_bg_black,#ccc);
+        border: 1px solid #fff;
+        border-color: var(--black_bg_black,#fff)
+    }
+
+    .bx-core::-webkit-scrollbar-thumb:window-inactive-thumb,.scrollbar::-webkit-scrollbar-thumb:window-inactive-thumb,.scrolled::-webkit-scrollbar-thumb:window-inactive-thumb {
+        background: var(--gray_bg_black,#ccc);
+        border: 2px solid #fff;
+        border-color: var(--black_bg_black,#fff)
+    }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .scrollbar:not(.scroller) {
+        scrollbar-width: thin
+    }
+}
+
+.scrollbar.scrollbar--horizontal {
+    overflow: hidden;
+    overflow-x: auto;
+    overscroll-behavior: auto;
+}
+
+.scrollbar.scrollbar--overscroll-auto {
+    overscroll-behavior: auto;
+}
+
+.scrollbar.scrollbar--gutter-stable {
+    scrollbar-gutter: stable;
+}
