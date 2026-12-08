@@ -33,6 +33,17 @@ final class Assistant
             throw new RuntimeException('Yandex AI Studio configuration is incomplete.');
         }
 
+        $contextByTitle = [];
+        foreach ((new KnowledgeSearch())->search($message) as $fragment) {
+            foreach (explode("\n", $fragment['context']) as $line) {
+                $contextByTitle[$fragment['title']][$line] = true;
+            }
+        }
+        $context = [];
+        foreach ($contextByTitle as $title => $lines) {
+            $context[] = $title . "\n" . implode("\n", array_keys($lines));
+        }
+
         $body = json_encode([
             'model' => 'gpt://' . $folderId . '/deepseek-v4.1-flash',
             'messages' => [
@@ -40,7 +51,12 @@ final class Assistant
                     'role' => 'system',
                     'content' => 'Ты помощник сайта IMPRO. Отвечай кратко, на языке пользователя. '
                         . 'Если вопрос не связан с услугами компании, предложи задать вопрос по теме. '
-                        . 'Не выдумывай условия, контакты, цены и сроки.',
+                        . 'Используй только факты из справочных фрагментов ниже. '
+                        . 'Если нужных фактов нет, задай уточняющий вопрос или предложи обратиться к менеджеру. '
+                        . 'Указывай «от» и период оплаты как в источнике. Цену «от 1 ₽» и расходящиеся цены '
+                        . 'предлагай уточнить у менеджера. При наличии укажи ссылку из источника. '
+                        . 'Не выдумывай условия, контакты, цены и сроки.'
+                        . "\n\nСправочные фрагменты IMPRO:\n" . ($context ? implode("\n\n", $context) : 'Совпадений нет.'),
                 ],
                 ['role' => 'user', 'content' => $message],
             ],

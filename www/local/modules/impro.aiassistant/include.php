@@ -5,4 +5,5 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
 }
 
 require_once __DIR__ . '/src/Assistant.php';
+require_once __DIR__ . '/src/KnowledgeSearch.php';
 require_once __DIR__ . '/src/Usage.php';
