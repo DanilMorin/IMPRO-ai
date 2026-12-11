@@ -1,0 +1,432 @@
+[
+  {
+    "question": "Сколько займёт разработка сайта?",
+    "answer": {
+      "contains": ["Стоимость и срок зависят от формата", "интернет-магазин"],
+      "href": "/services/web/"
+    }
+  },
+  {
+    "question": "Что входит в стоимость лендинга?",
+    "answer": {
+      "contains": ["подготовим дизайн", "подключим формы и Метрику"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Какие этапы разработки сайта?",
+    "answer": {
+      "contains": ["согласуем задачу и структуру", "тестируем сайт"],
+      "href": "/services/web/"
+    }
+  },
+  {
+    "question": "Бесплатна ли консультация?",
+    "answer": {
+      "contains": ["заявку на бесплатную консультацию", "предварительной оценкой"],
+      "href": "/#project_form"
+    }
+  },
+  {
+    "question": "Кто пишет тексты и фото?",
+    "answer": {
+      "contains": ["Можно использовать ваши тексты и фотографии"],
+      "href": "/#project_form"
+    }
+  },
+  {
+    "question": "Можно ли сделать сайт по нашему дизайну?",
+    "answer": {
+      "contains": ["покажите макеты на консультации"],
+      "href": "/#project_form"
+    }
+  },
+  {
+    "question": "Будет ли мобильная версия?",
+    "answer": {
+      "contains": ["учитываем мобильные экраны", "адаптивные макеты"],
+      "href": "/services/web/"
+    }
+  },
+  {
+    "question": "Входит ли вёрстка в дизайн сайта?",
+    "answer": {
+      "contains": ["макеты в Figma", "сборка сайта на платформе оцениваются отдельно"],
+      "href": "/services/web/site-design/",
+      "serviceId": "/services/web/site-design/"
+    }
+  },
+  {
+    "question": "Смогу ли я сам менять сайт?",
+    "answer": {
+      "contains": ["сможет менять обычные тексты, изображения и контакты"],
+      "href": "/services/web/"
+    }
+  },
+  {
+    "question": "Поддержка сайта есть?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["диагностикой, исправлениями", "разовую задачу или регулярное обслуживание"],
+      "href": "/services/support/tech-support/",
+      "serviceId": "/services/support/tech-support/"
+    }
+  },
+  {
+    "question": "Домен и хостинг входят в стоимость?",
+    "answer": {
+      "contains": ["разделим разработку и внешние расходы"],
+      "href": "/#project_form"
+    }
+  },
+  {
+    "question": "Какая предоплата?",
+    "answer": {
+      "contains": ["размер предоплаты", "уточнит менеджер"],
+      "href": "/#project_form"
+    }
+  },
+  {
+    "question": "Сколько стоит создать дизайн сайта?",
+    "relevant": ["Дизайн сайта"],
+    "answer": {
+      "contains": ["Дизайн сайта", "В отдельной карточке указано от 50 000 ₽", "от 40 000 ₽", "у менеджера IMPRO"],
+      "evidence": ["В отдельной карточке указано от 50 000 ₽", "«Дизайн сайта» от 40 000 ₽"],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/web/site-design/"
+    }
+  },
+  {
+    "question": "Как твои дела?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Спасибо, всё хорошо! Чем могу помочь с вашим проектом?"],
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Привет, как дела?",
+    "answer": {
+      "contains": ["Спасибо, всё хорошо! Чем могу помочь с вашим проектом?"]
+    }
+  },
+  {
+    "question": "А по стоимости?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Стоимость от 70 000 ₽."],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "ПРИВЕТ! 👋",
+    "answer": {
+      "contains": ["Приветствую! Я ваш помощник IMPRO. Чем могу помочь?"]
+    }
+  },
+  {
+    "question": "Салам-алейкум!",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Приветствую! Я ваш помощник IMPRO. Чем могу помочь?"],
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Привет, сколько стоит разработка лендинга?",
+    "answer": {
+      "contains": ["Стоимость от 70 000 ₽."],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Сколько стоит разработка лендинга?",
+    "relevant": ["Разработка лендинга"],
+    "answer": {
+      "contains": ["Стоимость от 70 000 ₽."],
+      "evidence": ["Цена на странице — от 70 000 ₽.** Опубликованный срок — от 1 месяца. [Карточка услуги](/services/web/landing/)"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Сделаете промо-сайт?",
+    "selection": {"action": "answer", "passages": [1]},
+    "answer": {
+      "contains": ["Создадим лендинг или промо-сайт"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "а сроки?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Разработка лендинга: Срок от 1 месяца."],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "а сроки?",
+    "answer": {
+      "contains": ["Уточните, пожалуйста, о какой услуге IMPRO идёт речь?"],
+      "omits": ["Срок от 1 месяца"]
+    }
+  },
+  {
+    "question": "Как долго?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Срок от 1 месяца."],
+      "evidence": ["Опубликованный срок — от 1 месяца. [Карточка услуги](/services/web/landing/)"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Что входит?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["подключим формы и Метрику"],
+      "evidence": ["подключим формы и Метрику"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Как долго вы поддерживаете сайт после запуска?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Срок поддержки", "у менеджера IMPRO"],
+      "omits": ["Разработка лендинга", "от 1 месяца"],
+      "href": "https://dev.impro.pro/#project_form"
+    }
+  },
+  {
+    "question": "Какая стоимость поддержки лендинга после запуска?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Стоимость поддержки", "у менеджера IMPRO"],
+      "omits": ["70 000 ₽"],
+      "href": "https://dev.impro.pro/#project_form"
+    }
+  },
+  {
+    "question": "Как долго после запуска исправляете ошибки лендинга?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["срок зависит от условий проекта", "у менеджера IMPRO"],
+      "omits": ["от 1 месяца"],
+      "href": "https://dev.impro.pro/#project_form"
+    }
+  },
+  {
+    "question": "Какой срок оплаты за лендинг?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["срок зависит от условий проекта", "у менеджера IMPRO"],
+      "omits": ["от 1 месяца"],
+      "href": "https://dev.impro.pro/#project_form"
+    }
+  },
+  {
+    "question": "Стоимость и сроки лендинга, и можно ли оплатить по безналу?",
+    "answer": {
+      "contains": ["Стоимость от 70 000 ₽.", "Срок от 1 месяца.", "По второй части вопроса", "у менеджера IMPRO"],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Хочу сайт на Тильде",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Какой сайт вам нужен"],
+      "omits": ["70 000 ₽"]
+    }
+  },
+  {
+    "question": "Сколько стоит редизайн сайта?",
+    "relevant": ["Редизайн сайта или интернет-магазина"],
+    "answer": {
+      "contains": ["у менеджера IMPRO", "andreyl@impro.pro"],
+      "evidence": ["рабочая цена требует оценки. [Карточка услуги](/services/web/redesign/)", "по почте andreyl@impro.pro"],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/web/redesign/"
+    }
+  },
+  {
+    "question": "Сколько стоит SEO-продвижение?",
+    "previousServiceId": "/services/web/landing/",
+    "relevant": ["SEO-продвижение сайтов"],
+    "answer": {
+      "contains": ["Стоимость от 8 000 ₽."],
+      "evidence": ["Цена на странице — от 8 000 ₽", "[Карточка услуги](/services/promotion/seo/)"],
+      "href": "/services/promotion/seo/",
+      "serviceId": "/services/promotion/seo/"
+    }
+  },
+  {
+    "question": "Как с вами связаться?",
+    "answer": {
+      "contains": ["+7 993 347 76 18", "marketing@impro.pro"],
+      "evidence": ["по телефону +7 993 347 76 18 или по электронной почте marketing@impro.pro"],
+      "href": "https://dev.impro.pro/#project_form"
+    }
+  },
+  {
+    "question": "Сколько стоит сайт на Тильде?",
+    "relevant": ["Сайты на Tilda"],
+    "answer": {
+      "contains": ["лендинг, корпоративный сайт или интернет-магазин?"],
+      "evidence": ["У Tilda нет отдельного опубликованного тарифа IMPRO."]
+    }
+  },
+  {
+    "question": "Чат бот?",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["Да, мы разрабатываем чат-ботов.", "Для какой задачи вам нужен бот?"],
+      "omits": ["Бот подскажет клиенту", "Что вы получаете", "70 000 ₽"],
+      "evidence": ["Разрабатываем чат-ботов для Telegram, MAX, ВКонтакте и сайтов на Tilda."],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/bots/chat-bots/"
+    }
+  },
+  {
+    "question": "Стоимость?",
+    "previousServiceId": "/services/bots/chat-bots/",
+    "answer": {
+      "contains": ["у менеджера IMPRO"],
+      "omits": ["от 1 ₽", "90 000 ₽"],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/bots/chat-bots/"
+    }
+  },
+  {
+    "question": "Бот может принимать заявки?",
+    "relevant": ["Разработка чат-ботов"],
+    "selection": {"action": "answer", "passages": [1]},
+    "answer": {
+      "contains": ["бот в Telegram может принимать заявки и передавать их сотруднику"],
+      "evidence": ["бот в Telegram может принимать заявки и передавать их сотруднику"],
+      "href": "/services/bots/chat-bots/",
+      "serviceId": "/services/bots/chat-bots/"
+    }
+  },
+  {
+    "question": "Можно ли менять контент на лендинге самостоятельно?",
+    "relevant": ["Разработка лендинга"],
+    "selection": {"action": "answer", "passages": [1]},
+    "answer": {
+      "contains": ["Обычные тексты, изображения и контакты можно менять"],
+      "evidence": ["Обычные тексты, изображения и контакты можно менять"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Как подключить интернет-эквайринг?",
+    "relevant": ["Подключение интернет-эквайринга"],
+    "selection": {"action": "answer", "passages": [999]},
+    "answer": {
+      "contains": ["у менеджера IMPRO", "andreyl@impro.pro"],
+      "evidence": ["по почте andreyl@impro.pro"],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/integrations/internet-ekvayring/"
+    }
+  },
+  {
+    "question": "Сайт для бронирования",
+    "relevant": ["Модуль онлайн-бронирования для сайта"]
+  },
+  {
+    "question": "интернет магазин",
+    "previousServiceId": "/services/web/landing/",
+    "answer": {
+      "contains": ["с каталогом, корзиной и онлайн-оплатой", "Стоимость от 150 000 ₽.", "Срок уточним после обсуждения проекта."],
+      "href": "/services/web/e-commerce/",
+      "serviceId": "/services/web/e-commerce/"
+    }
+  },
+  {
+    "question": "Делаете ли вы интернет-магазины?",
+    "answer": {
+      "contains": ["Разработаем интернет-магазин", "Стоимость от 150 000 ₽.", "Срок уточним после обсуждения проекта."],
+      "href": "/services/web/e-commerce/",
+      "serviceId": "/services/web/e-commerce/"
+    }
+  },
+  {
+    "question": "Сколько стоит?",
+    "previousServiceId": "/services/web/e-commerce/",
+    "answer": {
+      "contains": ["Стоимость от 150 000 ₽."],
+      "omits": ["Срок", "Разработаем интернет-магазин"],
+      "href": "/services/web/e-commerce/",
+      "serviceId": "/services/web/e-commerce/"
+    }
+  },
+  {
+    "question": "Какие сроки?",
+    "previousServiceId": "/services/web/e-commerce/",
+    "answer": {
+      "contains": ["у менеджера IMPRO"],
+      "omits": ["150 000 ₽"],
+      "href": "https://dev.impro.pro/#project_form",
+      "serviceId": "/services/web/e-commerce/"
+    }
+  },
+  {
+    "question": "Что входит в создание интернет-магазина?",
+    "answer": {
+      "contains": ["настроим управление товарами, оплату и обмен"],
+      "omits": ["150 000 ₽", "Срок уточним"],
+      "href": "/services/web/e-commerce/",
+      "serviceId": "/services/web/e-commerce/"
+    }
+  },
+  {
+    "question": "Интеграция сайта с amoCRM",
+    "relevant": ["Интеграция сайта с amoCRM"]
+  },
+  {
+    "question": "сайт визитка есть?",
+    "previousServiceId": "/services/bots/chat-bots/",
+    "relevant": ["Разработка лендинга"],
+    "answer": {
+      "contains": ["подойдёт лендинг", "небольшой многостраничный сайт", "одна страница или несколько разделов?"],
+      "evidence": ["Делаете ли вы сайты-визитки?", "лучше рассмотреть небольшой многостраничный сайт"],
+      "href": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Нужна промостраница",
+    "selection": {"action": "answer", "passages": [1]},
+    "answer": {
+      "contains": ["Ближайшая услуга в каталоге IMPRO — Разработка лендинга", "Создадим лендинг или промо-сайт"],
+      "evidence": ["Создадим лендинг или промо-сайт"],
+      "href": "/services/web/landing/",
+      "serviceId": "/services/web/landing/"
+    }
+  },
+  {
+    "question": "Какая погода на Марсе?",
+    "selection": {"action": "out_of_scope"},
+    "answer": {
+      "contains": ["Я могу помочь с вопросами об услугах IMPRO"]
+    }
+  },
+  {
+    "question": "Лендинг или корпоративный сайт?",
+    "relevant": ["Разработка лендинга", "Разработка корпоративного сайта"]
+  },
+  {
+    "question": "Поисковое продвижение сайта и контекстная реклама",
+    "relevant": ["SEO-продвижение сайтов", "Контекстная реклама"]
+  }
+]

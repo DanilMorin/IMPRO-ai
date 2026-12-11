@@ -24,6 +24,7 @@ services:
       - ../www:/opt/www/
     ports: !override
       - "127.0.0.1:8588:80"
+      - "${IMPRO_LAN_HTTP_IP:-127.0.0.1}:8588:80"
       - "127.0.0.1:8589:443"
     depends_on:
       - php
