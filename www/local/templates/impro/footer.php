@@ -343,8 +343,11 @@
 	<?endif;?>
 	<script src="<?= CUtil::GetAdditionalFileURL(SITE_TEMPLATE_PATH . '/assets/js/app.min.js') ?>"></script>
 	<?php
-	if (\Bitrix\Main\Loader::includeModule('impro.aiassistant')
-		&& \Alver\Impro\AiAssistant\Assistant::canUse($USER->IsAdmin())) {
+	global $USER;
+	if ($USER->IsAuthorized() && $USER->IsAdmin()
+		&& \Bitrix\Main\Loader::includeModule('impro.aiassistant')
+		&& \Alver\Impro\AiAssistant\Assistant::canUse()) {
+		\Bitrix\Main\Composite\Page::getInstance()->markNonCacheable();
 		require $_SERVER['DOCUMENT_ROOT'] . '/local/modules/impro.aiassistant/widget.php';
 	}
 	?>

@@ -31,8 +31,12 @@ try {
             echo json_encode($search->search($argument), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE
                 | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), PHP_EOL;
             break;
+        case 'evaluate':
+            require_once __DIR__ . '/evaluate-knowledge.php';
+            $source = $argument !== '' ? $argument : dirname(__DIR__, 5) . '/knowledge-base.md';
+            exit(evaluateKnowledge($source));
         default:
-            fwrite(STDERR, "Usage: php knowledge.php build [markdown-file|-] or php knowledge.php search <question>\n");
+            fwrite(STDERR, "Usage: php knowledge.php build [markdown-file|-], search <question>, or evaluate [markdown-file]\n");
             exit(2);
     }
 } catch (Throwable $error) {

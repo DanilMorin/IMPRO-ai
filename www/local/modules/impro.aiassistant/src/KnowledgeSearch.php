@@ -6,21 +6,14 @@ use PDO;
 use RuntimeException;
 use TeamTNT\TNTSearch\Engines\SqliteEngine;
 use TeamTNT\TNTSearch\Indexer\TNTIndexer;
+use TeamTNT\TNTSearch\Stemmer\RussianStemmer;
 use TeamTNT\TNTSearch\TNTSearch;
+
+require_once __DIR__ . '/Settings.php';
 
 final class KnowledgeSearch
 {
-    private const MAX_RESULTS = 3;
-    private const MIN_RELATIVE_SCORE = 0.6;
-    private const STOP_WORDS = [
-        'а', 'бы', 'в', 'вы', 'для', 'до', 'и', 'из', 'или', 'к', 'ли',
-        'мне', 'мы', 'на', 'над', 'не', 'но', 'о', 'об', 'от', 'по', 'под',
-        'при', 'про', 'с', 'со', 'у', 'это', 'я', 'как', 'что', 'какой',
-        'какая', 'какие', 'можно', 'нужно', 'есть', 'вас', 'вам', 'ваш',
-        'пожалуйста', 'расскажите', 'подскажите', 'скажите', 'здравствуйте', 'привет',
-        'просто', 'вопрос', 'сколько', 'стоит', 'стоить', 'стоимость', 'стоимости',
-        'цена', 'цены', 'цену', 'цене',
-    ];
+    public const SERVICE_URL = Settings::SERVICE_URL;
 
     public function __construct(
         private readonly string $indexPath = __DIR__ . '/../../../../bitrix/php_interface/impro-ai-knowledge.sqlite',
@@ -49,42 +42,345 @@ final class KnowledgeSearch
         return count($fragments);
     }
 
+    /** @return array{reply: string, link: array{label: string, href: string}}|null */
+    public function contactReply(string $question): ?array
+    {
+        $query = $this->searchText($question);
+        $contactWords = 'связаться|позвонить|написать|поговорить|контакт\p{L}*|телефон\p{L}*|почт\p{L}*|email|менеджер\p{L}*';
+        $formWords = 'оставить|отправить|подать|заявк\p{L}*|форм\p{L}*|консультаци\p{L}*';
+        $commonWords = 'вами|вашими|ваши|вашей|вашего|компани\p{L}*|агентств\p{L}*|impro|номер|каков|куда|где|дайте|найти';
+        if (!preg_match('/(?:^| )(?:' . $contactWords . ')(?: |$)/u', $query)
+            || !preg_match('/^(?:(?:' . $contactWords . '|' . $formWords . '|' . $commonWords . ')(?: |$))+$/u', $query)) {
+            return null;
+        }
+
+        return $this->contactDetails((bool) preg_match('/\bменеджер\p{L}*\b/u', $query));
+    }
+
+    /** @return array{reply: string, link: array{label: string, href: string}}|null */
+    public function contactDetails(bool $manager = false): ?array
+    {
+        if (!is_file($this->indexPath)) {
+            return null;
+        }
+
+        $index = new PDO('sqlite:' . $this->indexPath);
+        $statement = $index->prepare('SELECT context FROM knowledge_fragments WHERE title = ? ORDER BY id LIMIT 1');
+        $statement->execute([$manager ? Settings::MANAGER_SECTION : Settings::CONTACT_SECTION]);
+        $context = $statement->fetchColumn();
+        $contactLink = '~\A(.+?) \[([^\]]+)\]\(((?:https://dev\.impro\.pro)?/#[a-z0-9_-]+)\)\.?\z~u';
+        if (!is_string($context) || !preg_match($contactLink, $context, $parts)) {
+            return null;
+        }
+
+        return [
+            'reply' => $parts[1],
+            'link' => ['label' => $parts[2], 'href' => $parts[3]],
+        ];
+    }
+
+    public function tildaFormatQuestion(string $question): ?string
+    {
+        $words = explode(' ', $this->searchText($question));
+        $generic = [
+            'tilda', 'сайт', 'сайта', 'сайты', 'сайтов', 'создание', 'разработка',
+            'сделать', 'сделаете', 'делаете', 'делать', 'можете', 'сможете',
+            'хочу', 'хотим', 'заказать', 'интересует', 'платформа', 'платформе', 'конструктор', 'конструкторе',
+        ];
+        if (in_array('tilda', $words, true) && array_diff($words, $generic) === []) {
+            return 'Какой сайт вам нужен — лендинг, корпоративный сайт или интернет-магазин?';
+        }
+
+        return null;
+    }
+
     /** @return list<array{title: string, context: string, score: float}> */
     public function search(string $question): array
     {
-        $query = $this->searchText($question);
+        $query = $this->searchText($this->serviceQuestion($question));
         if ($query === '' || !is_file($this->indexPath)) {
             return [];
         }
 
         $search = $this->openSearch($this->indexPath);
         $search->selectIndex(basename($this->indexPath));
-        $matches = $search->search($query, self::MAX_RESULTS);
-
         // Read text from the same SQLite connection used for ranking. A rebuild
         // may replace the file while this request still uses the previous index.
-        $statement = $this->sqliteEngine($search)->index->prepare(
-            'SELECT title, context FROM knowledge_fragments WHERE id = ?'
-        );
+        $index = $this->sqliteEngine($search)->index;
         $results = [];
+        $mentionsTilda = (bool) preg_match('/\btilda\b/u', $query);
+        $asksForBot = preg_match('/\b(?:бот(?:ы|а|ов|ом|е|ам|ами|ах)?|bots?)\b/iu', $question)
+            && !preg_match('/\b(?:mini[\h\p{Pd}]*app|мини[\h\p{Pd}]*приложен\p{L}*)\b/iu', $question);
+        $isTildaSite = $mentionsTilda
+            && preg_match('/\b(?:сайт\p{L}*|лендинг\p{L}*|интернет магазин\p{L}*)\b/u', $query);
+        $skipAiSites = $isTildaSite && !preg_match('/\b(?:ии|ai)\b/u', $query);
+        if ($isTildaSite) {
+            $faq = $index->prepare('SELECT context FROM knowledge_fragments WHERE title = ? ORDER BY id LIMIT 1');
+            $faq->execute([Settings::TILDA_SECTION]);
+            $context = $faq->fetchColumn();
+            if (is_string($context)) {
+                $results[] = ['title' => Settings::TILDA_SECTION, 'context' => $context, 'score' => 0.0];
+            }
+        }
+
+        $statement = $index->prepare('SELECT title, context FROM knowledge_fragments WHERE id = ?');
+        // The FAQ already covers the platform. Rank service cards by the task itself.
+        $serviceQuery = $results !== [] ? trim(preg_replace('/\btilda\b/u', '', $query) ?? $query) : $query;
+        $matches = $search->search($serviceQuery, Settings::MAX_RESULTS + 2);
         $bestScore = (float) reset($matches['docScores']);
         foreach ($matches['ids'] as $id) {
             $score = (float) $matches['docScores'][$id];
-            if ($score < $bestScore * self::MIN_RELATIVE_SCORE) {
+            if (count($results) >= Settings::MAX_RESULTS || $score < $bestScore * Settings::MIN_RELATIVE_SCORE) {
                 break;
             }
             $statement->execute([$id]);
             $fragment = $statement->fetch(PDO::FETCH_ASSOC);
             if ($fragment !== false) {
+                if (($fragment['title'] === Settings::TILDA_SECTION && ($isTildaSite || !$mentionsTilda))
+                    || ($skipAiSites && $fragment['title'] === 'Создание сайтов с ИИ')) {
+                    continue;
+                }
+                $service = $this->serviceRecord($index, $fragment['title'], $fragment['context']);
+                if ($asksForBot && ($service['url'] ?? null) === Settings::TELEGRAM_MINI_APP_ID) {
+                    continue;
+                }
                 $results[] = [
                     'title' => (string) $fragment['title'],
                     'context' => (string) $fragment['context'],
                     'score' => $score,
+                    'service' => $service,
                 ];
             }
         }
 
         return $results;
+    }
+
+    /** @param list<array{title: string, context: string, score: float}> $fragments */
+    public function hasRelevantMatch(string $question, array $fragments): bool
+    {
+        $questionWords = $this->searchText($question, [
+            'да', 'нет', 'так', 'можете', 'сможете', 'можешь', 'сможешь', 'могу',
+            'хочу', 'хотим', 'делаете', 'занимаетесь', 'сделаете', 'скажите',
+            'интересует', 'интересно', 'подскажите', 'поможете', 'подходит',
+        ]);
+        if ($questionWords === '') {
+            return false;
+        }
+
+        $terms = array_unique(array_map([RussianStemmer::class, 'stem'], explode(' ', $questionWords)));
+        $matchedTitles = [];
+        foreach ($fragments as $fragment) {
+            $words = explode(' ', $this->searchText($fragment['title'] . ' ' . $fragment['context']));
+            $matches = array_intersect($terms, array_map([RussianStemmer::class, 'stem'], $words));
+            if (count($matches) >= min(2, count($terms))) {
+                return true;
+            }
+
+            if (str_contains($fragment['context'], '[Карточка услуги](/services/')) {
+                $titleWords = explode(' ', $this->searchText($fragment['title'], Settings::GENERIC_TITLE_WORDS));
+                if (array_intersect($terms, array_map([RussianStemmer::class, 'stem'], $titleWords)) !== []) {
+                    $matchedTitles[$fragment['title']] = true;
+                }
+            }
+        }
+
+        return count($matchedTitles) === 1;
+    }
+
+    /** @return array<string, string> Service titles mapped to their canonical URLs. */
+    public function serviceTopics(string $question, array $fragments, bool $checkAlternatives = true): array
+    {
+        $terms = array_map([RussianStemmer::class, 'stem'], explode(' ', $this->searchText($this->serviceQuestion($question))));
+        $titles = [];
+        $ids = [];
+        $exactTitles = [];
+        foreach ($fragments as $fragment) {
+            if (!isset($fragment['service']['url'])) {
+                continue;
+            }
+            $title = $fragment['title'];
+            $ids[$title] = $fragment['service']['url'];
+            $allTitleWords = explode(' ', $this->searchText($title));
+            if ($terms === array_map([RussianStemmer::class, 'stem'], $allTitleWords)) {
+                $exactTitles[$title] = true;
+            }
+            $titleWords = explode(' ', $this->searchText($title, Settings::GENERIC_TITLE_WORDS));
+            $matches = array_unique(array_intersect($terms, array_map([RussianStemmer::class, 'stem'], $titleWords)));
+            if ($matches !== []) {
+                $titles[$title] = count($matches);
+            }
+        }
+
+        if ($exactTitles !== []) {
+            return array_intersect_key($ids, $exactTitles);
+        }
+
+        if ($checkAlternatives) {
+            $parts = preg_split('/\s+(?:и|или)\s+/iu', $question, 3) ?: [];
+            $alternatives = [];
+            if (count($parts) > 1) {
+                foreach ($parts as $part) {
+                    if ($this->searchText($part, Settings::GENERIC_TITLE_WORDS) === '') {
+                        continue;
+                    }
+                    $matched = $this->serviceTopics($part, $this->search($part), false);
+                    if (count($matched) === 1) {
+                        $alternatives += $matched;
+                    }
+                }
+            }
+            if (count($alternatives) > 1) {
+                return $alternatives;
+            }
+        }
+
+        if ($titles === []) {
+            return [];
+        }
+        if (count($titles) > 1 && preg_match('/\b(?:или|сравн\p{L}*|дешевле|дороже)\b/iu', $question)) {
+            return array_intersect_key($ids, $titles);
+        }
+        $best = max($titles);
+        return array_intersect_key($ids, array_filter($titles, static fn(int $score): bool => $score === $best));
+    }
+
+    public function serviceTitle(string $id): ?string
+    {
+        if (!preg_match(Settings::SERVICE_URL, $id) || !is_file($this->indexPath)) {
+            return null;
+        }
+
+        $index = new PDO('sqlite:' . $this->indexPath);
+        if ($this->hasServiceTable($index)) {
+            $statement = $index->prepare('SELECT DISTINCT title FROM knowledge_services WHERE url = ? LIMIT 2');
+            $statement->execute([$id]);
+        } else {
+            $statement = $index->prepare('SELECT DISTINCT title FROM knowledge_fragments WHERE instr(context, ?) > 0 LIMIT 2');
+            $statement->execute(['[Карточка услуги](' . $id . ')']);
+        }
+        $titles = $statement->fetchAll(PDO::FETCH_COLUMN);
+        return count($titles) === 1 ? $titles[0] : null;
+    }
+
+    /** @return array{reply: string, link: array{label: string, href: string}}|null */
+    public function questionTemplate(?string $title): ?array
+    {
+        if ($title === null || !is_file($this->indexPath)) {
+            return null;
+        }
+
+        $index = new PDO('sqlite:' . $this->indexPath);
+        $statement = $index->prepare('SELECT context FROM knowledge_fragments WHERE title = ? AND instr(context, ?) = 1');
+        $statement->execute([Settings::TEMPLATE_SECTION, '- **' . $title . '.** ']);
+        $context = $statement->fetchColumn();
+        if (!is_string($context) || !preg_match('~\A- \*\*[^*]+\*\* (.+) \[([^\]]+)\]\(([^)]+)\)\.\z~u', $context, $parts)
+            || ($parts[3] !== '/#project_form' && !preg_match(Settings::SERVICE_URL, $parts[3]))) {
+            return null;
+        }
+
+        return ['reply' => $parts[1], 'link' => ['label' => $parts[2], 'href' => $parts[3]]];
+    }
+
+    public function serviceScope(string $service): ?string
+    {
+        $index = new PDO('sqlite:' . $this->indexPath);
+        $statement = $index->prepare('SELECT context FROM knowledge_fragments WHERE title = ? ORDER BY id');
+        $statement->execute([$service]);
+        $deliverables = null;
+        while (is_string($context = $statement->fetchColumn())) {
+            if (preg_match('/\*\*Что входит[^.*\r\n]{0,80}\.\*\* ([^\r\n]+)/u', $context, $parts)) {
+                return $parts[1];
+            }
+            if ($deliverables === null && preg_match('/\*\*Что вы получаете\.\*\* ([^\r\n]+)/u', $context, $parts)) {
+                $deliverables = $parts[1];
+            }
+        }
+        return $deliverables;
+    }
+
+    /** @return list<array{title: string, context: string, service: array}> */
+    public function catalogFragments(?string $serviceTitle = null): array
+    {
+        if (!is_file($this->indexPath)) {
+            return [];
+        }
+
+        $index = new PDO('sqlite:' . $this->indexPath);
+        $query = $index->prepare('SELECT title, context FROM knowledge_fragments'
+            . ($serviceTitle === null ? '' : ' WHERE title = ?') . ' ORDER BY id');
+        $query->execute($serviceTitle === null ? [] : [$serviceTitle]);
+        $catalog = [];
+        while (($fragment = $query->fetch(PDO::FETCH_ASSOC)) !== false) {
+            $title = $fragment['title'];
+            if (isset($catalog[$title]) || ($service = $this->parseService($fragment['context'])) === null) {
+                continue;
+            }
+
+            // The first line is the commercial record, repeated in each fragment for the service.
+            $lines = explode("\n", $fragment['context']);
+            foreach (array_slice($lines, 1) as $line) {
+                if ($line !== '' && !str_starts_with($line, '**Уточнение цены.**')) {
+                    $catalog[$title] = [
+                        'title' => $title,
+                        'context' => $line,
+                        'service' => $service,
+                    ];
+                    break;
+                }
+            }
+        }
+
+        return array_values($catalog);
+    }
+
+    /** @return list<array{title: string, context: string, score: float}> */
+    public function followUpFragments(string $question, string $id, string $service, bool $allowKeywordMatch = true): array
+    {
+        $question = trim(mb_strtolower($question, 'UTF-8'), " \t\r\n?!.,");
+        if (!is_file($this->indexPath)) {
+            return [];
+        }
+        $shortFollowUp = preg_match('/\A(?:(?:а|ну|так|и)\s+)*(?:
+            сколько\s+(?:это\s+)?стоит | (?:что\s+)?по\s+(?:цене|стоимости|сроку|срокам)
+            | (?:какая\s+)?(?:цена|стоимость) | какой\s+бюджет
+            | (?:какие\s+)?сроки | (?:какой\s+)?срок | как\s+быстро
+            | сколько\s+(?:по\s+)?времени(?:\s+(?:это\s+)?займ[её]т)? | как\s+долго(?:\s+займ[её]т)?
+            | что\s+(?:(?:сюда\s+)?входит(?:\s+в\s+цену|\s+в\s+стоимость)?|включено)
+            | (?:можно\s+)?ссылку | где\s+посмотреть
+            | (?:он\s+должен\s+|чтобы\s+)?(?:принимать|собирать)\s+заявки
+        )\z/ux', $question);
+        if (!$shortFollowUp && !$allowKeywordMatch) {
+            return [];
+        }
+        $asksScope = (bool) preg_match('/\bчто\s+(?:сюда\s+)?входит\b/u', $question);
+
+        $index = new PDO('sqlite:' . $this->indexPath);
+        $statement = $index->prepare('SELECT context FROM knowledge_fragments WHERE title = ? ORDER BY id');
+        $statement->execute([$service]);
+        $terms = array_map([RussianStemmer::class, 'stem'], explode(' ', $this->searchText($question)));
+        $fragments = [];
+        while (is_string($context = $statement->fetchColumn())) {
+            $record = $this->serviceRecord($index, $service, $context);
+            if (($record['url'] ?? null) !== $id) {
+                continue;
+            }
+            $words = array_map([RussianStemmer::class, 'stem'], explode(' ', $this->searchText($context)));
+            $score = count(array_unique(array_intersect($terms, $words)));
+            if ($asksScope && preg_match('/\*\*Что (?:входит в работу|вы получаете)\.\*\*/u', $context)) {
+                $score += 10;
+            }
+            $fragments[] = [
+                'title' => $service,
+                'context' => $context,
+                'score' => (float) $score,
+                'service' => $record,
+            ];
+        }
+        usort($fragments, static fn(array $a, array $b): int => $b['score'] <=> $a['score']);
+
+        $top = array_slice($fragments, 0, Settings::MAX_RESULTS);
+        return $shortFollowUp || $this->hasRelevantMatch($question, $top) ? $top : [];
     }
 
     /** @param list<array{title: string, text: string, context: string}> $fragments */
@@ -94,6 +390,9 @@ final class KnowledgeSearch
         $source->exec('CREATE TABLE documents (id INTEGER PRIMARY KEY, title TEXT NOT NULL, content TEXT NOT NULL)');
         $addDocument = $source->prepare('INSERT INTO documents VALUES (?, ?, ?)');
         foreach ($fragments as $id => $fragment) {
+            if ($fragment['title'] === Settings::TEMPLATE_SECTION) {
+                continue;
+            }
             $addDocument->execute([$id, $this->searchText($fragment['title']), $this->searchText($fragment['text'])]);
         }
 
@@ -110,11 +409,63 @@ final class KnowledgeSearch
         $index = $engine->index;
         $index->beginTransaction();
         $index->exec('CREATE TABLE knowledge_fragments (id INTEGER PRIMARY KEY, title TEXT NOT NULL, context TEXT NOT NULL)');
+        $index->exec('CREATE TABLE knowledge_services (
+            title TEXT PRIMARY KEY, url TEXT NOT NULL, price_rub INTEGER, price_from INTEGER NOT NULL,
+            billing_period TEXT, duration TEXT, price_status TEXT NOT NULL
+        )');
         $addFragment = $index->prepare('INSERT INTO knowledge_fragments VALUES (?, ?, ?)');
+        $addService = $index->prepare('INSERT INTO knowledge_services VALUES (?, ?, ?, ?, ?, ?, ?)');
+        $indexedServices = [];
         foreach ($fragments as $id => $fragment) {
-            $addFragment->execute([$id, $fragment['title'], $fragment['context']]);
+            $title = $fragment['title'];
+            $addFragment->execute([$id, $title, $fragment['context']]);
+            if (!isset($indexedServices[$title]) && ($service = $this->parseService($fragment['context'])) !== null) {
+                $addService->execute([$title, ...array_values($service)]);
+                $indexedServices[$title] = true;
+            }
         }
         $index->commit();
+    }
+
+    private function serviceRecord(PDO $index, string $title, string $context): ?array
+    {
+        if (!$this->hasServiceTable($index)) {
+            return $this->parseService($context);
+        }
+
+        $record = $index->prepare('SELECT url, price_rub, price_from, billing_period, duration, price_status
+            FROM knowledge_services WHERE title = ?');
+        $record->execute([$title]);
+        return $record->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    private function hasServiceTable(PDO $index): bool
+    {
+        return $index->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'knowledge_services'")->fetchColumn() !== false;
+    }
+
+    private function parseService(string $context): ?array
+    {
+        $header = explode("\n", $context, 2)[0];
+        if (!preg_match('~\[Карточка услуги\]\(([^)]+)\)~u', $header, $link)
+            || !preg_match(Settings::SERVICE_URL, $link[1])) {
+            return null;
+        }
+
+        $hasPrice = preg_match('/^\*\*Цена на странице — (от )?([0-9][0-9\h]*)\h*₽(?:\h+([^.*]+))?\.\*\*/u', $header, $price);
+        $amount = $hasPrice ? (int) preg_replace('/\h+/u', '', $price[2]) : null;
+        $status = str_contains($context, '**Уточнение цены.**') ? 'conflict'
+            : ($amount > 1 ? 'published' : 'by_agreement');
+
+        preg_match('/Опубликованный срок — ([^.\n]+)\./u', $header, $duration);
+        return [
+            'url' => $link[1],
+            'price_rub' => $status === 'published' ? $amount : null,
+            'price_from' => (int) !empty($price[1]),
+            'billing_period' => $status === 'published' && isset($price[3]) ? trim($price[3]) : null,
+            'duration' => $duration[1] ?? null,
+            'price_status' => $status,
+        ];
     }
 
     private function openSearch(string $path): TNTSearch
@@ -142,7 +493,7 @@ final class KnowledgeSearch
     /** @return list<array{title: string, text: string, context: string}> */
     private function fragments(string $markdown): array
     {
-        $sections = preg_split('/^#{2,4} +(.+)$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $sections = preg_split('/^#{2,4} +(.+)$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
         $fragments = [];
         for ($offset = 1; $offset + 1 < count($sections); $offset += 2) {
             $title = trim($sections[$offset]);
@@ -170,11 +521,22 @@ final class KnowledgeSearch
         return $fragments;
     }
 
-    private function searchText(string $text): string
+    private function serviceQuestion(string $question): string
+    {
+        return preg_replace(
+            '/\b(сколько\h+(?:это\h+)?стоит)\h+(?:создать|сделать|заказать|разработать|нарисовать|подготовить)\b/iu',
+            '$1',
+            $question,
+        ) ?? $question;
+    }
+
+    /** @param list<string> $extraStopWords */
+    private function searchText(string $text, array $extraStopWords = []): string
     {
         $text = preg_replace('/\]\([^\n)]*\)/u', ' ', $text) ?? '';
         $text = str_replace('ё', 'е', mb_strtolower($text, 'UTF-8'));
         $tokens = preg_split('/[^\p{L}\p{N}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [];
-        return implode(' ', array_diff($tokens, self::STOP_WORDS));
+        $tokens = array_map(static fn(string $word): string => Settings::SEARCH_ALIASES[$word] ?? $word, $tokens);
+        return implode(' ', array_diff($tokens, Settings::STOP_WORDS, $extraStopWords));
     }
 }
