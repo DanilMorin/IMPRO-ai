@@ -9,10 +9,11 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
 }
 ?>
 <link rel="stylesheet" href="<?= CUtil::GetAdditionalFileURL(SITE_TEMPLATE_PATH . '/assets/css/impro-ai.css') ?>">
-<div class="impro-ai" data-impro-ai>
-    <button class="impro-ai-open" type="button" aria-controls="impro-ai-panel" aria-expanded="false">
+<div class="impro-ai" data-impro-ai="<?= (int) $USER->GetID() ?>-<?= Assistant::isDemo() ? 'demo' : 'live' ?>">
+    <button class="impro-ai-open" type="button" aria-controls="impro-ai-panel" aria-expanded="false"
+        aria-label="Открыть чат" title="Открыть чат">
         <span class="impro-ai-chat-icon" aria-hidden="true"></span>
-        Открыть чат
+        <span class="impro-ai-open-label">Открыть чат</span>
     </button>
     <section class="impro-ai-panel" id="impro-ai-panel" role="dialog" aria-labelledby="impro-ai-title" tabindex="-1" hidden>
         <div class="impro-ai-heading">

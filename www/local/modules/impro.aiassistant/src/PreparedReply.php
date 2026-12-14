@@ -13,7 +13,8 @@ final readonly class PreparedReply
         public ?array $localReply = null,
         public ?string $serviceTitle = null,
         public array $passages = [],
-        public bool $catalogFallback = false,
+        public ?int $catalogStart = null,
+        public bool $compose = false,
     ) {
     }
 }
