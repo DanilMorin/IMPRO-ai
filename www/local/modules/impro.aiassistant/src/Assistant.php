@@ -10,6 +10,7 @@ use RuntimeException;
 require_once __DIR__ . '/Settings.php';
 require_once __DIR__ . '/PreparedReply.php';
 require_once __DIR__ . '/CommercialInquiry.php';
+require_once __DIR__ . '/ShortAnswer.php';
 
 final class Assistant
 {
@@ -33,10 +34,10 @@ final class Assistant
      * Replays an answer without calling the provider, including a recorded model selection if supplied.
      * @return array<string, mixed>|null
      */
-    public function replay(string $message, ?string $previousServiceId, ?string $selection = null): ?array
+    public function replay(string $message, ?string $previousServiceId, ?string $selection = null, ?string $pageServiceId = null): ?array
     {
         $message = $this->maskContacts($message);
-        $prepared = $this->prepare($message, $previousServiceId);
+        $prepared = $this->prepare($message, $previousServiceId, $pageServiceId);
         $topic = ['serviceId' => $prepared->serviceId];
         if ($prepared->localReply !== null) {
             return $prepared->localReply + $topic;
@@ -44,19 +45,35 @@ final class Assistant
         if ($selection === null) {
             return null;
         }
-        $answer = $this->selectedReply($selection, $prepared->passages, $this->knowledge, $prepared->catalogFallback);
-        return ($answer ?? $this->managerReply($this->knowledge)) + $topic;
+        $answer = $this->selectedReply($selection, $prepared->passages, $this->knowledge, $prepared);
+        return ($answer ?? $this->fallbackReply($prepared)) + $topic;
     }
 
-    private function prepare(string $message, ?string $previousServiceId): PreparedReply
+    private function prepare(string $message, ?string $previousServiceId, ?string $pageServiceId = null): PreparedReply
     {
         $previousTitle = $previousServiceId === null ? null : $this->knowledge->serviceTitle($previousServiceId);
         $previousServiceId = $previousTitle === null ? null : $previousServiceId;
+        if ($pageServiceId !== null && ($previousTitle === null || preg_match('/\b(?:это|этой|эту|здесь)\b/iu', $message))
+            && preg_match('/\b(?:стоимость|стоит|цена|сроки?|входит|включено|бюджет|долго|быстро|займ[её]т|ссылку)\b/iu', $message)) {
+            $pageTitle = $this->knowledge->serviceTitle($pageServiceId);
+            if ($pageTitle !== null) {
+                $previousTitle = $pageTitle;
+                $previousServiceId = $pageServiceId;
+            }
+        }
         if (($socialReply = $this->socialReply($message)) !== null) {
             return new PreparedReply($previousServiceId, ['reply' => $socialReply]);
         }
 
         $inquiry = $this->parseCommercialInquiry($message);
+        if ($previousTitle !== null && preg_match('/\A(?:а\s+)?(?:
+            что\s+(?:он|она|оно|они)\s+(?:умеет|умеют|может|могут)
+            |расскажи(?:те)?\s+(?:о\s+н[её]м|о\s+ней|подробнее)
+            |какие\s+у\s+(?:него|не[её])\s+возможности
+        )\z/ux', $this->cacheQuestion($message))) {
+            return new PreparedReply($previousServiceId, $this->serviceOverview($previousTitle, $previousServiceId)
+                ?? $this->noDataReply());
+        }
         $exception = $this->resolveCommercialException($inquiry);
         if ($exception !== null) {
             return $exception;
@@ -101,7 +118,7 @@ final class Assistant
                 && $href !== null && $knowledge->serviceTitle($href) !== null ? $href : $previousServiceId;
             return new PreparedReply($serviceId, $reply);
         }
-        if (($question = $knowledge->tildaFormatQuestion($message)) !== null) {
+        if (!$this->isWebsiteEstimate($message) && ($question = $knowledge->websiteFormatQuestion($message)) !== null) {
             return new PreparedReply(null, ['reply' => $question]);
         }
         if (($reply = $this->onlineStoreInquiry($message)) !== null) {
@@ -110,7 +127,39 @@ final class Assistant
         if (($reply = $this->chatBotInquiry($message)) !== null) {
             return new PreparedReply(Settings::CHAT_BOTS_ID, $reply);
         }
+        if (($reply = $this->agencyInquiry($message)) !== null) {
+            return new PreparedReply($previousServiceId, $reply);
+        }
         return null;
+    }
+
+    private function agencyInquiry(string $message): ?array
+    {
+        $query = trim($this->cacheQuestion($message), " \t\r\n.,");
+        $query = preg_replace('/\A(?:привет|здравствуйте|добрый день)[,!. ]+/u', '', $query) ?? $query;
+        if (preg_match('/\A(?:нужна помощь|(?:вы )?можете(?: мне)? помочь|помогите(?: мне)?|есть вопрос)\z/u', $query)) {
+            return $this->clarifyReply();
+        }
+        if (preg_match('/\Aкто (?:ваш менеджер|основатель (?:агентства|impro))\z/u', $query)) {
+            return $this->knowledge->sectionReply(Settings::CONTACT_SECTION, '/contacts/') ?? $this->managerReply($this->knowledge);
+        }
+        if (preg_match('/\A(?:(?:какие|есть ли)(?: у вас)? гарантии|как (?:вы )?обрабатываете персональные данные|как обрабатываются персональные данные|политика конфиденциальности|условия договора)\z/u', $query)) {
+            return $this->managerReply($this->knowledge);
+        }
+        if (preg_match('/\A(?:(?:я )?хочу (?:получить консультацию|обсудить проект(?: с менеджером)?)|нужна консультация)\z/u', $query)) {
+            return $this->knowledge->questionTemplate('Консультация') ?? $this->managerReply($this->knowledge);
+        }
+
+        // Match the entire request so a specific project question is never replaced by a general fact.
+        $section = match (true) {
+            (bool) preg_match('/\A(?:чем (?:вы занимаетесь|занимается impro)|какие услуги(?: вы)?(?: оказываете| предоставляете| предлагаете| у вас есть)?|(?:как давно|с какого года|сколько лет) (?:вы работаете|работает impro)|сколько сайтов вы (?:сделали|разработали)|(?:вы )?работаете (?:с клиентами )?по всему миру)\z/u', $query) => 'Агентство и контакты',
+            (bool) preg_match('/\A(?:(?:какой|какие|дайте|пришлите) )?(?:(?:у вас|ваши|ваш) )?(?:инн|бик|реквизиты)(?: impro| компании)?\z/u', $query) => 'Реквизиты',
+            (bool) preg_match('/\A(?:(?:где|как|куда) (?:можно )?оставить отзыв|сколько (?:фото|фотографий) можно приложить к отзыву)\z/u', $query) => 'Отзывы',
+            (bool) preg_match('/\A(?:(?:какие у вас|у вас есть|есть ли у вас|покажите|где (?:можно )?посмотреть) )?(?:кейсы|портфолио|примеры (?:ваших )?(?:работ|проектов))\z/u', $query) => 'Кейсы',
+            (bool) preg_match('/\Aчто (?:нужно )?указать в (?:заявке|форме заявки)\z/u', $query) => 'Заявка на консультацию',
+            default => null,
+        };
+        return $section === null ? null : ($this->knowledge->sectionReply($section) ?? $this->noDataReply());
     }
 
     private function resolveKnowledgeReply(
@@ -121,10 +170,33 @@ final class Assistant
     ): PreparedReply {
         $knowledge = $this->knowledge;
         $hasCommercialIntent = $inquiry->hasIntent();
-        $serviceQuestion = $hasCommercialIntent ? $inquiry->question : $message;
+        $serviceQuestion = $hasCommercialIntent || $inquiry->otherQuestion === null ? $inquiry->question : $message;
         $fragments = $knowledge->search($serviceQuestion);
         $services = $knowledge->serviceTopics($serviceQuestion, $fragments);
         if (count($services) > 1) {
+            if (count($services) === 2 && $inquiry->otherQuestion === null
+                && preg_match('/\b(?:и|или)\b/iu', $message)
+                && preg_match('/\A(?:сравни(?:те)?\s+)?(?:цен[аыу]|стоимость|сколько сто[ия]т|сроки?)\b/iu', $message)
+                && !preg_match('/\b(?:поддерж\p{L}*|гарант\p{L}*|договор\p{L}*|оплат\p{L}*|после|тильд\p{L}*|tilda)\b/iu', $message)) {
+                return $this->comparePublishedTerms($message, $services, $fragments);
+            }
+            if (count($services) === 2 && !$hasCommercialIntent && !ShortAnswer::protectedTopic($message)
+                && preg_match('/\b(?:или|сравн\p{L}*|отлича\p{L}*|разниц\p{L}*|лучше|выбрать)\b/iu', $message)) {
+                $comparison = $this->comparisonFromTemplates($services);
+                if ($comparison !== null) {
+                    return new PreparedReply(null, $comparison);
+                }
+                $sources = [];
+                foreach ($knowledge->catalogFragments() as $card) {
+                    if (($services[$card['title']] ?? null) === $card['service']['url']) {
+                        $sources[] = $card;
+                    }
+                }
+                $passages = $this->passages($sources);
+                if (count($passages) === 2) {
+                    return new PreparedReply(null, passages: $passages, compose: true);
+                }
+            }
             return new PreparedReply(null, [
                 'reply' => 'Уточните, пожалуйста, какая услуга вас интересует: ' . implode(' или ', array_keys($services)) . '?',
             ]);
@@ -145,7 +217,19 @@ final class Assistant
             }
         }
 
-        $reply = $this->scopeReply($message, $serviceTitle, $serviceId)
+        if (!$hasCommercialIntent && $inquiry->otherQuestion !== null && $serviceTitle !== null && $serviceId !== null) {
+            if (ShortAnswer::protectedTopic($message)) {
+                return new PreparedReply($serviceId, $this->managerReply($knowledge));
+            }
+            return $this->prepareMultipart($message, $serviceId, $serviceTitle, $fragments);
+        }
+
+        if (!$hasCommercialIntent && !$continued && !ShortAnswer::protectedTopic($message)
+            && ($leadReply = $this->leadInquiry($message, $serviceId, $fragments)) !== null) {
+            return $leadReply;
+        }
+
+        $reply = $this->scopeReply($serviceQuestion, $serviceTitle, $serviceId)
             ?? ($serviceTitle === null && $this->isWebsiteEstimate($message) ? $knowledge->questionTemplate('Бюджет и сроки сайта') : null);
         if ($reply !== null) {
             return new PreparedReply($serviceId, $reply);
@@ -159,18 +243,137 @@ final class Assistant
                 && ($reply = $this->extractChatBotLeadsAnswer($message, $fragments)) !== null) {
                 return new PreparedReply($serviceId, $reply);
             }
-            $passages = $this->passages($fragments);
-            if ($passages !== []) {
-                return new PreparedReply($serviceId, serviceTitle: $serviceTitle, passages: $passages);
-            }
         }
 
+        if ($serviceTitle === null && $hasCommercialIntent) {
+            return new PreparedReply(null, ['reply' => 'Уточните, пожалуйста, о какой услуге IMPRO идёт речь?']);
+        }
+
+        // General information about the agency is not evidence for a service recommendation.
+        if ($serviceTitle === null) {
+            $fragments = array_filter($fragments, static fn(array $fragment): bool =>
+                preg_match(Settings::SERVICE_URL, $fragment['service']['url'] ?? '') === 1);
+        }
+        $passages = $this->passages($fragments);
+        if (!$knowledge->hasAnswerEvidence($serviceQuestion, $passages)) {
+            return new PreparedReply($serviceId, $this->noDataReply());
+        }
+        if ($serviceTitle !== null) {
+            if (!$continued && !ShortAnswer::protectedTopic($message) && $knowledge->isServiceOverview($message, $serviceTitle)) {
+                $overview = $this->serviceOverview($serviceTitle, $serviceId);
+                if ($overview !== null) {
+                    return new PreparedReply($serviceId, $overview);
+                }
+            }
+            return new PreparedReply($serviceId, serviceTitle: $serviceTitle, passages: $passages);
+        }
+
+        $catalogStart = count($passages) + 1;
+        foreach ($this->passages($knowledge->catalogFragments()) as $candidate) {
+            if (!in_array($candidate, $passages, true)) {
+                $passages[count($passages) + 1] = $candidate;
+            }
+        }
         return new PreparedReply(
-            $serviceTitle === null && $hasCommercialIntent ? null : $serviceId,
-            serviceTitle: $serviceTitle,
-            passages: $this->passages($knowledge->catalogFragments()),
-            catalogFallback: true,
+            $serviceId,
+            passages: $passages,
+            catalogStart: $catalogStart,
         );
+    }
+
+    private function comparisonFromTemplates(array $services): ?array
+    {
+        $lines = $links = [];
+        foreach ($services as $title => $url) {
+            $template = $this->knowledge->questionTemplate('Выбор — ' . $title);
+            if (($template['link']['href'] ?? null) !== $url) {
+                return null;
+            }
+            $lines[] = $template['reply'];
+            $links[] = $template['link'];
+        }
+        return ['reply' => implode("\n\n", $lines), 'links' => $links];
+    }
+
+    private function serviceOverview(string $title, string $serviceId): ?array
+    {
+        $overview = $this->passages($this->knowledge->catalogFragments($title))[1] ?? null;
+        if ($overview === null || $overview['url'] !== $serviceId) {
+            return null;
+        }
+        return [
+            'reply' => $overview['text'],
+            'link' => ['label' => 'Карточка услуги', 'href' => $serviceId],
+        ];
+    }
+
+    private function leadInquiry(string $message, ?string $serviceId, array $fragments): ?PreparedReply
+    {
+        $query = $this->knowledge->canonicalQuery($message);
+        if (!preg_match('/\b(?:заяв(?:ок|к[иауы])|лид(?:ы|ов)|клиент(?:ов|ы)|обращени[йя])\b/u', $query)
+            || preg_match('/\b(?:не|без|или|гарант\p{L}*)\b/iu', $message)) {
+            return null;
+        }
+        if (preg_match('/\A(?:(?:хочу|хотим|нужно|нужны)\s)?(?:(?:чтобы\sбыло|получать|привлечь|собирать)\s)?
+            (?:(?:много|больше|побольше)\s)?(?:заявок|заявки|лидов|лиды|клиентов|клиенты|обращений|обращения)\z/ux', $query)) {
+            return new PreparedReply(null, ['reply' => 'У вас уже есть сайт для сбора заявок или нужна новая страница?']);
+        }
+        if ($serviceId !== '/services/web/landing/' || !preg_match('/\bлендинг\p{L}*\b/u', $query)
+            || !preg_match('/\b(?:хочу|хотим|нужен|нужна|нужно|много|больше|сбора|привлечения|собирать|получать|привлекать)\b/u', $query)
+            || preg_match('/\b(?:как|почему|куда|кто|где|какие|можно ли|уже есть)\b/iu', $message)) {
+            return null;
+        }
+        foreach ($fragments as $fragment) {
+            $record = $fragment['service'] ?? null;
+            if (($record['url'] ?? null) === $serviceId && $record['price_rub'] !== null && $record['price_status'] !== 'conflict') {
+                return new PreparedReply($serviceId, [
+                    'reply' => 'Для сбора заявок подойдёт лендинг. ' . $this->publishedPrice($record)
+                        . ' Откуда планируете привлекать клиентов?',
+                    'link' => ['label' => $fragment['title'], 'href' => $serviceId],
+                ]);
+            }
+        }
+        return null;
+    }
+
+    private function comparePublishedTerms(string $message, array $services, array $fragments): PreparedReply
+    {
+        $price = (bool) preg_match('/\b(?:цен[аыу]|стоимость|стоит|стоят)\b/iu', $message);
+        $duration = (bool) preg_match('/\bсрок[иа]?\b/iu', $message);
+        $lines = $links = [];
+        foreach ($services as $title => $url) {
+            // Resolve each record independently, including price conflicts and missing values.
+            $inquiry = new CommercialInquiry($message, null, $price, $duration, false);
+            $reply = $this->commercialReply($inquiry, $title, $fragments, true);
+            if (($reply['link']['href'] ?? null) !== $url) {
+                return new PreparedReply(null, $this->managerReply($this->knowledge));
+            }
+            $lines[] = $reply['reply'];
+            $links[] = ['label' => $title, 'href' => $url];
+        }
+        return new PreparedReply(null, ['reply' => implode("\n", $lines), 'links' => $links]);
+    }
+
+    private function prepareMultipart(string $message, string $serviceId, string $title, array $fragments): PreparedReply
+    {
+        $parts = preg_split(self::QUESTION_BREAK, $message, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        if (count($parts) < 2 || count($parts) > 3) {
+            return new PreparedReply($serviceId, $this->managerReply($this->knowledge));
+        }
+        $sources = [];
+        foreach ($parts as $part) {
+            $candidates = $this->knowledge->followUpFragments($part, $serviceId, $title);
+            foreach ($this->passages([...$candidates, ...$fragments]) as $passage) {
+                if ($passage['url'] === $serviceId && $this->knowledge->hasAnswerEvidence($part, [$passage])) {
+                    if (!in_array($passage, $sources, true)) {
+                        $sources[count($sources) + 1] = $passage;
+                    }
+                    continue 2;
+                }
+            }
+            return new PreparedReply($serviceId, $this->managerReply($this->knowledge));
+        }
+        return new PreparedReply($serviceId, serviceTitle: $title, passages: $sources, compose: true);
     }
 
     private function aftercareSubject(string $question): ?string
@@ -349,14 +552,14 @@ final class Assistant
     }
 
     /** @return array<string, mixed> */
-    public function reply(string $message, int|string $visitorId, string $ip, ?string $previousServiceId = null): array
+    public function reply(string $message, int|string $visitorId, string $ip, ?string $previousServiceId = null, ?string $pageServiceId = null): array
     {
         if (self::isDemo()) {
             return ['reply' => 'Получил ваше сообщение: «' . $message . '».'];
         }
 
         $message = $this->maskContacts($message);
-        $prepared = $this->prepare($message, $previousServiceId);
+        $prepared = $this->prepare($message, $previousServiceId, $pageServiceId);
         $topic = ['serviceId' => $prepared->serviceId];
         if ($prepared->localReply !== null) {
             return $prepared->localReply + $topic + [
@@ -371,8 +574,9 @@ final class Assistant
 
         $cacheId = hash('sha256', json_encode([
             $visitorId, $prepared->serviceId, $this->cacheQuestion($message),
-            $prepared->serviceTitle, $prepared->catalogFallback, $passages, $folderId, Settings::MODEL_ID,
-            Settings::SYSTEM_PROMPT, Settings::MAX_OUTPUT_TOKENS, Settings::CATALOG_DESCRIPTION_BYTES,
+            $prepared->serviceTitle, $prepared->catalogStart, $passages, $folderId, Settings::MODEL_ID,
+            $prepared->compose ? ShortAnswer::PROMPT : Settings::SYSTEM_PROMPT,
+            Settings::MAX_OUTPUT_TOKENS, Settings::CATALOG_DESCRIPTION_BYTES,
         ], JSON_THROW_ON_ERROR));
         $lockName = 'impro.aiassistant.' . $cacheId;
         $cache = Cache::createInstance();
@@ -387,8 +591,8 @@ final class Assistant
 
         try {
             if (!$cache->startDataCache(Settings::CACHE_TTL, $cacheId, 'impro.aiassistant', [], 'managed_cache')) {
-                $cached = $this->selectedReply($cache->getVars()['reply'] ?? null, $passages, $knowledge, $prepared->catalogFallback);
-                return ($cached ?? $this->managerReply($knowledge)) + $topic + [
+                $cached = $this->selectedReply($cache->getVars()['reply'] ?? null, $passages, $knowledge, $prepared);
+                return ($cached ?? $this->fallbackReply($prepared)) + $topic + [
                     'cached' => true,
                     'usage' => ['input' => 0, 'output' => 0, 'total' => 0],
                 ];
@@ -422,12 +626,12 @@ final class Assistant
             }
             Usage::record($usage, $reservation['startedAt']);
             $reply = $this->providerSelection($data);
-            $answer = $this->selectedReply($reply, $passages, $knowledge, $prepared->catalogFallback);
+            $answer = $this->selectedReply($reply, $passages, $knowledge, $prepared);
             if ($answer !== null) {
                 $cache->endDataCache(['reply' => $reply]);
             }
 
-            return ($answer ?? $this->managerReply($knowledge)) + $topic + ['usage' => $usage];
+            return ($answer ?? $this->fallbackReply($prepared)) + $topic + ['usage' => $usage];
         } finally {
             $cache->abortDataCache();
             $connection->unlock($lockName);
@@ -451,9 +655,9 @@ final class Assistant
         [$body, $passages] = $this->modelPayload($message, $prepared, $folderId);
         $providerRequestId = null;
         $data = $this->request($body, $apiKey, $folderId, $providerRequestId);
-        $answer = $this->selectedReply($this->providerSelection($data), $passages, $this->knowledge, $prepared->catalogFallback);
+        $answer = $this->selectedReply($this->providerSelection($data), $passages, $this->knowledge, $prepared);
         return [
-            'answer' => ($answer ?? $this->managerReply($this->knowledge)) + $topic,
+            'answer' => ($answer ?? $this->fallbackReply($prepared)) + $topic,
             'modelCalled' => true,
             'modelAccepted' => $answer !== null,
         ];
@@ -487,27 +691,28 @@ final class Assistant
     /** @return array{string, array} JSON body and the exact passage IDs sent with it. */
     private function modelPayload(string $message, PreparedReply $prepared, string $folderId): array
     {
-        $modelPassages = array_map(
-            static fn(array $passage): array => [
+        $modelPassages = [];
+        foreach ($prepared->passages as $id => $passage) {
+            $fromCatalog = $prepared->catalogStart !== null && $id >= $prepared->catalogStart;
+            $modelPassages[$id] = [
                 'title' => $passage['title'],
-                'text' => $prepared->catalogFallback && strlen($passage['text']) > Settings::CATALOG_DESCRIPTION_BYTES
+                'text' => $fromCatalog && strlen($passage['text']) > Settings::CATALOG_DESCRIPTION_BYTES
                     ? rtrim(mb_strcut($passage['text'], 0, Settings::CATALOG_DESCRIPTION_BYTES, 'UTF-8')) . '…'
                     : $passage['text'],
-            ],
-            $prepared->passages,
-        );
+            ];
+        }
         $flags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
         do {
             $context = json_encode([
                 'question' => $message,
                 'topic' => $prepared->serviceTitle,
-                'source' => $prepared->catalogFallback ? 'catalog' : 'search',
+                'source' => $prepared->catalogStart !== null ? 'hybrid' : 'search',
                 'passages' => $modelPassages,
             ], $flags);
             $body = json_encode([
                 'model' => 'gpt://' . $folderId . '/' . Settings::MODEL_ID,
                 'messages' => [
-                    ['role' => 'system', 'content' => Settings::SYSTEM_PROMPT],
+                    ['role' => 'system', 'content' => $prepared->compose ? ShortAnswer::PROMPT : Settings::SYSTEM_PROMPT],
                     ['role' => 'user', 'content' => $context],
                 ],
                 'max_completion_tokens' => Settings::MAX_OUTPUT_TOKENS,
@@ -527,13 +732,36 @@ final class Assistant
         return ($choice['finish_reason'] ?? null) === 'stop' && is_string($content) ? $content : null;
     }
 
+    private const QUESTION_BREAK = '/\?\s*(?=\S)|[,;]?\s+(?:и|а)\s+(?=(?:можно ли|как|когда|где|кто|зачем|почему|что|будет ли|есть ли|входит ли|может ли|умеет ли)\b)/iu';
+
+    private function normalizeFollowUp(string $question): string
+    {
+        $text = trim($this->cacheQuestion($question), " \t\r\n.,");
+        // Keep any named service or qualifier so a new topic can override the previous one.
+        $text = preg_replace('/\A(?:(?:а|и|ну|мне|нам|меня|нас|интересует|интересуют|нужн[аоы]|нужен|
+            хочу|хотим|узнать|подскажите|подскажи|скажите|скажи|пожалуйста|пришли|пришлите|дайте|можно|
+            какая|какова|какой|какие|его|е[её]|их|у\s+него|у\s+не[её])[\s,]+)+/ux', '', $text);
+        $text = preg_replace('/\s+(?:у него|у не[её]|на него|на не[её]|на них|пожалуйста)\z/u', '', $text);
+        return match (true) {
+            (bool) preg_match('/\Aчто (?:входит|включено) в (?:его|е[её]|их) (?:стоимость|цену)\z/u', $text) => 'Что входит?',
+            (bool) preg_match('/\A(?:(?:он|она|оно|они|это)\s+)?(?:во\s+)?сколько\s+
+                (?:(?:он|она|оно|они|это|мне|нам)\s+)*(?:сто[ия]т|буд(?:ет|ут)\s+стоить|обойд[её]тся)\z/ux', $text) => 'Стоимость',
+            (bool) preg_match('/\A(?:цен[ауы]|стоимость|бюджет|по цене|по стоимости)\z/u', $text) => 'Стоимость',
+            (bool) preg_match('/\A(?:сроки?|по срокам|сколько времени|как долго)(?: разработки| изготовления| это займет| это займёт)?\z/u', $text) => 'Сроки',
+            (bool) preg_match('/\A(?:ссылк[ауи]|где посмотреть)\z/u', $text) => 'Ссылку',
+            (bool) preg_match('/\A(?:цен[ауы]|стоимость|сроки?|бюджет|сколько стоит)\b/u', $text) => $text,
+            default => $question,
+        };
+    }
+
     private function parseCommercialInquiry(string $message): CommercialInquiry
     {
         [$primaryQuestion, $otherQuestion] = array_pad(preg_split(
-            '/\?\s*(?=\S)|[,;]?\s+(?:и|а)\s+(?=(?:можно ли|как|когда|где|кто|зачем|почему|что|будет ли|есть ли|входит ли)\b)/iu',
+            self::QUESTION_BREAK,
             $message,
             2,
         ) ?: [$message], 2, null);
+        $primaryQuestion = $this->normalizeFollowUp($primaryQuestion);
         $question = preg_replace(
             '/\A(?:(?:привет|здравствуйте|добрый день|подскажите|скажите|пожалуйста)\b[\s,!.?]+)+/iu',
             '',
@@ -564,13 +792,13 @@ final class Assistant
     }
 
     /** @return array{reply: string, link?: array{label: string, href: string}} */
-    private function commercialReply(CommercialInquiry $inquiry, ?string $title, array $fragments): array
+    private function commercialReply(CommercialInquiry $inquiry, ?string $title, array $fragments, bool $comparison = false): array
     {
         $message = $inquiry->question;
         $price = $inquiry->asksPrice;
         $duration = $inquiry->asksDuration;
         $knowledge = $this->knowledge;
-        if ($title === null || (($price || $duration) && preg_match('/\b(?:или|сравн\p{L}*|дешевле|дороже)\b/iu', $message))) {
+        if ($title === null || (!$comparison && ($price || $duration) && preg_match('/\b(?:или|сравн\p{L}*|дешевле|дороже)\b/iu', $message))) {
             return ['reply' => 'Уточните, пожалуйста, о какой услуге IMPRO идёт речь?'];
         }
 
@@ -663,17 +891,23 @@ final class Assistant
                 }
 
                 $text = preg_replace('~\s*\[[^\]\n]+\]\([^)\n]*\)~u', '', $line) ?? '';
+                // Keep the FAQ question for ranking and model selection only.
+                $isFaq = preg_match('/^\s*-\s*\*\*[^*]+\?\*\*\s+(.+)$/u', $text, $faq);
                 $text = trim(str_replace('**', '', $text), " \t\r\n,-");
                 if ($text === '' || isset($seen[$fragment['title']][$text])) {
                     continue;
                 }
 
                 $seen[$fragment['title']][$text] = true;
-                $passages[count($passages) + 1] = [
+                $passage = [
                     'title' => $fragment['title'],
                     'text' => $text,
                     'url' => $fragment['service']['url'] ?? null,
                 ];
+                if ($isFaq) {
+                    $passage['answer'] = trim(str_replace('**', '', $faq[1]));
+                }
+                $passages[count($passages) + 1] = $passage;
             }
         }
 
@@ -684,20 +918,37 @@ final class Assistant
      * @param array<int, array{title: string, text: string, url: ?string}> $passages
      * @return array{reply: string, link?: array{label: string, href: string}, serviceId?: string}|null
      */
-    private function selectedReply(mixed $reply, array $passages, KnowledgeSearch $knowledge, bool $catalogFallback): ?array
+    private function selectedReply(mixed $reply, array $passages, KnowledgeSearch $knowledge, PreparedReply $prepared): ?array
     {
-        $selection = is_string($reply) && strlen($reply) <= 1024 ? json_decode($reply) : null;
+        $selection = is_string($reply) && strlen($reply) <= ($prepared->compose ? 4096 : 1024) ? json_decode($reply) : null;
         if (!$selection instanceof \stdClass) {
             return null;
         }
 
         $action = $selection->action ?? null;
         $fieldCount = count(get_object_vars($selection));
+        if ($prepared->compose) {
+            if ($action === 'compose' && count($passages) === count($prepared->passages)) {
+                return ShortAnswer::validate($selection, $passages);
+            }
+            if ($prepared->serviceTitle === null) {
+                return null;
+            }
+            if ($action === 'no_data' && $fieldCount === 1) {
+                return $this->managerReply($knowledge);
+            }
+            if (!in_array($action, ['clarify', 'manager'], true)) {
+                return null;
+            }
+        }
+        if ($fieldCount === 1 && $action === 'no_data') {
+            return $this->noDataReply();
+        }
         if ($fieldCount === 1 && $action === 'manager') {
             return $this->managerReply($knowledge);
         }
         if ($fieldCount === 1 && $action === 'clarify') {
-            return ['reply' => 'Уточните, пожалуйста, что вам нужно сделать и какой результат вы хотите получить?'];
+            return $this->clarifyReply();
         }
         if ($fieldCount === 1 && $action === 'out_of_scope') {
             return ['reply' => 'Я могу помочь с вопросами об услугах IMPRO, например о разработке сайтов, рекламе и поддержке.'];
@@ -705,7 +956,7 @@ final class Assistant
 
         $ids = $selection->passages ?? null;
         if ($fieldCount !== 2 || $action !== 'answer' || !is_array($ids) || count($ids) < 1
-            || count($ids) > ($catalogFallback ? 1 : 2)) {
+            || count($ids) > ($prepared->catalogStart !== null ? 1 : 2)) {
             return null;
         }
 
@@ -717,6 +968,7 @@ final class Assistant
             }
 
             $passage = $passages[$id];
+            $passage['text'] = $passage['answer'] ?? $passage['text'];
             $selected[$id] = $passage;
             $urls[] = $passage['url'] ?? '';
         }
@@ -727,10 +979,6 @@ final class Assistant
                 'link' => ['label' => 'Карточка услуги', 'href' => $urls[0]],
                 'serviceId' => $urls[0],
             ];
-            if ($catalogFallback) {
-                $passage = $passages[$ids[0]];
-                $answer['reply'] = 'Ближайшая услуга в каталоге IMPRO — ' . $passage['title'] . ".\n\n" . $passage['text'];
-            }
             return $answer;
         }
 
@@ -738,6 +986,24 @@ final class Assistant
             static fn(array $passage): string => $passage['title'] . ' — ' . $passage['text'],
             $selected,
         )));
+    }
+
+    private function fallbackReply(PreparedReply $prepared): array
+    {
+        if ($prepared->compose && $prepared->serviceTitle === null) {
+            return ShortAnswer::compareCards($prepared->passages) ?? $this->managerReply($this->knowledge);
+        }
+        return $this->managerReply($this->knowledge);
+    }
+
+    private function clarifyReply(): array
+    {
+        return ['reply' => 'Уточните, пожалуйста, что вам нужно сделать и какой результат вы хотите получить?'];
+    }
+
+    private function noDataReply(): array
+    {
+        return ['reply' => 'На этот вопрос у меня пока нет точного ответа. Опишите задачу чуть подробнее — попробую помочь, или сразу передам диалог менеджеру IMPRO, чтобы он сориентировал по деталям и срокам.'];
     }
 
     /** @return array{reply: string, link?: array{label: string, href: string}} */

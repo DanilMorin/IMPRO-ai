@@ -13,8 +13,29 @@
     const lastUsage = panel.querySelector('[data-impro-ai-usage-last]');
     const totalUsage = panel.querySelector('[data-impro-ai-usage-total]');
     const numberFormat = new Intl.NumberFormat('ru-RU');
+    const historyKey = 'impro-ai:v1:' + widget.dataset.improAi;
+    const maxTurns = 50;
+    let turns = [];
+    let pendingRequest = null;
     let serviceId = null;
     let allowLineBreak = false;
+
+    const bottomMenu = document.querySelector('.menu-bottom');
+    const burger = bottomMenu?.querySelector('.menu-bottom__main .menu-bottom-burger');
+    if (burger) {
+        const mobileMenu = window.matchMedia('(max-width: 550px)');
+        const positionLauncher = () => {
+            const docked = mobileMenu.matches && !bottomMenu.classList.contains('menu-bottom--hidden');
+            if (docked && launcher.parentElement === widget) {
+                burger.before(launcher);
+            } else if (!docked && launcher.parentElement !== widget) {
+                widget.prepend(launcher);
+            }
+        };
+        positionLauncher();
+        mobileMenu.addEventListener('change', positionLauncher);
+        new MutationObserver(positionLauncher).observe(bottomMenu, { attributes: true, attributeFilter: ['class'] });
+    }
 
     function scrollToLatest() {
         messages.scrollTop = messages.scrollHeight;
@@ -59,14 +80,71 @@
         const label = document.createElement('strong');
         label.textContent = author;
         row.append(label, text);
-        const chatLink = /^(?:(?:https:\/\/dev\.impro\.pro)?\/#[a-z0-9_-]+|\/services\/(?:[a-z0-9_-]+\/)*)$/i;
-        if (typeof link?.label === 'string' && typeof link.href === 'string' && chatLink.test(link.href)) {
+        const chatLink = /^(?:(?:https:\/\/dev\.impro\.pro)?\/#[a-z0-9_-]+|\/services\/(?:[a-z0-9_-]+\/)*|\/(?:cases\/|reviews\/|contacts\/)?)$/i;
+        for (const item of Array.isArray(link) ? link : [link]) {
+            if (typeof item?.label !== 'string' || typeof item.href !== 'string' || !chatLink.test(item.href)) {
+                continue;
+            }
             const anchor = document.createElement('a');
-            anchor.href = link.href;
-            anchor.textContent = link.label;
+            anchor.href = item.href;
+            anchor.textContent = item.label;
             row.append(anchor);
         }
         messages.append(row);
+        return row;
+    }
+
+    function saveHistory() {
+        try {
+            const draft = message.value || pendingRequest?.question || '';
+            sessionStorage.setItem(historyKey, JSON.stringify({ turns, serviceId, draft }));
+        } catch {
+            // The chat also works when the browser blocks storage.
+        }
+    }
+
+    function restoreHistory() {
+        let saved;
+        try {
+            saved = JSON.parse(sessionStorage.getItem(historyKey));
+        } catch {
+            return;
+        }
+        if (!Array.isArray(saved?.turns)) {
+            return;
+        }
+        turns = saved.turns.slice(-maxTurns).filter(turn =>
+            typeof turn?.question === 'string' && typeof turn.reply === 'string');
+        serviceId = typeof saved.serviceId === 'string' ? saved.serviceId : null;
+        message.value = typeof saved.draft === 'string' ? saved.draft.slice(0, message.maxLength) : '';
+        messages.querySelectorAll('.impro-ai-message').forEach(row => row.remove());
+        for (const turn of turns) {
+            addMessage('Вы', turn.question);
+            addMessage('IMPRO', turn.reply, turn.links);
+        }
+        scrollToLatest();
+    }
+
+    restoreHistory();
+    window.addEventListener('pagehide', () => {
+        saveHistory();
+        pendingRequest?.controller.abort();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            restoreHistory();
+        }
+    });
+
+    function showTyping() {
+        const row = addMessage('IMPRO', '');
+        row.classList.add('impro-ai-typing');
+        row.setAttribute('aria-label', 'IMPRO печатает ответ');
+        for (let index = 0; index < 3; index++) {
+            row.append(document.createElement('span'));
+        }
+        scrollToLatest();
+        return row;
     }
 
     function showStatus(text) {
@@ -142,18 +220,26 @@
 
         const body = new URLSearchParams(new FormData(form));
         body.set('message', text);
+        if (window.location.pathname.startsWith('/services/')) {
+            body.set('pageServiceId', window.location.pathname);
+        }
         if (serviceId) {
             body.set('serviceId', serviceId);
         }
         const restoreComposerFocus = desktopInput.matches && document.activeElement === send;
         send.disabled = true;
-        showStatus('Получаем ответ…');
+        showStatus('');
+        const questionRow = addMessage('Вы', text);
+        const typing = showTyping();
+        message.value = '';
+        const request = { controller: new AbortController(), question: text };
+        pendingRequest = request;
         if (!desktopInput.matches) {
             message.blur();
         }
 
         try {
-            const response = await fetch(form.action, { method: 'POST', body });
+            const response = await fetch(form.action, { method: 'POST', body, signal: request.controller.signal });
             const isJson = response.headers.get('Content-Type')?.includes('application/json');
             if (!isJson && (response.status === 413 || response.status === 429)) {
                 showStatus(response.status === 413 ? 'Запрос слишком большой. Сократите сообщение.'
@@ -175,16 +261,26 @@
             }
 
             serviceId = typeof data.serviceId === 'string' ? data.serviceId : null;
-            addMessage('Вы', text);
-            addMessage('IMPRO', data.reply, data.link);
-            if (message.value.trim() === text) {
-                message.value = '';
-            }
-            showStatus('');
-            scrollToLatest();
+            const links = data.links ?? data.link;
+            addMessage('IMPRO', data.reply, links);
+            turns.push({ question: text, reply: data.reply, links });
+            turns = turns.slice(-maxTurns);
+            pendingRequest = null;
+            saveHistory();
         } catch {
-            showStatus('Не удалось получить ответ. Проверьте подключение и повторите попытку.');
+            if (!request.controller.signal.aborted) {
+                showStatus('Не удалось получить ответ. Проверьте подключение и повторите попытку.');
+            }
         } finally {
+            typing.remove();
+            if (pendingRequest === request) {
+                pendingRequest = null;
+                questionRow.remove();
+                if (!message.value) {
+                    message.value = text;
+                }
+            }
+            scrollToLatest();
             send.disabled = false;
             if (restoreComposerFocus && !panel.hidden
                 && (document.activeElement === send || document.activeElement === document.body)) {

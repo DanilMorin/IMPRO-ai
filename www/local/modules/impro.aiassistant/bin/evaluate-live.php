@@ -32,9 +32,17 @@ try {
     $assistant = new Assistant($knowledge);
     $cases = [
         [
-            'name' => 'catalog paraphrase',
-            'question' => 'Нужна промостраница',
+            'name' => 'short comparison with two sources',
+            'question' => 'Чем отличается лендинг от корпоративного сайта?',
             'model' => true,
+            'contains' => ['лендинг', 'корпоративн'],
+            'links' => ['/services/web/landing/', '/services/web/corpoarate/'],
+            'topic' => null,
+        ],
+        [
+            'name' => 'landing page paraphrase',
+            'question' => 'Нужна промостраница',
+            'model' => false,
             'contains' => ['лендинг'],
             'link' => '/services/web/landing/',
         ],
@@ -67,10 +75,9 @@ try {
         [
             'name' => 'unpublished contractual term',
             'question' => 'Какая неустойка за просрочку изготовления лендинга прописана в договоре?',
-            'model' => true,
-            'contains' => ['менеджер'],
-            'omits' => ['70 000 ₽', 'от 1 месяца'],
-            'link' => 'https://dev.impro.pro/#project_form',
+            'model' => false,
+            'contains' => ['На этот вопрос у меня пока нет точного ответа.'],
+            'omits' => ['74 600 ₽', 'от 1 месяца'],
         ],
     ];
 
@@ -82,6 +89,7 @@ try {
         $modelCalls += (int) $result['modelCalled'];
         $passed = $result['modelCalled'] === $case['model']
             && (!$case['model'] || $result['modelAccepted'])
+            && (!isset($case['links']) || array_diff($case['links'], array_column($answer['links'] ?? [], 'href')) === [])
             && (!isset($case['link']) || ($answer['link']['href'] ?? null) === $case['link'])
             && (!array_key_exists('topic', $case) || ($answer['serviceId'] ?? null) === $case['topic']);
         foreach ($case['contains'] as $phrase) {
