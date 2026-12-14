@@ -1,3 +1,9 @@
+.impro-ai,
+.menu-bottom .impro-ai-open {
+    --impro-ai-lilac: #d3c4ff;
+    --impro-ai-accent: linear-gradient(115deg, #7a2db5, #493cc9 60%, #344bd5);
+}
+
 .impro-ai {
     --impro-ai-launcher-gap: 12px;
     --impro-ai-panel-gap: 0px;
@@ -10,9 +16,7 @@
     --impro-ai-right-gap: var(--impro-ai-panel-gap);
     --impro-ai-text: #fbfaff;
     --impro-ai-muted: #c4c6df;
-    --impro-ai-lilac: #d3c4ff;
     --impro-ai-edge: #858aff54;
-    --impro-ai-accent: linear-gradient(115deg, #7a2db5, #493cc9 60%, #344bd5);
     --impro-ai-raised: inset 0 1px 1px #b6a5ff22, 0 5px 15px #06061680;
     --impro-ai-recessed: inset 0 3px 14px #060618a3;
     position: fixed;
@@ -52,7 +56,8 @@
     filter: brightness(1.13);
 }
 
-.impro-ai :focus-visible {
+.impro-ai :focus-visible,
+.menu-bottom .impro-ai-open:focus-visible {
     outline: 2px solid var(--impro-ai-lilac);
     outline-offset: 3px;
 }
@@ -64,6 +69,35 @@
 
 .impro-ai-open[aria-expanded="true"] {
     visibility: hidden;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+    .impro-ai-open-label {
+        display: none;
+    }
+
+    .impro-ai-open {
+        box-sizing: border-box;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .impro-ai-open .impro-ai-chat-icon {
+        width: 21px;
+        height: 16px;
+        margin-bottom: 3px;
+        border-width: 2px;
+    }
+}
+
+.menu-bottom__main .impro-ai-open {
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 1px #dec5ff69;
 }
 
 .impro-ai-form button:disabled {
@@ -310,6 +344,38 @@
 
 .impro-ai-message-user strong {
     color: var(--impro-ai-lilac);
+}
+
+.impro-ai-typing span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--impro-ai-lilac);
+    vertical-align: middle;
+}
+
+.impro-ai-typing span + span {
+    margin-left: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .impro-ai-typing span {
+        animation: impro-ai-typing 1.2s ease-in-out infinite;
+    }
+
+    .impro-ai-typing span:nth-of-type(2) {
+        animation-delay: .15s;
+    }
+
+    .impro-ai-typing span:nth-of-type(3) {
+        animation-delay: .3s;
+    }
+}
+
+@keyframes impro-ai-typing {
+    0%, 40%, 100% { opacity: .45; transform: translateY(0); }
+    20% { opacity: 1; transform: translateY(-4px); }
 }
 
 .impro-ai-messages a {

@@ -67,9 +67,10 @@ function evaluateKnowledge(string $source): int
             $answerCases++;
             $expected = $case['answer'];
             $selection = isset($case['selection']) ? json_encode($case['selection'], JSON_THROW_ON_ERROR) : null;
-            $answer = $assistant->replay($question, $case['previousServiceId'] ?? null, $selection);
+            $answer = $assistant->replay($question, $case['previousServiceId'] ?? null, $selection, $case['pageServiceId'] ?? null);
             $reply = $answer['reply'] ?? '';
             $passed = $answer !== null && ($answer['link']['href'] ?? null) === ($expected['href'] ?? null)
+                && array_column($answer['links'] ?? [], 'href') === ($expected['hrefs'] ?? [])
                 && ($answer['serviceId'] ?? null) === ($expected['serviceId'] ?? null);
             foreach ($expected['contains'] as $phrase) {
                 $passed = str_contains($reply, $phrase) && $passed;

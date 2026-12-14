@@ -87,7 +87,9 @@ try {
     $visitorId = (int) $USER->GetID();
     $previousServiceId = $form['serviceId'] ?? null;
     $previousServiceId = is_string($previousServiceId) && strlen($previousServiceId) <= 256 ? $previousServiceId : null;
-    $result = (new Assistant())->reply($message, $visitorId, $ip, $previousServiceId);
+    $pageServiceId = $form['pageServiceId'] ?? null;
+    $pageServiceId = is_string($pageServiceId) && strlen($pageServiceId) <= 256 ? $pageServiceId : null;
+    $result = (new Assistant())->reply($message, $visitorId, $ip, $previousServiceId, $pageServiceId);
     if (!Assistant::isDemo() && !isset($result['error'])) {
         $result['totals'] = Usage::totals();
     } else {
