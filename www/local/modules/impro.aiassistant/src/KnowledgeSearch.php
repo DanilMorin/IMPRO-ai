@@ -85,6 +85,33 @@ final class KnowledgeSearch
         ];
     }
 
+    public function publicCases(string $question): array
+    {
+        if (!is_file($this->indexPath)) {
+            return [];
+        }
+        $index = new PDO('sqlite:' . $this->indexPath);
+        $rows = $index->query("SELECT context FROM knowledge_fragments WHERE title = 'Кейсы' ORDER BY id");
+        $terms = array_map([RussianStemmer::class, 'stem'], array_filter(explode(' ', $this->searchText($question, [
+            'кейс', 'кейсы', 'кейсов', 'портфолио', 'пример', 'примеры', 'похожие', 'похожий',
+            'работа', 'работ', 'делали', 'проект', 'проекты', 'аналогичный', 'подобное', 'сайт', 'ближе',
+            'покажите', 'покажи', 'ли',
+        ]))));
+        $cases = [];
+        foreach ($rows->fetchAll(PDO::FETCH_COLUMN) as $line) {
+            if (!preg_match('~\A- (.+) \[Кейс\]\((/cases/[a-z0-9_-]+/)\)\.?\z~u', $line, $match)) {
+                continue;
+            }
+            $words = array_map([RussianStemmer::class, 'stem'], explode(' ', $this->searchText($match[1])));
+            $score = count(array_unique(array_intersect($terms, $words)));
+            if ($terms === [] || $score > 0) {
+                $cases[$match[2]] = ['summary' => $match[1], 'score' => $score];
+            }
+        }
+        uasort($cases, static fn(array $a, array $b): int => $b['score'] <=> $a['score']);
+        return array_slice($cases, 0, 2, true);
+    }
+
     public function websiteFormatQuestion(string $question): ?string
     {
         $words = explode(' ', $this->searchText($question));

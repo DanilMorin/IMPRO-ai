@@ -5,9 +5,13 @@ namespace Alver\Impro\AiAssistant;
 final class Settings
 {
     // Request and cache settings.
-    public const MAX_MESSAGE_LENGTH = 600;
-    public const MAX_BODY_SIZE = 16 * 1024;
+    public const MAX_MESSAGE_LENGTH = 2000;
+    public const MAX_BODY_SIZE = 20 * 1024;
     public const CACHE_TTL = 3600;
+    public const CHAT_MESSAGES_PER_MINUTE = 10;
+    public const CHAT_OFF_TOPIC_LIMIT = 3;
+    public const CHAT_COOLDOWN_SECONDS = 300;
+    public const CHAT_DRAFT_TTL = 1800;
 
     // Yandex AI Studio.
     public const MODEL_ID = 'deepseek-v4.1-flash';

@@ -1,6 +1,8 @@
 <?php
 
 use Alver\Impro\AiAssistant\Assistant;
+use Alver\Impro\AiAssistant\ChatConversation;
+use Alver\Impro\AiAssistant\ChatLeadStore;
 use Alver\Impro\AiAssistant\Settings;
 use Alver\Impro\AiAssistant\Usage;
 
@@ -52,7 +54,39 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
             </div>
         </div>
         <p class="impro-ai-status" role="status" hidden></p>
-        <form class="impro-ai-form" action="/ajax/impro-ai.php" method="post">
+        <?php if (ChatLeadStore::enabled()): ?>
+            <div class="impro-ai-lead" data-impro-ai-lead hidden>
+                <strong>Задача</strong>
+                <p data-impro-ai-lead-summary></p>
+                <div data-impro-ai-lead-edit>
+                    <label class="visually-hidden" for="impro-ai-summary">Краткое описание задачи</label>
+                    <textarea id="impro-ai-summary" rows="2" maxlength="<?= Settings::MAX_MESSAGE_LENGTH ?>" autocomplete="off"></textarea>
+                    <label for="impro-ai-channel">Удобный канал</label>
+                    <select id="impro-ai-channel">
+                        <?php foreach (ChatConversation::CHANNELS as $channel => $label): ?>
+                            <option value="<?= htmlspecialcharsbx($channel) ?>"><?= htmlspecialcharsbx($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <label for="impro-ai-contact">Контакт</label>
+                    <input id="impro-ai-contact" type="text" maxlength="254" autocomplete="off">
+                    <button type="button" data-impro-ai-lead-review>Проверить контакт</button>
+                </div>
+                <div data-impro-ai-lead-confirm hidden>
+                    <p data-impro-ai-lead-contact></p>
+                    <p>Нажимая «Отправить заявку», вы разрешаете обработать контакт и описание задачи для ответа на обращение.
+                        <a href="/policy/">Политика обработки персональных данных</a></p>
+                    <button type="button" data-impro-ai-lead-submit>Отправить заявку</button>
+                    <button type="button" data-impro-ai-lead-change>Изменить</button>
+                </div>
+                <button type="button" data-impro-ai-lead-cancel>Отменить заявку</button>
+            </div>
+        <?php endif; ?>
+        <p data-impro-ai-receipt class="impro-ai-note" role="status" hidden></p>
+        <?php if (ChatLeadStore::enabled()): ?>
+            <p class="impro-ai-note">Отправляя контакт, вы оставляете заявку на обратную связь и соглашаетесь на обработку данных.
+                <a href="/policy/">Политика обработки персональных данных</a></p>
+        <?php endif; ?>
+        <form class="impro-ai-form" action="/ajax/impro-ai.php" method="post" data-impro-ai-chat-form>
             <?= bitrix_sessid_post() ?>
             <label for="impro-ai-message">Ваш вопрос</label>
             <textarea id="impro-ai-message" name="message" rows="2" enterkeyhint="send"

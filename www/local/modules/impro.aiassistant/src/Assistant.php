@@ -11,6 +11,8 @@ require_once __DIR__ . '/Settings.php';
 require_once __DIR__ . '/PreparedReply.php';
 require_once __DIR__ . '/CommercialInquiry.php';
 require_once __DIR__ . '/ShortAnswer.php';
+require_once __DIR__ . '/ChatInput.php';
+require_once __DIR__ . '/ConsultationScenario.php';
 
 final class Assistant
 {
@@ -554,18 +556,39 @@ final class Assistant
     /** @return array<string, mixed> */
     public function reply(string $message, int|string $visitorId, string $ip, ?string $previousServiceId = null, ?string $pageServiceId = null): array
     {
-        if (self::isDemo()) {
-            return ['reply' => 'Получил ваше сообщение: «' . $message . '».'];
+        if (ChatInput::hasSecret($message)) {
+            return ['reply' => 'Не передавайте пароли и коды в чате. Действующий пароль или ключ лучше заменить.', 'scenarioId' => 'S18'];
         }
-
         $message = $this->maskContacts($message);
+        if (($opening = ConsultationScenario::opening($message)) !== null) {
+            return $opening;
+        }
+        if (($answer = $this->consultationAnswer($message, $previousServiceId ?? $pageServiceId)) !== null) {
+            return $answer;
+        }
         $prepared = $this->prepare($message, $previousServiceId, $pageServiceId);
-        $topic = ['serviceId' => $prepared->serviceId];
+        $inquiry = $this->parseCommercialInquiry($message);
+        $compares = $prepared->compose || (count($prepared->localReply['links'] ?? []) > 1
+            && preg_match('/\b(?:или|сравн\p{L}*|разниц\p{L}*|отлича\p{L}*|лучше)\b/iu', $message));
+        $scenario = ConsultationScenario::identify($message)
+            ?? ($compares ? 'S03' : ($inquiry->asksPrice ? 'S04' : ($inquiry->asksDuration ? 'S07' : 'S01')));
+        $topic = ['serviceId' => $prepared->serviceId, 'scenarioId' => $scenario];
         if ($prepared->localReply !== null) {
-            return $prepared->localReply + $topic + [
+            $local = $prepared->localReply;
+            if ($scenario === 'S04' && $prepared->serviceId !== null) {
+                if (str_contains($local['reply'], '₽')) {
+                    $local['reply'] .= ' Итоговая стоимость зависит от задачи.';
+                } elseif (!str_contains($local['reply'], '?')) {
+                    $local['reply'] = 'Пока не могу назвать стартовую стоимость по этой услуге. ' . $local['reply'];
+                }
+            }
+            return $local + $topic + [
                 'local' => true,
                 'usage' => ['input' => 0, 'output' => 0, 'total' => 0],
             ];
+        }
+        if (self::isDemo()) {
+            return $this->fallbackReply($prepared) + $topic;
         }
 
         $knowledge = $this->knowledge;
@@ -619,13 +642,16 @@ final class Assistant
                 $data = $this->request($body, $apiKey, $folderId, $providerRequestId);
                 $usage = Usage::fromProvider($data['usage'] ?? null);
             } catch (RuntimeException | \JsonException $error) {
-                error_log('[IMPRO AI] ' . $error->getMessage());
+                error_log('[IMPRO AI] Provider unavailable (' . get_class($error) . ').');
                 return ['error' => 'Сервис модели не ответил. Попробуйте позже.'];
             } finally {
                 $quota->finish($reservation['ticket'], $usage, $providerRequestId);
             }
             Usage::record($usage, $reservation['startedAt']);
             $reply = $this->providerSelection($data);
+            if ($reply === null || trim($reply) === '') {
+                return ['error' => 'Не удалось ответить. Попробуйте ещё раз или свяжитесь с нами напрямую.'];
+            }
             $answer = $this->selectedReply($reply, $passages, $knowledge, $prepared);
             if ($answer !== null) {
                 $cache->endDataCache(['reply' => $reply]);
@@ -636,6 +662,75 @@ final class Assistant
             $cache->abortDataCache();
             $connection->unlock($lockName);
         }
+    }
+
+    private function consultationAnswer(string $question, ?string $previousServiceId): ?array
+    {
+        $scenario = ConsultationScenario::identify($question);
+        if ($scenario === null && preg_match('/\A(?:вы\s+)?(?:делаете|разрабатываете|создаёте)\s+интернет[\h\p{Pd}]*магазин\p{L}*[?.!]*\z/iu', $question)) {
+            $id = Settings::ONLINE_STORE_ID;
+            $title = $this->knowledge->serviceTitle($id);
+            $overview = $title === null ? null : $this->serviceOverview($title, $id);
+            if ($overview !== null) {
+                $overview['reply'] .= ' Магазин нужен с нуля или уже есть сайт?';
+                return $overview + ['scenarioId' => 'S01', 'serviceId' => $id];
+            }
+        }
+        if ($scenario === 'S09') {
+            $cases = $this->knowledge->publicCases($question);
+            return [
+                'scenarioId' => $scenario,
+                'reply' => $cases === [] ? 'Не нашёл опубликованного кейса по этому запросу. Можно посмотреть другие работы IMPRO.'
+                    : implode("\n\n", array_column($cases, 'summary')),
+                'links' => $cases === [] ? [['label' => 'Все кейсы', 'href' => '/cases/']]
+                    : array_map(static fn(string $href): array => ['label' => 'Открыть кейс ' . (array_search($href, array_keys($cases), true) + 1), 'href' => $href], array_keys($cases)),
+            ];
+        }
+        if ($scenario === 'S08') {
+            $integration = preg_match('/\b(?:интегр\p{L}*|связ\p{L}*)\b/iu', $question);
+            $system = preg_match('/\b(?:битрикс\p{L}*|bitrix\p{L}*|1с|amo\p{L}*|salesforce|hubspot|tilda|тильд\p{L}*)\b/iu', $question);
+            $reply = $integration
+                ? 'Можем рассмотреть задачу по интеграции. Совместимость и объём работ проверит специалист.'
+                    . ($system ? '' : ' С какой системой нужно связать сайт или сервис?')
+                : 'Можем рассмотреть изменения существующего сайта. Специалист проверит платформу и объём работ.';
+            if (preg_match('/\b(?:позици\p{L}*|трафик\p{L}*)\b/iu', $question)) {
+                $reply .= ' Сохранение текущего трафика стоит учесть в требованиях к доработке.';
+            }
+            if (!$integration && !preg_match('/\b(?:страниц\p{L}*|форм\p{L}*|данн\p{L}*|дизайн\p{L}*)\b/iu', $question)) {
+                $reply .= ' Что должно измениться в первую очередь?';
+            }
+            if ($integration && preg_match('/\bонлайн[- ]запис\p{L}*\b/iu', $question)) {
+                $reply = 'Здесь две задачи: сайт для клиентов и интеграция с системой онлайн-записи. ' . $reply;
+            }
+            return ['scenarioId' => $scenario, 'reply' => $reply];
+        }
+        if ($scenario === 'S05') {
+            $fragments = $this->knowledge->search($question);
+            $services = $this->knowledge->serviceTopics($question, $fragments);
+            $serviceId = count($services) === 1 ? reset($services) : (count($services) === 0 ? $previousServiceId : null);
+            $budget = null;
+            if (preg_match('/\b(?:бюджет|у нас|есть)\s*(?::|до|—|-|около|составляет)?\s*(\d+(?:[\h]\d{3})*)(?:[\h]*(тыс(?:яч\p{L}*)?\.?))?/iu', $question, $amount)) {
+                $budget = (int) preg_replace('/\h/u', '', $amount[1]) * (isset($amount[2]) ? 1000 : 1);
+            }
+            $reply = 'Понимаю, что бюджет важен. Можно обсудить меньший объём или этапы. Что обязательно сделать на первом этапе?';
+            $title = $serviceId === null ? null : $this->knowledge->serviceTitle($serviceId);
+            foreach ($title === null ? [] : $this->knowledge->catalogFragments($title) as $card) {
+                $record = $card['service'];
+                if ($budget !== null && $record['price_rub'] !== null && $record['billing_period'] === null && $record['price_rub'] > $budget
+                    && !preg_match('/\b(?:usd|eur|доллар\p{L}*|евро)\b|[\x{20ac}$]/iu', $question)) {
+                    $reply = 'Опубликованная стартовая стоимость выше указанного бюджета. Что обязательно сделать на первом этапе?';
+                    break;
+                }
+            }
+            return ['scenarioId' => $scenario, 'serviceId' => $serviceId, 'reply' => $reply];
+        }
+        if ($scenario === 'S02' && preg_match('/\bонлайн[- ]запис\p{L}*\b/iu', $question)) {
+            return ['scenarioId' => $scenario, 'reply' => 'Для онлайн-записи важно понять, куда должны поступать записи. Вы уже пользуетесь сервисом записи или выбираете его?'];
+        }
+        if (preg_match('/\b(?:нуж(?:ен|ны)|хотим|заказать)\b.{0,50}\b(?:сайт\p{L}*|лендинг\p{L}*)\b.{0,30}\bи\s+(?:продвижен\p{L}*|seo)\b/iu', $question)) {
+            return ['scenarioId' => 'S03', 'reply' => 'Здесь две задачи: разработка сайта и продвижение. Формат сайта зависит от цели, а план продвижения — от аудитории и каналов. Какой результат должен приносить сайт?', 'link' => ['label' => 'Каталог услуг IMPRO', 'href' => '/services/']];
+        }
+        return null;
     }
 
     /**
@@ -665,16 +760,7 @@ final class Assistant
 
     private function maskContacts(string $message): string
     {
-        $message = preg_replace(
-            '/(?<![\p{L}\p{N}._%+\-])[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}\-]+(?:\.[\p{L}\p{N}\-]+)+/u',
-            '[скрыт email]',
-            $message,
-        ) ?? throw new RuntimeException('Could not redact email addresses.');
-        return preg_replace(
-            '/(?<![\p{L}\p{N}])(?:\+\h*|\()?\d(?:[().\h\p{Pd}]*\d){9,14}(?![\p{L}\p{N}])/u',
-            '[скрыт телефон]',
-            $message,
-        ) ?? throw new RuntimeException('Could not redact phone numbers.');
+        return ChatInput::clean($message);
     }
 
     /** @return array{string, string} */
@@ -951,7 +1037,8 @@ final class Assistant
             return $this->clarifyReply();
         }
         if ($fieldCount === 1 && $action === 'out_of_scope') {
-            return ['reply' => 'Я могу помочь с вопросами об услугах IMPRO, например о разработке сайтов, рекламе и поддержке.'];
+            return ['reply' => 'Я могу помочь с вопросами об услугах IMPRO, например о разработке сайтов, рекламе и поддержке.',
+                'scenarioId' => 'S14', 'offTopic' => true];
         }
 
         $ids = $selection->passages ?? null;
@@ -1003,7 +1090,8 @@ final class Assistant
 
     private function noDataReply(): array
     {
-        return ['reply' => 'На этот вопрос у меня пока нет точного ответа. Опишите задачу чуть подробнее — попробую помочь, или сразу передам диалог менеджеру IMPRO, чтобы он сориентировал по деталям и срокам.'];
+        return ['reply' => 'На этот вопрос у меня пока нет точного ответа. Опишите задачу чуть подробнее — попробую помочь. Вопрос также можно обсудить с менеджером IMPRO.',
+            'scenarioId' => 'S13'];
     }
 
     /** @return array{reply: string, link?: array{label: string, href: string}} */
