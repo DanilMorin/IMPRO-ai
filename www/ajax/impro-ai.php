@@ -1,6 +1,7 @@
 <?php
 
 use Alver\Impro\AiAssistant\Assistant;
+use Alver\Impro\AiAssistant\ChatConversation;
 use Alver\Impro\AiAssistant\RequestQuota;
 use Alver\Impro\AiAssistant\Settings;
 use Alver\Impro\AiAssistant\Usage;
@@ -75,6 +76,22 @@ try {
         return;
     }
 
+    $visitorId = (int) $USER->GetID();
+    if (($_SESSION['IMPRO_AI_CHAT_USER'] ?? null) !== $visitorId) {
+        $_SESSION['IMPRO_AI_CHAT_USER'] = $visitorId;
+        $_SESSION['IMPRO_AI_CHAT'] = [];
+    }
+    $_SESSION['IMPRO_AI_CHAT'] ??= [];
+    $chat = new ChatConversation($_SESSION['IMPRO_AI_CHAT']);
+    $action = $form['action'] ?? 'message';
+    if ($action !== 'message') {
+        $result = is_string($action) ? $chat->action($action, $form) : ['error' => 'Неизвестное действие.'];
+        if (isset($result['error'])) {
+            http_response_code(($result['scenarioId'] ?? null) === 'S17' ? 503 : 422);
+        }
+        echo json_encode($result + $chat->view(), JSON_THROW_ON_ERROR);
+        return;
+    }
     $message = $form['message'] ?? null;
     $message = is_string($message) ? trim($message) : '';
     if ($message === '' || !mb_check_encoding($message, 'UTF-8')
@@ -84,13 +101,19 @@ try {
         return;
     }
 
-    $visitorId = (int) $USER->GetID();
-    $previousServiceId = $form['serviceId'] ?? null;
-    $previousServiceId = is_string($previousServiceId) && strlen($previousServiceId) <= 256 ? $previousServiceId : null;
     $pageServiceId = $form['pageServiceId'] ?? null;
     $pageServiceId = is_string($pageServiceId) && strlen($pageServiceId) <= 256 ? $pageServiceId : null;
-    $result = (new Assistant())->reply($message, $visitorId, $ip, $previousServiceId, $pageServiceId);
-    if (!Assistant::isDemo() && !isset($result['error'])) {
+    $page = $form['page'] ?? '/';
+    $page = is_string($page) && preg_match('~\A/(?:[a-z0-9_-]+/){0,8}\z~i', $page) ? $page : '/';
+    $result = $chat->respond($message, $pageServiceId, $page, static function (string $text, ?string $service, ?string $pageService) use ($visitorId, $ip): array {
+        try {
+            return (new Assistant())->reply($text, $visitorId, $ip, $service, $pageService);
+        } catch (RuntimeException | ConnectionException | SqlException $error) {
+            error_log('[IMPRO AI] Consultation unavailable (' . get_class($error) . ').');
+            return ['error' => 'Не удалось ответить.'];
+        }
+    });
+    if (!Assistant::isDemo() && !isset($result['error']) && array_key_exists('usage', $result)) {
         $result['totals'] = Usage::totals();
     } else {
         unset($result['usage'], $result['cached'], $result['local']);
@@ -103,17 +126,15 @@ try {
         http_response_code(503);
         unset($result['busy']);
     } elseif (isset($result['error'])) {
-        http_response_code(502);
+        http_response_code(!empty($result['leadStorageError']) ? 503 : 502);
     }
-    echo json_encode($result, JSON_THROW_ON_ERROR);
+    echo json_encode($result + $chat->view(), JSON_THROW_ON_ERROR);
 } catch (PDOException | ConnectionException | SqlException $error) {
     error_log('[IMPRO AI] Storage unavailable: ' . get_class($error) . ' (' . $error->getCode() . ')');
     http_response_code(503);
     echo json_encode(['error' => 'Хранилище помощника временно недоступно. Попробуйте позже.']);
 } catch (Throwable $error) {
-    error_log('[IMPRO AI] ' . ($error instanceof RuntimeException
-        ? $error->getMessage()
-        : get_class($error)));
+    error_log('[IMPRO AI] ' . get_class($error));
     http_response_code(500);
     echo json_encode(['error' => 'Не удалось получить ответ. Попробуйте ещё раз.']);
 }

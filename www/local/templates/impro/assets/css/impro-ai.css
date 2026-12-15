@@ -391,6 +391,47 @@
     text-underline-offset: 3px;
 }
 
+.impro-ai-lead button {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    color: inherit;
+    cursor: pointer;
+    padding: 5px 8px;
+}
+
+.impro-ai-lead {
+    max-height: 37%;
+    overflow: auto;
+    padding: 8px 16px;
+    border-block: 1px solid #d5d9df;
+}
+
+.impro-ai-lead p {
+    margin: 4px 0 8px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.impro-ai-lead label {
+    display: block;
+}
+
+.impro-ai-lead input,
+.impro-ai-lead select,
+.impro-ai-lead textarea {
+    max-width: 100%;
+    min-height: 36px;
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    border: 1px solid #d5d9df;
+    border-radius: 6px;
+    background: #fff;
+    color: #14142a;
+    font: inherit;
+    font-size: 16px;
+}
+
 .impro-ai-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
