@@ -2,6 +2,7 @@
 
 use Alver\Impro\AiAssistant\Assistant;
 use Alver\Impro\AiAssistant\ChatConversation;
+use Alver\Impro\AiAssistant\ChatInput;
 use Alver\Impro\AiAssistant\ChatLeadStore;
 use Alver\Impro\AiAssistant\KnowledgeSearch;
 
@@ -41,6 +42,12 @@ $turn = static fn(string $text): array => $chat->respond($text, null, '/services
 
 try {
     $search->rebuild(file_get_contents(dirname(__DIR__, 5) . '/knowledge-base.md'));
+    foreach (['А вы верстку делаете?', 'Делаете ли вы вёрстку?', 'Вы верстаете сайты?'] as $question) {
+        $answer = $turn($question);
+        expect(!empty($answer['local']) && str_contains($answer['reply'], 'Да, верстаем')
+            && $answer['displayQuestion'] === $question && $answer['link']['href'] === '/#project_form',
+            'Local layout reply: ' . $question);
+    }
     $samples = [
         'S01' => 'Делаете интернет-магазины?',
         'S02' => 'Хотим перевести запись в онлайн. Нужна онлайн-запись',
@@ -93,11 +100,18 @@ try {
     unset($state['cooldown'], $state['turns']);
 
     $db = ChatLeadStore::database();
+    expect(ChatInput::contact('Делаете Telegram Mini Apps?') === null, 'Service mistaken for a contact');
     $storedLead = $db->prepare('SELECT request_type, contact_channel, contact_value, summary FROM chat_leads WHERE id = ?');
     foreach ([
         ['8 (999) 000-00-00', 'phone', '+79990000000'],
         ['9990000000', 'phone', '+79990000000'],
         ['тг:demo_user', 'telegram', '@demo_user'],
+        ['@intl', 'telegram', '@intl'],
+        ['ТГ: intl', 'telegram', '@intl'],
+        ['https://t.me/intl/', 'telegram', '@intl'],
+        ['+7 (999) 123-45-67', 'phone', '+79991234567'],
+        ['Почта: user+chat@example.test', 'email', 'user+chat@example.test'],
+        ['https://max.ru/u/abc-123/', 'max', 'https://max.ru/u/abc-123'],
         ['@demo_user', 'telegram', '@demo_user'],
         ['t.me/demo_user', 'telegram', '@demo_user'],
         ['MAX 8 999 000 00 00', 'max', '+79990000000'],
@@ -106,7 +120,7 @@ try {
     ] as [$text, $channel, $value]) {
         $chat->action('reset', []);
         unset($state['turns']);
-        expect(str_contains($turn('оставить заявку')['reply'], 'MAX'), 'Missing channel prompt');
+        expect(str_contains($turn('хочу оставить заявку')['reply'], 'MAX'), 'Missing channel prompt');
         $answer = $chat->respond($text, null, '/', static fn() => throw new RuntimeException('Contact reached model'));
         $view = $chat->view();
         expect($view['draft'] === null && isset($view['receipt']['id']), 'Contact did not submit automatically');
@@ -115,6 +129,26 @@ try {
         $storedLead->closeCursor();
         expect($lead['contact_channel'] === $channel && $lead['contact_value'] === $value, 'Wrong contact ' . $text);
         expect(!str_contains($answer['displayQuestion'], $text) && !str_contains($lead['summary'], $value), 'Contact leaked');
+    }
+    $noModel = static fn() => throw new RuntimeException('Contact reached model');
+    foreach ([
+        ['ТГ', '@ab', 'intl', 'telegram', '@intl'],
+        ['Почта', 'user@example', 'user@example.test', 'email', 'user@example.test'],
+        ['Телефон', '+7 123', '8 999 123 45 67', 'phone', '+79991234567'],
+        ['MAX', 'max.ru/u/', '+79991234567', 'max', '+79991234567'],
+    ] as [$label, $invalid, $valid, $channel, $value]) {
+        $chat->action('reset', []);
+        unset($state['turns']);
+        $turn('хочу оставить заявку');
+        $chat->respond($label, null, '/', $noModel);
+        $retry = $chat->respond($invalid, null, '/', $noModel);
+        expect($chat->view()['receipt'] === null && $retry['displayQuestion'] === '[контакт скрыт]'
+            && str_contains($retry['reply'], 'пока не создана'), 'Invalid contact ' . $label);
+        $chat->respond($valid, null, '/', $noModel);
+        $storedLead->execute([$chat->view()['receipt']['id']]);
+        $lead = $storedLead->fetch(PDO::FETCH_ASSOC);
+        $storedLead->closeCursor();
+        expect($lead['contact_channel'] === $channel && $lead['contact_value'] === $value, 'Retry ' . $label);
     }
     $chat->action('reset', []);
     unset($state['turns']);

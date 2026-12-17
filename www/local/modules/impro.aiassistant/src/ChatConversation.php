@@ -28,7 +28,8 @@ final class ChatConversation
         if ($pendingChannel === 'max' && ($contact['channel'] ?? null) === 'phone') {
             $contact['channel'] = 'max';
         }
-        if ($pendingChannel === 'telegram' && !$contact && ($nick = ChatInput::validate('telegram', $message)) !== null) {
+        if ($pendingChannel === 'telegram' && !$contact && !in_array(strtolower(trim($message)), ['telegram', 'email', 'mail'], true)
+            && ($nick = ChatInput::validate('telegram', $message)) !== null) {
             $contact = ['channel' => 'telegram', 'value' => $nick];
             $message = $nick;
         }
@@ -48,6 +49,7 @@ final class ChatConversation
                     return $this->submit($this->state['draft']['id'], true) + ['displayQuestion' => $display];
                 }
                 $reply = self::CONTACT_OFFER;
+                $this->state['awaitingContact'] = true;
             }
             return $this->result('S15', $reply)
                 + ['displayQuestion' => $display];
@@ -66,13 +68,20 @@ final class ChatConversation
                 + ['retryAfter' => max(1, $turns[0] + 60 - time()), 'displayQuestion' => $display];
         }
         $this->state['turns'] = [...$turns, time()];
+        $awaiting = !empty($this->state['awaitingContact']) && ChatLeadStore::enabled();
+        if ($awaiting && !$contact && ChatInput::looksLikeContact($message)) {
+            return [
+                'scenarioId' => 'S15',
+                'reply' => 'Не удалось распознать контакт. Заявка пока не создана. Проверьте номер с кодом страны, адрес почты, ник Telegram с @ или ссылку на профиль MAX.',
+                'displayQuestion' => '[контакт скрыт]',
+            ];
+        }
         unset($this->state['pendingChannel']);
-        if (!empty($this->state['awaitingContact']) && ChatLeadStore::enabled()
-            && in_array($query, ['тг', 'телеграм', 'телеграмм', 'telegram', 'max', 'макс', 'почта', 'телефон'], true)) {
+        if ($awaiting && in_array($query, ['тг', 'телеграм', 'телеграмм', 'telegram', 'tg', 'max', 'макс', 'почта', 'email', 'e-mail', 'mail', 'телефон'], true)) {
             $channel = match ($query) {
                 'max', 'макс' => 'max',
                 'телефон' => 'phone',
-                'почта' => 'email',
+                'почта', 'email', 'e-mail', 'mail' => 'email',
                 default => 'telegram',
             };
             $this->state['pendingChannel'] = $channel;
