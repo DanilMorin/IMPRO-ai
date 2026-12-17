@@ -10,7 +10,7 @@ if (PHP_SAPI !== 'cli') {
 
 require_once dirname(__DIR__) . '/src/Assistant.php';
 
-function evaluateKnowledge(string $source): int
+function evaluateKnowledge(string $source, ?KnowledgeSearch $search = null): int
 {
     $markdown = file_get_contents($source);
     if ($markdown === false || !mb_check_encoding($markdown, 'UTF-8')) {
@@ -24,8 +24,10 @@ function evaluateKnowledge(string $source): int
     }
 
     try {
-        $search = new KnowledgeSearch($path);
-        $search->rebuild($markdown);
+        if ($search === null) {
+            $search = new KnowledgeSearch($path);
+            $search->rebuild($markdown);
+        }
         $assistant = new Assistant($search);
         $rankingCases = $answerCases = $passedAnswers = $misses = 0;
         $totalRecall = $totalReciprocalRank = $totalNdcg = 0.0;

@@ -6,9 +6,11 @@ final class ChatInput
 {
     private const EMAIL = '~(?<![\w.%+\-])[\w.%+\-]+@[\w\-]+(?:\.[\w\-]+)+~u';
     private const PHONE = '~(?<![\p{L}\p{N}])(?:\+\h*|\()?\d(?:[().\h\p{Pd}]*\d){9,14}(?![\p{L}\p{N}])~u';
-    private const TELEGRAM = '~(?<![\p{L}\p{N}./])(?:(?:https?://)?t\.me/|@)[a-z][a-z0-9_]{4,31}/?(?![\w/])~iu';
-    private const TG_NAME = '~\b(?:тг|телеграмм?|tg|telegram)(?:\h*[:—-]\h*|\h+)\K[a-z][a-z0-9_]{4,31}(?![\w@.])~iu';
-    private const MAX_PROFILE = '~(?<![\w./])(?:https?://)?max\.ru/u/[a-z0-9_-]+(?![\w/])~iu';
+    private const NICK = '[a-z][a-z0-9_]{3,31}';
+    private const TG_LINK = '(?:https?://)?(?:www\.)?t\.me/';
+    private const TELEGRAM = '~(?<![\w./+%-])(?:' . self::TG_LINK . '|@)' . self::NICK . '/?(?![\w/])~iu';
+    private const TG_NAME = '~\b(?:тг|телеграмм?|tg|telegram)(?:\h*[:—-]\h*|\h+)\K(?!mini\s+apps?\b|bots?\b)' . self::NICK . '(?![\w@]|\.\w)~iu';
+    private const MAX_PROFILE = '~(?<![\w./])(?:https?://)?max\.ru/u/[a-z0-9_-]+/?(?![\w/-])~iu';
     private const MAX_PHONE = '~\b(?:max|макс)\h*[:—-]?\h*(?=[+(\d])~iu';
     private const URL = '~\b(?:[a-z][a-z0-9+.-]*://|www\.)[^\s<>"\']+~iu';
 
@@ -35,6 +37,11 @@ final class ChatInput
             return strtolower($url['scheme']) . '://' . $url['host'] . ($url['path'] ?? '');
         }, $message);
         return trim(preg_replace([self::EMAIL, self::MAX_PROFILE, self::TELEGRAM, self::TG_NAME, self::PHONE], '[контакт скрыт]', $message));
+    }
+
+    public static function looksLikeContact(string $message): bool
+    {
+        return (bool) preg_match('~@|(?:t\.me|max\.ru)/|\A(?:(?:телефон|тел|макс|max)\h*[:—-]?\h*)?[+(\d][\d().\h\p{Pd}]*\z~iu', trim($message));
     }
 
     public static function contact(string $message): ?array
@@ -77,7 +84,7 @@ final class ChatInput
         }
         return match ($channel) {
             'email' => filter_var($value, FILTER_VALIDATE_EMAIL) ?: null,
-            'telegram' => preg_match('~\A(?:(?:https?://)?t\.me/|@)?([a-z][a-z0-9_]{4,31})/?\z~i', $value, $match)
+            'telegram' => preg_match('~\A(?:' . self::TG_LINK . '|@)?(' . self::NICK . ')/?\z~i', $value, $match)
                 ? '@' . $match[1] : null,
             'phone' => self::phone($value),
             'max' => preg_match('~\A(?:https?://)?max\.ru/u/([a-z0-9_-]+)/?\z~i', $value, $match)

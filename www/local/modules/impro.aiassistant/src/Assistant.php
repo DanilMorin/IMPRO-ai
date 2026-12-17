@@ -129,15 +129,32 @@ final class Assistant
         if (($reply = $this->chatBotInquiry($message)) !== null) {
             return new PreparedReply(Settings::CHAT_BOTS_ID, $reply);
         }
-        if (($reply = $this->agencyInquiry($message)) !== null) {
+        $query = trim($this->cacheQuestion($message), " \t\r\n.,");
+        if (preg_match('/\A(?:а )?(?:(?:(?:нам |мне )?нужны )?разделы (?:для )?сайта|структура сайта)\z/u', $query)) {
+            return new PreparedReply($previousServiceId, [
+                'reply' => 'Подсказать, какие разделы нужны, или помочь добавить их на существующий сайт?',
+            ]);
+        }
+        if (preg_match('/\A(?:а\s)?(?:вы\s)?(?:
+            с?делаете\s(?:ли\s)?(?:вы\s)?в[её]рстку(?:\s(?:сайта|страниц|по\sмакету))?
+            | в[её]рстку(?:\sсайта)?\sс?делаете
+            | верстаете(?:\sли)?(?:\sвы)?(?:\sсайты|\sстраницы)?
+            | в[её]рстка(?:\sсайта)?
+        )\z/ux', $query)) {
+            $reply = $this->knowledge->questionTemplate('Готовые макеты');
+            if ($reply !== null) {
+                $reply['reply'] = 'Да, верстаем страницы для телефонов и компьютеров. ' . $reply['reply'];
+                return new PreparedReply(null, $reply);
+            }
+        }
+        if (($reply = $this->agencyInquiry($query)) !== null) {
             return new PreparedReply($previousServiceId, $reply);
         }
         return null;
     }
 
-    private function agencyInquiry(string $message): ?array
+    private function agencyInquiry(string $query): ?array
     {
-        $query = trim($this->cacheQuestion($message), " \t\r\n.,");
         $query = preg_replace('/\A(?:привет|здравствуйте|добрый день)[,!. ]+/u', '', $query) ?? $query;
         if (preg_match('/\A(?:нужна помощь|(?:вы )?можете(?: мне)? помочь|помогите(?: мне)?|есть вопрос)\z/u', $query)) {
             return $this->clarifyReply();
@@ -152,9 +169,27 @@ final class Assistant
             return $this->knowledge->questionTemplate('Консультация') ?? $this->managerReply($this->knowledge);
         }
 
+        if (preg_match('/\A(?:
+            (?:а\s)?(?:ваши\s)?услуги(?:\s(?:impro|агентства|на\sвашем\sсайте))?
+            | (?:покажи(?:те)?|дайте\sссылку\sна|где\s(?:можно\s)?(?:найти|посмотреть)|хочу\sпосмотреть)\s
+                (?:(?:каталог|список|раздел)\sуслуг|(?:ваши\s)?услуги)(?:\sна\sвашем\sсайте)?
+            | (?:каталог|список)\sуслуг(?:\sна\sвашем\sсайте)?
+            | (?:(?:мне|нам)\s)?(?:нужен\s)?раздел\sуслуг\sна\sвашем\sсайте
+            | какие\s(?:у\sвас\sесть\sуслуги|услуги(?:\sвы)?(?:\s(?:оказываете|предоставляете|предлагаете)|\sу\sвас(?:\sесть)?)?)
+        )\z/ux', $query)) {
+            return [
+                'reply' => 'IMPRO разрабатывает сайты и чат-ботов, занимается дизайном, продвижением, интеграциями и поддержкой сайтов. '
+                    . 'Если хотите обсудить проект, оставьте заявку на консультацию.',
+                'links' => [
+                    ['label' => 'Смотреть все услуги', 'href' => '/services/'],
+                    ['label' => 'Оставить заявку', 'href' => '/#project_form'],
+                ],
+            ];
+        }
+
         // Match the entire request so a specific project question is never replaced by a general fact.
         $section = match (true) {
-            (bool) preg_match('/\A(?:чем (?:вы занимаетесь|занимается impro)|какие услуги(?: вы)?(?: оказываете| предоставляете| предлагаете| у вас есть)?|(?:как давно|с какого года|сколько лет) (?:вы работаете|работает impro)|сколько сайтов вы (?:сделали|разработали)|(?:вы )?работаете (?:с клиентами )?по всему миру)\z/u', $query) => 'Агентство и контакты',
+            (bool) preg_match('/\A(?:чем (?:вы занимаетесь|занимается impro)|(?:как давно|с какого года|сколько лет) (?:вы работаете|работает impro)|сколько сайтов вы (?:сделали|разработали)|(?:вы )?работаете (?:с клиентами )?по всему миру)\z/u', $query) => 'Агентство и контакты',
             (bool) preg_match('/\A(?:(?:какой|какие|дайте|пришлите) )?(?:(?:у вас|ваши|ваш) )?(?:инн|бик|реквизиты)(?: impro| компании)?\z/u', $query) => 'Реквизиты',
             (bool) preg_match('/\A(?:(?:где|как|куда) (?:можно )?оставить отзыв|сколько (?:фото|фотографий) можно приложить к отзыву)\z/u', $query) => 'Отзывы',
             (bool) preg_match('/\A(?:(?:какие у вас|у вас есть|есть ли у вас|покажите|где (?:можно )?посмотреть) )?(?:кейсы|портфолио|примеры (?:ваших )?(?:работ|проектов))\z/u', $query) => 'Кейсы',
@@ -173,7 +208,7 @@ final class Assistant
         $knowledge = $this->knowledge;
         $hasCommercialIntent = $inquiry->hasIntent();
         $serviceQuestion = $hasCommercialIntent || $inquiry->otherQuestion === null ? $inquiry->question : $message;
-        $fragments = $knowledge->search($serviceQuestion);
+        $fragments = $knowledge->search($serviceQuestion, !$hasCommercialIntent && !$this->isScopeQuestion($message));
         $services = $knowledge->serviceTopics($serviceQuestion, $fragments);
         if (count($services) > 1) {
             if (count($services) === 2 && $inquiry->otherQuestion === null
@@ -257,7 +292,8 @@ final class Assistant
                 preg_match(Settings::SERVICE_URL, $fragment['service']['url'] ?? '') === 1);
         }
         $passages = $this->passages($fragments);
-        if (!$knowledge->hasAnswerEvidence($serviceQuestion, $passages)) {
+        $semantic = ($fragments[0]['semantic'] ?? false) && !ShortAnswer::protectedTopic($message);
+        if (!$passages || (!$semantic && !$knowledge->hasAnswerEvidence($serviceQuestion, $passages))) {
             return new PreparedReply($serviceId, $this->noDataReply());
         }
         if ($serviceTitle !== null) {
@@ -441,12 +477,17 @@ final class Assistant
         return (bool) preg_match('/\A(?:сколько стоит(?: (?:создать|сделать|заказать|разработать))? сайт|(?:цена|стоимость|сроки|какой срок|какие сроки) (?:разработки )?сайта|какой бюджет (?:нужен )?на сайт|как (?:долго|быстро) (?:вы )?(?:делаете|сделаете) сайт|сколько(?: (?:по )?времени)? (?:займ[её]т|занимает) (?:разработка|создание) сайта)\z/iu', $this->cacheQuestion($message));
     }
 
+    private function isScopeQuestion(string $message): bool
+    {
+        return preg_match('/\A(?:(?:а|и) )?(?:что (?:сюда )?(?:входит|включено)|какие этапы|этапы разработки)(?:\z| в | разработки )/u', $this->cacheQuestion($message)) === 1;
+    }
+
     private function scopeReply(string $message, ?string $service, ?string $serviceId): ?array
     {
-        $question = $this->cacheQuestion($message);
-        if (preg_match('/\A(?:(?:а|и) )?(?:что (?:сюда )?(?:входит|включено)|какие этапы|этапы разработки)(?:\z| в | разработки )/u', $question) !== 1) {
+        if (!$this->isScopeQuestion($message)) {
             return null;
         }
+        $question = $this->cacheQuestion($message);
 
         if ($service !== null && $serviceId !== null && ($scope = $this->knowledge->serviceScope($service)) !== null) {
             return ['reply' => $scope, 'link' => ['label' => 'Карточка услуги', 'href' => $serviceId]];
@@ -649,9 +690,7 @@ final class Assistant
             }
             Usage::record($usage, $reservation['startedAt']);
             $reply = $this->providerSelection($data);
-            if ($reply === null || trim($reply) === '') {
-                return ['error' => 'Не удалось ответить. Попробуйте ещё раз или свяжитесь с нами напрямую.'];
-            }
+            // An empty or truncated selection uses the same fallback as invalid JSON.
             $answer = $this->selectedReply($reply, $passages, $knowledge, $prepared);
             if ($answer !== null) {
                 $cache->endDataCache(['reply' => $reply]);
@@ -705,7 +744,7 @@ final class Assistant
             return ['scenarioId' => $scenario, 'reply' => $reply];
         }
         if ($scenario === 'S05') {
-            $fragments = $this->knowledge->search($question);
+            $fragments = $this->knowledge->search($question, false);
             $services = $this->knowledge->serviceTopics($question, $fragments);
             $serviceId = count($services) === 1 ? reset($services) : (count($services) === 0 ? $previousServiceId : null);
             $budget = null;
