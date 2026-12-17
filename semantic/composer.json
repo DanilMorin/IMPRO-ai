@@ -1,0 +1,5 @@
+{
+    "require": {
+        "textualization/sentence-transphormers": "0.0.10"
+    }
+}

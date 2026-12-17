@@ -1,5 +1,6 @@
 <?php
 
+use Alver\Impro\AiAssistant\ChatConversation;
 use Alver\Impro\AiAssistant\ProjectForm;
 
 if (PHP_SAPI !== 'cli') {
@@ -14,13 +15,14 @@ define('NO_KEEP_STATISTIC', true);
 define('DisableEventsCheck', true);
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 require_once dirname(__DIR__) . '/src/ProjectForm.php';
+require_once dirname(__DIR__) . '/src/ChatConversation.php';
 
 $form = ProjectForm::formId();
 $property = CIBlockProperty::GetList([], ['IBLOCK_ID' => $form, 'CODE' => 'CONTACT'])->Fetch();
 if (!$property || $property['PROPERTY_TYPE'] !== 'L') {
     throw new RuntimeException('Missing CONTACT list.');
 }
-foreach (['email' => 'Электронная почта', 'max' => 'MAX'] as $code => $name) {
+foreach (ChatConversation::CHANNELS as $code => $name) {
     $filter = ['PROPERTY_ID' => $property['ID'], 'EXTERNAL_ID' => $code];
     if (!CIBlockPropertyEnum::GetList([], $filter)->Fetch()
         && !CIBlockPropertyEnum::Add(['PROPERTY_ID' => $property['ID'], 'XML_ID' => $code, 'VALUE' => $name])) {

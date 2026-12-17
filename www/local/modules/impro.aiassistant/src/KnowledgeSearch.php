@@ -10,6 +10,8 @@ use TeamTNT\TNTSearch\Stemmer\RussianStemmer;
 use TeamTNT\TNTSearch\TNTSearch;
 
 require_once __DIR__ . '/Settings.php';
+require_once __DIR__ . '/SemanticSearch.php';
+require_once __DIR__ . '/ShortAnswer.php';
 
 final class KnowledgeSearch
 {
@@ -17,10 +19,11 @@ final class KnowledgeSearch
 
     public function __construct(
         private readonly string $indexPath = __DIR__ . '/../../../../bitrix/php_interface/impro-ai-knowledge.sqlite',
+        private readonly ?\Closure $embedQuery = null,
     ) {
     }
 
-    public function rebuild(string $markdown): int
+    public function rebuild(string $markdown, ?callable $buildVectors = null): int
     {
         $fragments = $this->fragments($markdown);
         if ($fragments === []) {
@@ -30,6 +33,9 @@ final class KnowledgeSearch
         $temporaryPath = $this->indexPath . '.' . bin2hex(random_bytes(8)) . '.sqlite';
         try {
             $this->buildIndex($temporaryPath, $fragments);
+            if ($buildVectors !== null) {
+                $buildVectors($temporaryPath, $this->indexPath, $fragments);
+            }
             if (!rename($temporaryPath, $this->indexPath)) {
                 throw new RuntimeException('Could not publish the knowledge index.');
             }
@@ -115,25 +121,64 @@ final class KnowledgeSearch
     public function websiteFormatQuestion(string $question): ?string
     {
         $words = explode(' ', $this->searchText($question));
+        $siteWords = ['сайт', 'сайта', 'сайты', 'сайтов'];
+        $actions = [
+            'сделать', 'сделаете', 'сделайте', 'делаете', 'делать',
+            'создадите', 'создайте', 'разработаете', 'разработайте', 'можете', 'сможете',
+        ];
         $generic = [
-            'tilda', 'сайт', 'сайта', 'сайты', 'сайтов', 'создание', 'разработка',
-            'сделать', 'сделаете', 'делаете', 'делать', 'можете', 'сможете',
+            'tilda', ...$siteWords, ...$actions, 'создание', 'разработка', 'нужен', 'нужны',
             'хочу', 'хотим', 'заказать', 'интересует', 'платформа', 'платформе', 'конструктор', 'конструкторе',
         ];
-        if (array_intersect($words, ['tilda', 'сайт', 'сайта', 'сайты', 'сайтов'])
-            && array_diff($words, $generic, ['нужен', 'нужны']) === []) {
+        $unknown = array_values(array_diff($words, $generic));
+        $genericRequest = $unknown === [];
+        if (count($unknown) === 1 && array_intersect($words, $siteWords)
+            && !preg_match('/\b(?:не|без|кроме)\b/iu', $question)) {
+            foreach ($actions as $action) {
+                if ($this->matchesActionTypo($unknown[0], $action)) {
+                    $genericRequest = true;
+                    break;
+                }
+            }
+        }
+        if ($genericRequest && array_intersect($words, ['tilda', ...$siteWords])) {
             return 'Какой сайт вам нужен — лендинг, корпоративный сайт или интернет-магазин?';
         }
 
         return null;
     }
 
+    private function matchesActionTypo(string $word, string $action): bool
+    {
+        if (!preg_match('/^[а-я]{5,10}$/u', $word) || mb_substr($word, 0, 2) !== mb_substr($action, 0, 2)) {
+            return false;
+        }
+        $letters = mb_str_split($word);
+        $expected = mb_str_split($action);
+        if (count($letters) === count($expected)) {
+            $diff = array_keys(array_diff_assoc($letters, $expected));
+            return count($diff) === 1 || (count($diff) === 2 && $diff[1] === $diff[0] + 1
+                && $letters[$diff[0]] === $expected[$diff[1]] && $letters[$diff[1]] === $expected[$diff[0]]);
+        }
+        if (abs(count($letters) - count($expected)) !== 1) {
+            return false;
+        }
+        [$shorter, $longer] = count($letters) < count($expected) ? [$letters, $expected] : [$expected, $letters];
+        foreach ($longer as $i => $letter) {
+            if ($letter !== ($shorter[$i] ?? null)) {
+                array_splice($longer, $i, 1);
+                return $shorter === $longer;
+            }
+        }
+        return false;
+    }
+
     /** @return list<array{title: string, context: string, score: float}> */
-    public function search(string $question): array
+    public function search(string $question, bool $allowSemantic = true): array
     {
         $alternatives = $this->alternativeFragments($question);
         if (count($alternatives) < 2) {
-            return $this->rankFragments($question);
+            return $this->rankFragments($question, $allowSemantic);
         }
         return array_values($alternatives);
     }
@@ -168,7 +213,7 @@ final class KnowledgeSearch
         return $alternatives;
     }
 
-    private function rankFragments(string $question): array
+    private function rankFragments(string $question, bool $allowSemantic = false): array
     {
         $query = $this->expandedQuery($this->serviceQuestion($question));
         if ($query === '' || !is_file($this->indexPath)) {
@@ -226,7 +271,38 @@ final class KnowledgeSearch
             }
         }
 
-        return $results;
+        if (!$allowSemantic || $mentionsTilda || $asksForBot || ShortAnswer::protectedTopic($question)
+            || !$index->query("SELECT 1 FROM sqlite_master WHERE name='knowledge_e5'")->fetchColumn()) {
+            return $results;
+        }
+        $topics = $this->serviceTopics($question, $results);
+        if (count($topics) > 1 || (isset($topics[$results[0]['title'] ?? ''])
+            && $this->hasRelevantMatch($question, [$results[0]]))) {
+            return $results;
+        }
+
+        try {
+            $encode = $this->embedQuery ?? SemanticSearch::query(...);
+            $scores = SemanticSearch::scores($index, $encode($question));
+            $semantic = [];
+            foreach ($scores as $id => $score) {
+                if ($score < SemanticSearch::THRESHOLD || count($semantic) >= Settings::MAX_RESULTS) {
+                    break;
+                }
+                $statement->execute([$id]);
+                $fragment = $statement->fetch(PDO::FETCH_ASSOC);
+                if (!$fragment || ($semantic && $fragment['title'] !== $semantic[0]['title'])) {
+                    continue;
+                }
+                $service = $this->serviceRecord($index, $fragment['title'], $fragment['context']);
+                if ($service !== null) {
+                    $semantic[] = $fragment + ['service' => $service, 'score' => $score, 'semantic' => true];
+                }
+            }
+            return $semantic ?: $results;
+        } catch (\Throwable) {
+            return $results;
+        }
     }
 
     /** @param list<array{title: string, context: string, score: float}> $fragments */
@@ -267,6 +343,7 @@ final class KnowledgeSearch
     private function queryText(string $question, array $extraStopWords = []): string
     {
         $text = $this->searchText($question, $extraStopWords);
+        $text = preg_replace('/\bтех ?подд?ержк(?:а|и|е|у|ой|ою)\b/u', 'техническая поддержка', $text);
         $text = preg_replace('/\bпромо(?=стр)/u', 'промо ', $text);
         $targets = [];
         $prefixes = [];
@@ -389,7 +466,7 @@ final class KnowledgeSearch
     /** @return array<string, string> Service titles mapped to their canonical URLs. */
     public function serviceTopics(string $question, array $fragments): array
     {
-        if ($fragments[0]['alternative'] ?? false) {
+        if (($fragments[0]['alternative'] ?? false) || ($fragments[0]['semantic'] ?? false)) {
             $topics = [];
             foreach ($fragments as $fragment) {
                 $topics[$fragment['title']] = $fragment['service']['url'];
